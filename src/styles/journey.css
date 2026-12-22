@@ -1,0 +1,109 @@
+/* SPDX-License-Identifier: MIT */
+.mode-icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.journey { overflow-x: clip; }
+.journey > section { justify-items: stretch; }
+
+/* Banner */
+.scene-size-banner { height: clamp(300px, min(100svh - 190px, 56.25vw), 1000px); }
+.scene-size-banner .scene-title { font-size: min(330px, 17cqw); }
+.scene-size-banner .scene-title-patagonia { font-size: min(280px, 14.5cqw); }
+@supports (animation-timeline: scroll()) {
+  .scene-size-banner > * { animation: linear both; animation-timeline: scroll(); animation-range: 0 700px; }
+  .scene-size-banner .scene-back { animation-name: banner-back; }
+  .scene-size-banner .scene-title { animation-name: banner-title; }
+  .scene-size-banner .scene-front { animation-name: banner-front; transform-origin: 50% 100%; }
+}
+@keyframes banner-back { to { transform: translateY(120px); } }
+@keyframes banner-title { to { transform: translateY(230px) scale(0.9); } }
+@keyframes banner-front { to { transform: scale(1.14); } }
+
+/* Thẻ bài */
+.deck { --card: 272px; min-width: 0; display: grid; gap: var(--space-2); justify-items: center; }
+.deck ul { position: relative; display: flex; width: 100%; overflow: auto hidden; padding: 28px calc(50% - var(--card) / 2) 84px; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius-lg); mask-image: linear-gradient(90deg, transparent, #000 7% 93%, transparent); }
+.deck li { position: relative; flex: none; width: var(--card); scroll-snap-align: center; cursor: pointer; }
+.deck li + li { margin-left: -34px; }
+.deck article { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: var(--space-2); height: 100%; min-height: 392px; padding: var(--space-3); border: 1px solid var(--border-strong); border-radius: 16px; background: var(--surface); box-shadow: 0 6px 18px var(--shadow-floating-color); }
+.deck h3 { font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 26px; }
+.deck article > p:not(.deck-index) { font-size: 15px; line-height: 22px; }
+.deck-index { font-size: var(--font-size-label); line-height: 26px; color: var(--on-accent-subtle); white-space: nowrap; }
+.deck-index b { font-family: var(--font-display); font-size: 24px; font-weight: 800; }
+.deck-foot { display: flex; align-items: end; justify-content: space-between; min-height: 26px; }
+.deck-turned { margin-left: auto; transform: rotate(180deg); }
+.sight-art { display: block; width: 100%; aspect-ratio: 260 / 200; object-fit: cover; border-radius: 8px; background: linear-gradient(var(--place-sky-top), var(--place-sky-bottom)); }
+.theme-high-contrast .sight-art { display: none; }
+.theme-high-contrast .deck article { min-height: 240px; }
+@supports (animation-timeline: view()) {
+  .deck li { view-timeline: --card inline; animation: deck-order linear both; animation-timeline: --card; }
+  .deck article { animation: deck-fan linear both; animation-timeline: --card; transform-origin: 50% 100%; }
+}
+@keyframes deck-order { 0%, 100% { z-index: 0; } 50% { z-index: 20; } }
+@keyframes deck-fan {
+  0% { transform: translateY(150px) rotate(30deg) scale(0.86); }
+  25% { transform: translateY(46px) rotate(15deg) scale(0.93); }
+  50% { transform: none; }
+  75% { transform: translateY(46px) rotate(-15deg) scale(0.93); }
+  100% { transform: translateY(150px) rotate(-30deg) scale(0.86); }
+}
+
+/* Thanh ngày, dính dưới thanh trên cùng */
+.road-bar { position: sticky; top: var(--size-app-bar); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--border); background: var(--surface); }
+.road-bar nav { display: flex; gap: var(--space-1); }
+.road-bar button { min-width: 36px; height: 32px; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); font-weight: 600; background: none; cursor: pointer; }
+.road-bar button:hover { background: var(--surface-hover); }
+.road-bar button[aria-current] { color: var(--on-accent); background: var(--accent); }
+.road-bar p { font-variant-numeric: tabular-nums; }
+
+/* Đường uốn */
+.road { --column: 30%; position: relative; margin-bottom: var(--space-8); }
+.road > svg { position: absolute; inset: 0; overflow: visible; }
+.road path { fill: none; }
+.road-base { stroke: var(--place-far); stroke-width: 20; }
+.road-done { stroke: var(--accent); stroke-width: 20; stroke-dasharray: 1 1; }
+.road-dash { stroke: var(--surface); stroke-width: 2; stroke-dasharray: 9 11; }
+.road-base:is(.road-air, .road-water) { stroke: var(--on-surface-muted); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.1 10; }
+.road-done:is(.road-air, .road-water) { stroke-width: 5; }
+.road-stop { position: relative; min-height: var(--room); padding: var(--space-2) 0 var(--space-10); }
+.road-stop:last-child { min-height: 0; padding-bottom: 0; }
+.road-node { position: absolute; z-index: 1; top: 12px; left: var(--x); width: 30px; height: 30px; margin-left: -15px; border: 6px solid var(--place-far); border-radius: 50%; background: var(--surface); transition: border-color var(--motion-slow); }
+.road-node.road-passed { border-color: var(--accent); }
+.road-body { position: relative; z-index: 1; display: grid; gap: var(--space-1); width: var(--column); }
+.road-right .road-body { margin-left: auto; }
+.road-left .road-body { justify-items: end; text-align: right; }
+.road-day { font-weight: 600; color: var(--on-accent-subtle); }
+.road-title { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 32px; text-wrap: balance; }
+.road-text { margin-bottom: var(--space-3); text-wrap: pretty; }
+.road-body > .muted { text-wrap: pretty; }
+.road h4 { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--font-size-body); }
+.road h4 svg { flex: none; }
+.road-numeral { position: absolute; top: -36px; width: var(--column); text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 210px; line-height: 1; white-space: nowrap; color: var(--accent-subtle); }
+.road-numeral-wide { font-size: 130px; }
+.road-left .road-numeral { right: 0; }
+.road-right .road-numeral { left: 0; }
+.road-traveller { position: absolute; z-index: 2; top: 0; left: 0; display: grid; place-content: center; width: 54px; height: 54px; margin: -27px; border: 4px solid var(--surface); border-radius: 50%; color: var(--on-best); background: var(--best); box-shadow: 0 3px 10px var(--shadow-floating-color); will-change: transform; }
+.road-traveller svg { transform: scaleX(var(--facing, 1)); }
+.theme-high-contrast .road-base.road-land { stroke: var(--border-strong); stroke-width: 6; }
+.theme-high-contrast .road-node { border-color: var(--border-strong); }
+@supports (animation-timeline: view()) {
+  .road-body { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; --from: 60px; }
+  .road-left .road-body { --from: -60px; }
+  .road-numeral { animation: float linear both; animation-timeline: view(); }
+}
+@keyframes arrive { from { opacity: 0; transform: translateX(var(--from)); } }
+@keyframes float { from { transform: translateY(70px); } to { transform: translateY(-70px); } }
+
+@media (max-width: 760px) {
+  /* Khung cao hơn ảnh: ảnh phủ theo chiều cao, nên độ cao của chữ tính theo khung. */
+  .scene-size-banner { --tall: 100%; height: 112vw; max-height: calc(100svh - 160px); }
+  .scene-size-banner .scene-title { font-size: 23cqw; }
+  .scene-size-banner .scene-title-patagonia { font-size: 20cqw; }
+  .road-stop { padding-left: 100px; min-height: calc(var(--room) * 0.7); }
+  .road-node { left: 66px; }
+  .road-left .road-node { left: 18px; }
+  .road-body, .road-right .road-body { width: auto; margin: 0; --from: 40px; }
+  .road-left .road-body { justify-items: start; text-align: left; --from: 40px; }
+  .road-numeral { display: none; }
+  .road-base, .road-done { stroke-width: 14; }
+  .road-traveller { width: 46px; height: 46px; margin: -23px; }
+  .road-bar button { min-width: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .road-traveller { display: none; } .deck li + li { margin-left: var(--space-3); } }

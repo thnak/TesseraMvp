@@ -1,0 +1,33 @@
+# Tessera Voyage
+
+App mẫu về du lịch. Voyage giúp người dùng biết nên đi đâu, đi khi nào và hết bao nhiêu trước khi lên chuyến. Đây là bản mẫu giao diện bằng React và Vite. Đích đến là một file chạy viết bằng [Tessera](https://github.com/thnak/Tessera), phần đó chưa bắt đầu.
+
+Sáu điểm đến ở sáu châu lục, mỗi nơi có bảng màu ngày và đêm. Giá là số giả. Mùa, nhiệt độ và thị thực là bản nháp chưa đối chiếu nguồn. App không bán vé.
+
+## Chạy
+
+```bash
+npm install
+npm run dev      # mở app, bảng thiết kế ở #/board
+npm run build    # kiểm tra kiểu rồi đóng gói vào dist/
+npm run design   # sinh lại theme và bản đồ sau khi sửa design/
+python design/build-photos.py   # cắt lại ảnh sau khi thay ảnh trong design/photos
+```
+
+## Trong thư mục
+
+| Thư mục | Nội dung |
+|---|---|
+| `src/data` | Nội dung sáu nơi, cách tính giá, nguồn ảnh |
+| `src/components`, `src/pages` | Giao diện |
+| `design` | Nguồn của màu, ảnh và bản đồ |
+
+`assets/theme`, `public/photos` và `src/data/land.ts` được sinh ra, không sửa tay.
+
+- [Design system](docs/design-system.md)
+- [Các trang và nội dung](docs/pages.md)
+- [Theo dõi những gì Tessera chưa đáp ứng](docs/tessera-tracking.md)
+
+## Ảnh
+
+Ảnh lấy từ Wikimedia Commons, theo CC0, CC BY hoặc CC BY-SA. Tác giả, giấy phép và đường dẫn của từng ảnh nằm trong `src/data/photos.ts` và hiện ở trang Giới thiệu. Ảnh đã sửa từ ảnh CC BY-SA vẫn theo giấy phép đó, không theo giấy phép của mã nguồn.
