@@ -4,3 +4,5 @@ build/
 .claude/settings.local.json
 .playwright-mcp/
 design/out/
+# Ảnh gốc: tải lại theo đường dẫn trong src/data/photos.ts
+design/photos/

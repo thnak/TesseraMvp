@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-// Từng chặng trong lịch gợi ý. Bản nháp như places.ts: giờ, quãng đường và độ cao là số gần đúng, cần đối chiếu nguồn.
+// Từng chặng trong lịch gợi ý. Giờ và độ cao là bản nháp như places.ts. Quãng đường bộ đã so với OSRM ngày 22/12/2026, giữ số tròn.
 
 export type Mode = "walk" | "motorbike" | "car" | "bus" | "train" | "plane" | "boat" | "camel" | "cable";
 export type Stop = { name: string; alt: number };
@@ -19,30 +19,30 @@ export const JOURNEYS: Record<string, Journey> = {
     start: { name: "Hà Giang", alt: 110 },
     legs: [
       leg(1, 8, 2, "motorbike", "Cổng trời Quản Bạ", 1200, 46), leg(1, 13, 2, "motorbike", "Yên Minh", 380, 54),
-      leg(2, 8, 1.5, "motorbike", "Nhà Vương", 1150, 35), leg(2, 11, 1, "motorbike", "Lũng Cú", 1400, 30), leg(2, 15, 1.25, "motorbike", "Đồng Văn", 1020, 25),
-      leg(3, 8, 0.75, "motorbike", "Mã Pí Lèng", 1250, 20), leg(3, 10, 1, "boat", "Sông Nho Quế", 250), leg(3, 14, 3, "motorbike", "Du Già", 500, 70),
-      leg(4, 11, 3, "motorbike", "Hà Giang", 110, 75),
+      leg(2, 8, 1.5, "motorbike", "Nhà Vương", 1150, 28), leg(2, 11, 1, "motorbike", "Lũng Cú", 1400, 39), leg(2, 15, 1.25, "motorbike", "Đồng Văn", 1020, 25),
+      leg(3, 8, 0.75, "motorbike", "Mã Pí Lèng", 1250, 20), leg(3, 10, 1, "boat", "Sông Nho Quế", 250), leg(3, 14, 3, "motorbike", "Du Già", 500, 95),
+      leg(4, 11, 3, "motorbike", "Hà Giang", 110, 65),
     ],
   },
   sahara: {
     start: { name: "Marrakech", alt: 450 },
     legs: [
       leg(1, 15, 1, "walk", "Khu medina", 460, 2), leg(2, 9, 1, "walk", "Vườn Majorelle", 450, 3),
-      leg(3, 8, 3, "car", "Đèo Tizi n'Tichka", 2260, 105), leg(3, 13, 2, "car", "Aït Benhaddou", 1300, 80),
-      leg(4, 7.5, 4, "car", "Hẻm Todra", 1400, 190), leg(4, 15, 3.5, "car", "Merzouga", 700, 200),
+      leg(3, 8, 3, "car", "Đèo Tizi n'Tichka", 2260, 105), leg(3, 13, 2, "car", "Aït Benhaddou", 1300, 65),
+      leg(4, 7.5, 4, "car", "Hẻm Todra", 1400, 215), leg(4, 15, 3.5, "car", "Merzouga", 700, 200),
       leg(5, 16.5, 1.5, "camel", "Trại lều Erg Chebbi", 750, 5),
-      leg(6, 8, 8, "car", "Fès", 410, 470), leg(7, 9, 1, "walk", "Khu medina Fès", 380, 2),
+      leg(6, 8, 8, "car", "Fès", 410, 470), leg(7, 9, 1, "walk", "Khu medina Fès", 380, 5),
       leg(8, 8, 4, "train", "Casablanca", 30, 290),
     ],
   },
   uluru: {
     start: { name: "Sân bay Sydney", alt: 5 },
     legs: [
-      leg(1, 11, 0.5, "car", "Trung tâm Sydney", 20, 9), leg(1, 15, 0.5, "boat", "Phà qua cảng", 0), leg(2, 10, 0.75, "bus", "Bãi Bondi", 10, 8),
+      leg(1, 11, 0.5, "car", "Trung tâm Sydney", 20, 14), leg(1, 15, 0.5, "boat", "Phà qua cảng", 0), leg(2, 10, 0.75, "bus", "Bãi Bondi", 10, 8),
       leg(3, 9, 3.5, "plane", "Uluru", 510), leg(3, 17, 0.5, "car", "Đài ngắm hoàng hôn", 520, 15),
-      leg(4, 7, 3.5, "walk", "Vòng quanh chân đá", 510, 10.6), leg(4, 19, 0.5, "bus", "Cánh đồng ánh sáng", 510, 15),
+      leg(4, 7, 3.5, "walk", "Vòng quanh chân đá", 510, 10.6), leg(4, 19, 0.5, "bus", "Cánh đồng ánh sáng", 510, 20),
       leg(5, 6.5, 0.75, "car", "Kata Tjuta", 560, 50), leg(5, 8, 3, "walk", "Thung lũng Gió", 650, 7.4),
-      leg(6, 12, 3.5, "plane", "Sydney", 20), leg(7, 8, 0.5, "car", "Sân bay Sydney", 5, 9),
+      leg(6, 12, 3.5, "plane", "Sydney", 20), leg(7, 8, 0.5, "car", "Sân bay Sydney", 5, 12),
     ],
   },
   iceland: {

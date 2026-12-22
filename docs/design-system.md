@@ -102,6 +102,7 @@ Khi chuyển sang Tessera, phần còn lại dùng `tessera-ui`: `Button`, `Sele
 | Mở điểm đến | Cảnh phóng từ thẻ lên đầu trang, màu trang chuyển sang màu của nơi đó | 320 ms |
 | Cuộn trang chi tiết | Tên địa danh lùi dần xuống sau núi | theo tay cuộn |
 | Cuộn trang hành trình | Núi, tên và trời trong banner trôi khác tốc độ; đường uốn vẽ dần, người đi chạy theo | theo tay cuộn |
+| Sang chặng mới | Ảnh lớn trượt dọc, bản đồ dời và phóng tới chặng đó | 700 ms cho ảnh, bản đồ bám theo tay cuộn |
 | Lật bộ thẻ bài | Thẻ ở giữa đứng thẳng, hai bên nghiêng như cầm trên tay | theo tay cuộn hoặc vuốt ngang |
 | Mở bản đồ | Đường bay vẽ một lần rồi dừng | tối đa 900 ms |
 

@@ -2,12 +2,13 @@
 
 import { type CSSProperties, type ReactNode, type Ref, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
 import type { Leg } from "../data/journeys";
-import { bend, clockAt, nodeX, roomFor, sideOf } from "../road";
+import { bend, clockAt, REST, roomFor, sideOf } from "../road";
 import { ModeIcon } from "./ModeIcon";
 
-export type Spot = { leg: number; hours: number };
+/** u: đã đi được bao nhiêu phần của chặng, từ 0 đến 1, không tính lúc nghỉ trước khi đi. */
+export type Spot = { leg: number; hours: number; u: number };
 export type RoadHandle = { goTo: (stop: number) => void };
-type Stop = { key: string; body: ReactNode; numeral?: string };
+type Stop = { key: string; body: ReactNode };
 type Props = { legs: Leg[]; stops: Stop[]; onSpot: (spot: Spot) => void; ref: Ref<RoadHandle> };
 
 /** Người đi luôn ở khoảng 60% chiều cao cửa sổ. Gần cuối trang thì hạ dần xuống đáy, để chặng cuối cùng luôn đi hết được. */
@@ -70,7 +71,7 @@ export function WindingRoad({ legs, stops, onSpot, ref }: Props) {
       traveller.current!.style.transform = `translate(${point.x}px, ${point.y}px)`;
       traveller.current!.style.setProperty("--facing", String(facing));
       setLeg(at);
-      report.current({ leg: at, hours: clockAt(legs, at, u) });
+      report.current({ leg: at, hours: clockAt(legs, at, u), u: Math.max(0, (u - REST) / (1 - REST)) });
       if (shown !== target) ask();
     };
     const ask = () => { frame ||= requestAnimationFrame(draw); };
@@ -85,7 +86,7 @@ export function WindingRoad({ legs, stops, onSpot, ref }: Props) {
       const node = box.current!.querySelectorAll(".road-node")[stop].getBoundingClientRect();
       const y = node.top + node.height / 2 + window.scrollY, view = window.innerHeight, page = document.documentElement.scrollHeight;
       // Giải ngược eyeLine: vế sau dành cho đoạn gần cuối trang. Trừ 4 để dừng ngay trước điểm, không lấn sang chặng sau.
-      window.scrollTo({ top: Math.min(y - view * 0.6, (y + page) / 2 - view) - 4, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      window.scrollTo({ top: Math.round(Math.min(y - view * 0.6, (y + page) / 2 - view)) - 4, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     },
   }), []);
 
@@ -100,9 +101,8 @@ export function WindingRoad({ legs, stops, onSpot, ref }: Props) {
       )}
       <ol>
         {stops.map((s, i) => (
-          <li key={s.key} className={`road-stop road-${sideOf(i)}`} style={{ "--x": `${nodeX(i) * 100}%`, "--room": `${roomFor(legs[i])}px` } as CSSProperties}>
+          <li key={s.key} className={`road-stop road-${sideOf(i)}`} style={{ "--room": `${roomFor(legs[i])}px` } as CSSProperties}>
             <span className={i <= leg ? "road-node road-passed" : "road-node"} aria-hidden />
-            {s.numeral && <span className={s.numeral.length > 2 ? "road-numeral road-numeral-wide" : "road-numeral"} aria-hidden>{s.numeral}</span>}
             <div className="road-body">{s.body}</div>
           </li>
         ))}

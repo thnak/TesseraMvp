@@ -5,7 +5,7 @@ import { PLACES } from "../data/places";
 
 const Credit = ({ photo: p }: { photo: Photo }) => (
   <li>
-    <strong>{p.sight ?? "Ảnh lớn đầu trang"}</strong>
+    <strong>{p.sight ?? p.stop ?? "Ảnh lớn đầu trang"}</strong>
     <span><a href={p.source} target="_blank" rel="noreferrer">{p.title}</a>, {p.author}, <a href={licenseUrl(p)} target="_blank" rel="noreferrer">{p.license}</a></span>
   </li>
 );
@@ -21,6 +21,8 @@ export function About() {
         <h2>Giấy phép</h2>
         <dl className="facts">
           <div><dt>Bản đồ</dt><dd>Natural Earth, phạm vi công cộng, qua gói world-atlas</dd></div>
+          <div><dt>Đường đi</dt><dd>© những người đóng góp cho <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>, giấy phép ODbL, tính bằng OSRM</dd></div>
+          <div><dt>Địa hình</dt><dd><a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noreferrer">Terrain Tiles của Mapzen</a>, từ SRTM, GMTED2010, ETOPO1 và các nguồn quốc gia</dd></div>
           <div><dt>Font Phudu</dt><dd>The Phudu Project Authors, SIL Open Font License 1.1</dd></div>
           <div><dt>Font IBM Plex Sans</dt><dd>IBM Corp., SIL Open Font License 1.1</dd></div>
           <div><dt>Hình Trung tâm văn hóa Anangu</dt><dd>Vẽ riêng cho Voyage, vì chưa có ảnh dùng được</dd></div>

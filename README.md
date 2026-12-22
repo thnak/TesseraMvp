@@ -12,6 +12,7 @@ npm run dev      # mở app, bảng thiết kế ở #/board
 npm run build    # kiểm tra kiểu rồi đóng gói vào dist/
 npm run design   # sinh lại theme và bản đồ sau khi sửa design/
 python design/build-photos.py   # cắt lại ảnh sau khi thay ảnh trong design/photos
+python design/build-relief.py   # dựng lại nền bản đồ sau khi đổi màu hoặc design/maps.json, có tải dữ liệu độ cao
 ```
 
 ## Trong thư mục
@@ -22,7 +23,7 @@ python design/build-photos.py   # cắt lại ảnh sau khi thay ảnh trong des
 | `src/components`, `src/pages` | Giao diện |
 | `design` | Nguồn của màu, ảnh và bản đồ |
 
-`assets/theme`, `public/photos` và `src/data/land.ts` được sinh ra, không sửa tay.
+`assets/theme`, `public/photos`, `public/maps` và `src/data/land.ts` được sinh ra, không sửa tay.
 
 - [Design system](docs/design-system.md)
 - [Các trang và nội dung](docs/pages.md)
@@ -30,4 +31,8 @@ python design/build-photos.py   # cắt lại ảnh sau khi thay ảnh trong des
 
 ## Ảnh
 
-Ảnh lấy từ Wikimedia Commons, theo CC0, CC BY hoặc CC BY-SA. Tác giả, giấy phép và đường dẫn của từng ảnh nằm trong `src/data/photos.ts` và hiện ở trang Giới thiệu. Ảnh đã sửa từ ảnh CC BY-SA vẫn theo giấy phép đó, không theo giấy phép của mã nguồn.
+Ảnh lấy từ Wikimedia Commons, theo CC0, CC BY hoặc CC BY-SA. Tác giả, giấy phép và đường dẫn của từng ảnh nằm trong `src/data/photos.ts` và hiện ở trang Giới thiệu. Ảnh gốc không nằm trong repo. Muốn cắt lại thì tải ảnh từ đường dẫn `source`, đặt vào `design/photos/<file>.jpg` rồi chạy `build-photos.py`. Ảnh đã sửa từ ảnh CC BY-SA vẫn theo giấy phép đó, không theo giấy phép của mã nguồn.
+
+## Bản đồ
+
+Địa hình từ Terrain Tiles của Mapzen. Đường bộ trong `src/data/routes.ts` từ OpenStreetMap, giấy phép ODbL, © những người đóng góp cho OpenStreetMap.

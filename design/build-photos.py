@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: MIT
 # Cắt ảnh trong design/photos thành ảnh dùng trong app (public/photos).
 #   Banner: <nơi>-back.webp là cả ảnh, <nơi>-front.webp là ảnh đã bỏ trời, để tên địa danh nằm giữa hai lớp.
-#   Thẻ bài: <điểm>.webp
+#   Thẻ bài: <điểm>.webp. Điểm dừng trong hành trình: <điểm>-big.webp và -pin.webp
 # Nguồn và giấy phép của từng ảnh nằm ở src/data/photos.ts. Cần: pip install pillow numpy scipy
 # Chạy: python design/build-photos.py
+import re
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -75,11 +76,27 @@ for name, (rows, left, rule) in PLACES.items():
     print(name, f"{sky.mean():.0%}")
 
 CROP = {"vong-tron-vang": 0.45, "cot-co-lung-cu": 0.3}
+# Ảnh nào thuộc điểm dừng hay thẻ bài thì đọc từ danh sách nguồn, để chỉ sinh đúng cỡ cần dùng.
+USED = {}
+for line in (SRC.parent.parent / "src" / "data" / "photos.ts").read_text("utf8").splitlines():
+    if m := re.search(r'file: "([^"]+)"', line):
+        USED[m[1]] = ("sight:" in line, "stop:" in line)
+
+
+def crop(im, ratio, size, name, suffix=""):
+    w, h = im.size
+    cw, ch = min(w, h * ratio), min(h, w / ratio)
+    x, y = (w - cw) / 2, (h - ch) * CROP.get(name, 0.5)
+    im.resize(size, Image.LANCZOS, (x, y, x + cw, y + ch)).save(OUT / f"{name}{suffix}.webp", quality=80, method=6)
+
+
 for f in sorted(SRC.glob("*.jpg")):
     if f.stem in PLACES:
         continue
     im = Image.open(f).convert("RGB")
-    w, h = im.size
-    cw, ch = min(w, h * 1.3), min(h, w / 1.3)
-    x, y = (w - cw) / 2, (h - ch) * CROP.get(f.stem, 0.5)
-    im.resize((640, 492), Image.LANCZOS, (x, y, x + cw, y + ch)).save(OUT / f"{f.stem}.webp", quality=82, method=6)
+    sight, stop = USED[f.stem]
+    if sight:
+        crop(im, 1.3, (640, 492), f.stem)
+    if stop:
+        crop(im, 1.6, (1280, 800), f.stem, "-big")
+        crop(im, 1, (160, 160), f.stem, "-pin")

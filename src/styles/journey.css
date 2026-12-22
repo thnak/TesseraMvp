@@ -45,65 +45,106 @@
   100% { transform: translateY(150px) rotate(-30deg) scale(0.86); }
 }
 
-/* Thanh ngày, dính dưới thanh trên cùng */
-.road-bar { position: sticky; top: var(--size-app-bar); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--border); background: var(--surface); }
+/* Hành trình: đường uốn bên trái, ảnh lớn và bản đồ dính bên phải */
+.tour { --bar: 49px; --road: 190px; max-width: 1560px; margin: 0 auto; padding: 0 var(--space-6); overflow-x: clip; }
+.road-bar { position: sticky; top: var(--size-app-bar); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-4); min-height: var(--bar); padding: var(--space-2) 0; margin: var(--space-3) 0 var(--space-5); border-bottom: 1px solid var(--border); background: var(--surface); box-shadow: 0 -2px 0 var(--surface); }
 .road-bar nav { display: flex; gap: var(--space-1); }
 .road-bar button { min-width: 36px; height: 32px; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); font-weight: 600; background: none; cursor: pointer; }
 .road-bar button:hover { background: var(--surface-hover); }
 .road-bar button[aria-current] { color: var(--on-accent); background: var(--accent); }
 .road-bar p { font-variant-numeric: tabular-nums; }
+.tour-body { display: grid; grid-template-columns: minmax(400px, 4fr) 6fr; gap: var(--space-10); }
+.tour-view { position: sticky; top: calc(var(--size-app-bar) + var(--bar) + var(--space-5)); display: grid; grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-4); height: calc(100svh - var(--size-app-bar) - var(--bar) - 2 * var(--space-5)); }
+.tour-view > * { position: relative; overflow: hidden; min-height: 0; border-radius: var(--radius-lg); }
+.tour-view > :only-child { grid-row: 1 / -1; }
 
-/* Đường uốn */
-.road { --column: 30%; position: relative; margin-bottom: var(--space-8); }
+.stop-photos { background: var(--surface-sunken); }
+.stop-photos figure { position: absolute; inset: 0; margin: 0; overflow: hidden; transition: transform 700ms var(--motion-easing-standard); }
+.stop-photos img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--motion-easing-standard); }
+.slide-past { transform: translateY(-100%); }
+.slide-past img { transform: translateY(45%); }
+.slide-next { transform: translateY(100%); }
+.slide-next img { transform: translateY(-45%); }
+.stop-photos figcaption { position: absolute; inset: auto 0 0; display: flex; align-items: end; justify-content: space-between; gap: var(--space-4); padding: 72px var(--space-5) var(--space-4); color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / 0.72)); }
+.stop-photos strong { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 3vw, 44px); line-height: 1.15; }
+.stop-photos span { flex: none; font-size: var(--font-size-label); }
+.slide-dots { position: absolute; top: 50%; right: var(--space-3); display: grid; gap: 6px; transform: translateY(-50%); }
+.slide-dots i { width: 8px; height: 8px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4); opacity: 0.6; transition: height var(--motion-slow); }
+.slide-dots .slide-dot-now { height: 24px; opacity: 1; }
+
+.journey-map { background: var(--map-water); }
+.sheet { position: absolute; top: 0; left: 0; transform-origin: 0 0; opacity: 0; transition: opacity 600ms; }
+.sheet-now { opacity: 1; }
+.sheet img, .sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sheet svg { overflow: visible; }
+.sheet path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.map-way { stroke: var(--surface); stroke-width: calc(5px * var(--thin, 1)); opacity: 0.85; }
+.map-air { stroke-width: calc(3px * var(--thin, 1)); stroke-dasharray: calc(1px * var(--thin, 1)) calc(8px * var(--thin, 1)); stroke: var(--on-surface); }
+.map-done { stroke: var(--accent); stroke-width: calc(4px * var(--thin, 1)); visibility: hidden; }
+.pin { position: absolute; top: 0; left: 0; width: 28px; height: 28px; margin: -14px; padding: 0; border: 0; background: none; cursor: pointer; }
+.pin:hover { z-index: 2; }
+.pin i { position: absolute; left: 7px; top: 7px; width: 14px; height: 14px; border: 3px solid var(--on-surface); border-radius: 50%; background: var(--surface); }
+.pin img { --size: 46px; position: absolute; left: calc(14px - var(--size) / 2); bottom: 22px; width: var(--size); height: var(--size); max-width: none; border: 3px solid var(--surface); border-radius: 50% 50% 50% 6px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.4); transform-origin: 50% 100%; transition: width var(--motion-slow), height var(--motion-slow), left var(--motion-slow); }
+.pin-photo::after { content: ""; position: absolute; left: 10px; top: 10px; width: 8px; height: 8px; border: 2px solid var(--surface); border-radius: 50%; background: var(--on-surface); }
+.pin-now { z-index: 1; }
+.pin-now img { --size: 76px; border-color: var(--best); border-radius: 50%; }
+.pin span { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); padding: 1px var(--space-2); border-radius: var(--radius-sm); font-size: var(--font-size-label); font-weight: 600; line-height: 20px; white-space: nowrap; background: var(--surface); }
+.pin:focus-visible { outline: none; }
+.pin:focus-visible :is(img, i) { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.map-traveller { position: absolute; z-index: 3; top: 0; left: 0; display: grid; place-content: center; width: 34px; height: 34px; margin: -17px; border: 3px solid var(--surface); border-radius: 50%; color: var(--on-best); background: var(--best); pointer-events: none; }
+.map-credit { position: absolute; right: 0; bottom: 0; padding: 0 6px; border-radius: var(--radius-sm) 0 0; font-size: 11px; line-height: 18px; background: var(--surface); }
+
+.road { position: relative; margin-bottom: var(--space-8); }
 .road > svg { position: absolute; inset: 0; overflow: visible; }
 .road path { fill: none; }
-.road-base { stroke: var(--place-far); stroke-width: 20; }
-.road-done { stroke: var(--accent); stroke-width: 20; stroke-dasharray: 1 1; }
+.road-base { stroke: var(--place-far); stroke-width: 18; }
+.road-done { stroke: var(--accent); stroke-width: 18; stroke-dasharray: 1 1; }
 .road-dash { stroke: var(--surface); stroke-width: 2; stroke-dasharray: 9 11; }
 .road-base:is(.road-air, .road-water) { stroke: var(--on-surface-muted); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.1 10; }
 .road-done:is(.road-air, .road-water) { stroke-width: 5; }
-.road-stop { position: relative; min-height: var(--room); padding: var(--space-2) 0 var(--space-10); }
+.road-stop { position: relative; min-height: var(--room); padding: var(--space-2) 0 var(--space-10) calc(var(--road) + var(--space-3)); }
 .road-stop:last-child { min-height: 0; padding-bottom: 0; }
-.road-node { position: absolute; z-index: 1; top: 12px; left: var(--x); width: 30px; height: 30px; margin-left: -15px; border: 6px solid var(--place-far); border-radius: 50%; background: var(--surface); transition: border-color var(--motion-slow); }
+.road-node { position: absolute; z-index: 1; top: 12px; left: calc(var(--road) - 45px); width: 28px; height: 28px; border: 6px solid var(--place-far); border-radius: 50%; background: var(--surface); transition: border-color var(--motion-slow); }
+.road-left .road-node { left: 16px; }
 .road-node.road-passed { border-color: var(--accent); }
-.road-body { position: relative; z-index: 1; display: grid; gap: var(--space-1); width: var(--column); }
-.road-right .road-body { margin-left: auto; }
-.road-left .road-body { justify-items: end; text-align: right; }
+.road-body { position: relative; z-index: 1; display: grid; gap: var(--space-1); max-width: 360px; }
 .road-day { font-weight: 600; color: var(--on-accent-subtle); }
-.road-title { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 32px; text-wrap: balance; }
+.road-title { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 34px; text-wrap: balance; }
 .road-text { margin-bottom: var(--space-3); text-wrap: pretty; }
 .road-body > .muted { text-wrap: pretty; }
 .road h4 { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--font-size-body); }
 .road h4 svg { flex: none; }
-.road-numeral { position: absolute; top: -36px; width: var(--column); text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 210px; line-height: 1; white-space: nowrap; color: var(--accent-subtle); }
-.road-numeral-wide { font-size: 130px; }
-.road-left .road-numeral { right: 0; }
-.road-right .road-numeral { left: 0; }
-.road-traveller { position: absolute; z-index: 2; top: 0; left: 0; display: grid; place-content: center; width: 54px; height: 54px; margin: -27px; border: 4px solid var(--surface); border-radius: 50%; color: var(--on-best); background: var(--best); box-shadow: 0 3px 10px var(--shadow-floating-color); will-change: transform; }
+.road-photo { display: none; }
+.road-traveller { position: absolute; z-index: 2; top: 0; left: 0; display: grid; place-content: center; width: 50px; height: 50px; margin: -25px; border: 4px solid var(--surface); border-radius: 50%; color: var(--on-best); background: var(--best); box-shadow: 0 3px 10px var(--shadow-floating-color); will-change: transform; }
 .road-traveller svg { transform: scaleX(var(--facing, 1)); }
 .theme-high-contrast .road-base.road-land { stroke: var(--border-strong); stroke-width: 6; }
 .theme-high-contrast .road-node { border-color: var(--border-strong); }
+.theme-high-contrast .journey-map { border: 1px solid var(--border-strong); }
+.theme-high-contrast .map-way { stroke: var(--border-strong); }
 @supports (animation-timeline: view()) {
-  .road-body { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; --from: 60px; }
-  .road-left .road-body { --from: -60px; }
-  .road-numeral { animation: float linear both; animation-timeline: view(); }
+  .road-body { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
 }
-@keyframes arrive { from { opacity: 0; transform: translateX(var(--from)); } }
-@keyframes float { from { transform: translateY(70px); } to { transform: translateY(-70px); } }
+@keyframes arrive { from { opacity: 0; transform: translateX(50px); } }
 
+/* Màn hình hẹp: bản đồ dính phía trên, ảnh nằm ngay trong từng điểm dừng. */
+@media (max-width: 900px) {
+  .tour { --bar: 77px; --road: 100px; padding: 0 var(--space-4); }
+  .tour-body { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .tour-view { grid-row: 1; z-index: 4; top: calc(var(--size-app-bar) + var(--bar)); height: 210px; grid-template-rows: 1fr; margin: 0 calc(-1 * var(--space-4)); }
+  .tour-view > * { border-radius: 0; }
+  .road-bar { margin-bottom: 0; border-bottom: 0; }
+  .stop-photos { display: none; }
+  .road-stop { min-height: calc(var(--room) * 0.7); }
+  .road-photo { display: block; width: 100%; height: auto; margin-top: var(--space-2); border-radius: var(--radius-md); }
+  .road-base, .road-done { stroke-width: 14; }
+  .road-traveller { width: 44px; height: 44px; margin: -22px; }
+  .pin-now img { --size: 60px; }
+}
 @media (max-width: 760px) {
   /* Khung cao hơn ảnh: ảnh phủ theo chiều cao, nên độ cao của chữ tính theo khung. */
   .scene-size-banner { --tall: 100%; height: 112vw; max-height: calc(100svh - 160px); }
   .scene-size-banner .scene-title { font-size: 23cqw; }
   .scene-size-banner .scene-title-patagonia { font-size: 20cqw; }
-  .road-stop { padding-left: 100px; min-height: calc(var(--room) * 0.7); }
-  .road-node { left: 66px; }
-  .road-left .road-node { left: 18px; }
-  .road-body, .road-right .road-body { width: auto; margin: 0; --from: 40px; }
-  .road-left .road-body { justify-items: start; text-align: left; --from: 40px; }
-  .road-numeral { display: none; }
-  .road-base, .road-done { stroke-width: 14; }
-  .road-traveller { width: 46px; height: 46px; margin: -23px; }
   .road-bar button { min-width: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .road-traveller { display: none; } .deck li + li { margin-left: var(--space-3); } }

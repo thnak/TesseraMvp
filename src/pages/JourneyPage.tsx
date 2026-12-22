@@ -3,10 +3,13 @@
 import { useMemo, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { CardDeck } from "../components/CardDeck";
+import { JourneyMap, type MapHandle } from "../components/JourneyMap";
 import { ModeIcon } from "../components/ModeIcon";
 import { Scene } from "../components/Scene";
+import { StopPhotos } from "../components/StopPhotos";
 import { type RoadHandle, WindingRoad } from "../components/WindingRoad";
 import { JOURNEYS, MODE_NAME, type Leg } from "../data/journeys";
+import { photoAt } from "../data/photos";
 import { findPlace } from "../data/places";
 import { addDays, dayMonth } from "../dates";
 import { useGo } from "../navigation";
@@ -35,6 +38,7 @@ export function JourneyPage() {
   const days = Math.min(place?.days ?? 1, trip?.days ?? Infinity);
   const legs = useMemo(() => (place ? JOURNEYS[place.id].legs.filter((l) => l.day <= days) : []), [place, days]);
   const road = useRef<RoadHandle>(null);
+  const map = useRef<MapHandle>(null);
   const [now, setNow] = useState({ leg: 0, time: "" });
 
   if (!place || (tripId && !trip)) return <NotFound />;
@@ -54,14 +58,15 @@ export function JourneyPage() {
   const stops = [
     { key: "start", body: <><p className="muted">Xuất phát</p><h3 className="road-title">{start.name}</h3></> },
     ...legs.map((l, i) => {
-      const stage = stages.find((s) => s.first === i);
+      const stage = stages.find((s) => s.first === i), photo = photoAt(place.id, l.to.name);
       return {
-        key: `${l.day}-${l.at}`, numeral: stage && brief(stage),
+        key: `${l.day}-${l.at}`,
         body: (
           <>
             {stage && <><p className="road-day">{span(stage)}</p><h3 className="road-title">{stage.title}</h3><p className="road-text">{stage.text}</p></>}
             <h4><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><ModeIcon mode={l.by} /></svg>{l.to.name}</h4>
             <p className="muted">{MODE_NAME[l.by]}{l.km ? ` ${number(l.km)} km` : ""}, khoảng {lasting(l.hours)}. {climb(l, (legs[i - 1]?.to ?? start).alt)}</p>
+            {photo && look !== "high-contrast" && <img className="road-photo" src={`photos/${photo.file}-big.webp`} alt="" loading="lazy" width={1280} height={800} />}
           </>
         ),
       };
@@ -83,24 +88,36 @@ export function JourneyPage() {
           <h2>Đừng bỏ lỡ</h2>
           <CardDeck place={place} days={days} onDay={toStage} />
         </section>
+      </div>
 
-        <section>
-          <h2>Đường đi từng ngày</h2>
-          <div className="road-bar">
-            <nav aria-label="Tới ngày">
-              {stages.map((s) => <button key={s.from} aria-current={s === current ? "step" : undefined} aria-label={span(s)} onClick={() => road.current?.goTo(s.first + 1)}>{brief(s)}</button>)}
-            </nav>
-            <p><strong>{now.time}</strong> <span>tới {legs[Math.min(now.leg, legs.length - 1)].to.name}</span></p>
-          </div>
+      <section className="tour">
+        <h2>Đường đi từng ngày</h2>
+        <div className="road-bar">
+          <nav aria-label="Tới ngày">
+            {stages.map((s) => <button key={s.from} aria-current={s === current ? "step" : undefined} aria-label={span(s)} onClick={() => road.current?.goTo(s.first + 1)}>{brief(s)}</button>)}
+          </nav>
+          <p><strong>{now.time}</strong> <span>tới {legs[now.leg].to.name}</span></p>
+        </div>
+        <div className="tour-body">
           <WindingRoad
             ref={road} legs={legs} stops={stops}
-            onSpot={({ leg, hours }) => {
+            onSpot={({ leg, hours, u }) => {
               const time = `Ngày ${Math.floor(hours / 24) + 1}, ${clock(hours % 24)}`;
               setNow((n) => (n.leg === leg && n.time === time ? n : { leg, time }));
+              map.current?.move(leg, u);
             }}
           />
+          <aside className="tour-view" aria-label="Ảnh và bản đồ của chặng đang xem">
+            {look !== "high-contrast" && <StopPhotos place={place.id} legs={legs} leg={now.leg} />}
+            <JourneyMap ref={map} place={place} start={start.name} legs={legs} onStop={(stop) => road.current?.goTo(stop)} />
+          </aside>
+        </div>
+      </section>
+
+      <div className="page stack">
+        <section>
           {days < place.days && <p className="note note-warning">Chuyến của bạn ngắn hơn lịch gợi ý {place.days - days} ngày, nên hành trình dừng ở ngày {days}.</p>}
-          <p className="small muted">Giờ, quãng đường và độ cao là số gần đúng. Đường vẽ không theo tỉ lệ bản đồ.</p>
+          <p className="small muted">Giờ, quãng đường và độ cao là số gần đúng. Bản đồ vẽ đường bộ thật khi có dữ liệu, còn chặng bay, đi thuyền và một số đường mòn là nét nối.</p>
         </section>
 
         <div className="row">

@@ -54,8 +54,10 @@ Cài đặt  /settings ── Nguồn dữ liệu và giấy phép  /about
 - **Nội dung theo thứ tự:**
   - Banner lớn với tên địa danh lấp sau núi.
   - Bộ thẻ bài "Đừng bỏ lỡ": mỗi thẻ có hình riêng và số ngày ghé, bấm "Xem trên đường đi" để tới đúng ngày đó. Điểm không nằm trong lịch ghi "Ngoài lịch".
-  - Đường đi uốn từ trên xuống: chặng lâu thì đường dài và nhiều khúc cua hơn, bay và đi thuyền vẽ bằng nét mảnh. Mỗi điểm dừng có phương tiện, quãng đường, thời gian và số mét lên hoặc xuống dốc.
-- **Khi cuộn:** đường vẽ tới đâu, người đi tới đó. Thanh ngày dính ở trên cho biết ngày, giờ, nơi sắp tới, và bấm được để nhảy ngày.
+  - Bên trái là đường uốn từ trên xuống: chặng lâu thì đường dài và nhiều khúc cua hơn, bay và đi thuyền vẽ bằng nét mảnh. Mỗi điểm dừng có phương tiện, quãng đường, thời gian và số mét lên hoặc xuống dốc.
+  - Bên phải là khung dính gồm ảnh lớn của nơi sắp tới và bản đồ địa hình có ghim ảnh. Bấm vào ghim để tới điểm dừng đó.
+- **Khi cuộn:** đường vẽ tới đâu, người đi tới đó, cả trên đường uốn lẫn trên bản đồ. Sang chặng mới thì ảnh lớn trượt dọc và bản đồ dời theo. Thanh ngày dính ở trên cho biết ngày, giờ, nơi sắp tới, và bấm được để nhảy ngày.
+- **Màn hình hẹp:** bản đồ dính ở trên, ảnh nằm trong từng điểm dừng.
 - **Chuyến đã lưu** dùng cùng trang này, có thêm ngày thật và dừng đúng số ngày đã chọn.
 - **Nút chính:** Lên chuyến đi này, hoặc Về chuyến đi nếu mở từ chuyến đã lưu.
 - **Khi máy bật giảm chuyển động:** đường hiện đủ ngay, không có người đi, thẻ xếp thẳng hàng.
