@@ -2,7 +2,10 @@
 @media (max-width: 900px) {
   .two { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "side" "main"; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .map-split, .tour { grid-template-columns: minmax(0, 1fr); }
+  .tour { grid-template-columns: minmax(0, 1fr); }
+  .map-split { flex-direction: column; align-items: stretch; }
+  .map-side { width: 100%; }
+  .map-cell { flex: none; }
   .tour-view { position: static; }
   .scene-card .scene-title { font-size: 56px; }
   .scene-wide { height: 300px; }
