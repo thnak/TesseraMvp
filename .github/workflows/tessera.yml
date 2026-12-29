@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: MIT
+# Bản chạy bằng Tessera (thư mục tessera/) được build và kiểm thử với nhánh main mới nhất của
+# Tessera, nên một thay đổi làm vỡ app ở bên framework sẽ lộ ra ở đây.
+name: Tessera
+
+on:
+  push:
+    branches: [main]
+    paths: ['tessera/**', 'src/data/**', 'src/mapView.ts', 'public/**', 'assets/theme/**', '.github/workflows/tessera.yml']
+  pull_request:
+    paths: ['tessera/**', 'src/data/**', 'src/mapView.ts', 'public/**', 'assets/theme/**', '.github/workflows/tessera.yml']
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: thnak/Tessera
+          ref: main
+          path: tessera-framework
+
+      - name: Công cụ
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mold cmake ninja-build clang ccache libvulkan-dev \
+            mesa-vulkan-drivers glslc glslang-tools libx11-dev xvfb xauth libcurl4-openssl-dev
+          icd="$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -n1)"
+          echo "VK_DRIVER_FILES=$icd" >> "$GITHUB_ENV"
+          echo "VK_ICD_FILENAMES=$icd" >> "$GITHUB_ENV"
+
+      - name: Phụ thuộc của bản mẫu (tools/gen.mjs đọc dữ liệu từ đó)
+        run: npm ci
+
+      - name: Cấu hình
+        working-directory: tessera
+        run: >
+          CC=clang CXX=clang++ cmake --preset release
+          -DTESSERA_SOURCE_DIR="$GITHUB_WORKSPACE/tessera-framework"
+          -DTESSERA_PRECOMPILE_STD_HEADERS=OFF
+
+      - name: Build
+        working-directory: tessera
+        run: cmake --build --preset release --target voyage voyage_domain_tests voyage_app_tests
+
+      - name: Kiểm thử headless
+        working-directory: tessera
+        run: ctest --preset release -R voyage_
+
+      - name: Chụp thử bằng lavapipe
+        working-directory: tessera
+        run: |
+          xvfb-run -a build/release/voyage --capture build/release/explore.png --today 20261229 | tee build/release/capture.log
+          grep -q 'voyage: captured' build/release/capture.log
