@@ -146,6 +146,9 @@ int run_script(const Script& script, const tessera::ui::style::PreparedStyleShee
         service.set_scheme(script.scheme == "dark" ? 2
                            : script.scheme == "high-contrast" ? 3
                                                               : 1);
+        // Như main.cpp: đẩy đường dẫn đầu tiên để Routes có gì để dựng ngay khung đầu (#1231).
+        service.go("/");
+        (void)composed->nav().commit();
         app.mount(composed->services());
         app.update();
     };
