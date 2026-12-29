@@ -1,0 +1,331 @@
+// SPDX-License-Identifier: MIT
+// Kiểu các bản ghi mà VoyageService công bố cho TSX.
+
+export type VChip = {
+  k: int;
+  label: string;
+  note: string;
+  on: boolean;
+};
+
+export type VTextRow = {
+  k: int;
+  text: string;
+};
+
+export type VCard = {
+  k: int;
+  id: string;
+  name: string;
+  look: string;
+  verdict: string;
+  vcls: string;
+  reason: string;
+  price: string;
+  travel: string;
+  back: string;
+  front: string;
+  title: string;
+  tcls: string;
+  month: int;
+  s1: string;
+  s2: string;
+  s3: string;
+  s4: string;
+  s5: string;
+  s6: string;
+  s7: string;
+  s8: string;
+  s9: string;
+  s10: string;
+  s11: string;
+  s12: string;
+};
+
+export type VCalRow = {
+  k: int;
+  id: string;
+  name: string;
+  month: int;
+  s1: string;
+  s2: string;
+  s3: string;
+  s4: string;
+  s5: string;
+  s6: string;
+  s7: string;
+  s8: string;
+  s9: string;
+  s10: string;
+  s11: string;
+  s12: string;
+};
+
+export type VExploreInfo = {
+  heading: string;
+  lead: string;
+  summary: string;
+  empty: boolean;
+  emptyText: string;
+  relax: string;
+  listView: boolean;
+};
+
+export type VMapInfo = {
+  selected: string;
+  saigon: boolean;
+  zoom: int;
+  showHaGiang: boolean;
+  tipHaGiang: string;
+  clsHaGiang: string;
+  showSahara: boolean;
+  tipSahara: string;
+  clsSahara: string;
+  showUluru: boolean;
+  tipUluru: string;
+  clsUluru: string;
+  showIceland: boolean;
+  tipIceland: string;
+  clsIceland: string;
+  showPatagonia: boolean;
+  tipPatagonia: string;
+  clsPatagonia: string;
+  showBanff: boolean;
+  tipBanff: string;
+  clsBanff: string;
+};
+
+export type VPlaceView = {
+  id: string;
+  name: string;
+  about: string;
+  notFits: string;
+  month: int;
+  verdict: string;
+  vcls: string;
+  reason: string;
+  weatherTitle: string;
+  weatherNote: string;
+  costIntro: string;
+  advice: string;
+  planTitle: string;
+  travelLine: string;
+  visa: string;
+  time: string;
+  money: string;
+  language: string;
+  book: string;
+  pack: string;
+  total: string;
+  summaryMonth: string;
+  summaryText: string;
+  back: string;
+  front: string;
+  title: string;
+  tcls: string;
+  s1: string;
+  s2: string;
+  s3: string;
+  s4: string;
+  s5: string;
+  s6: string;
+  s7: string;
+  s8: string;
+  s9: string;
+  s10: string;
+  s11: string;
+  s12: string;
+};
+
+export type VWeather = {
+  k: int;
+  hi: string;
+  lo: string;
+  wet: string;
+  top: int;
+  h: int;
+  cls: string;
+  lcls: string;
+};
+
+export type VCostRow = {
+  k: int;
+  name: string;
+  note: string;
+  value: string;
+};
+
+export type VPriceCol = {
+  k: int;
+  value: string;
+  h: int;
+  cls: string;
+  lcls: string;
+};
+
+export type VStageRow = {
+  k: int;
+  day: string;
+  title: string;
+  text: string;
+  now: boolean;
+};
+
+export type VSightRow = {
+  k: int;
+  name: string;
+  text: string;
+};
+
+export type VJourney = {
+  place: string;
+  title: string;
+  lead: string;
+  leg: int;
+  time: string;
+  dark: boolean;
+  photos: boolean;
+  photo: string;
+  photoName: string;
+  photoCredit: string;
+  note: string;
+  isShort: boolean;
+  hasTrip: boolean;
+  back: string;
+  front: string;
+  bigTitle: string;
+  tcls: string;
+};
+
+export type VDayTab = {
+  k: int;
+  label: string;
+  on: boolean;
+};
+
+export type VDeck = {
+  k: int;
+  name: string;
+  text: string;
+  photo: string;
+  hasPhoto: boolean;
+  dayText: string;
+  day: int;
+  hasDay: boolean;
+};
+
+export type VStopRow = {
+  k: int;
+  isStart: boolean;
+  hasStage: boolean;
+  span: string;
+  stageTitle: string;
+  stageText: string;
+  name: string;
+  mode: string;
+  meta: string;
+  photo: string;
+  on: boolean;
+};
+
+export type VPlanView = {
+  title: string;
+  lead: string;
+  editing: boolean;
+  date: int;
+  today: int;
+  valid: boolean;
+  invalid: string;
+  verdict: string;
+  vcls: string;
+  reason: string;
+  noteCls: string;
+  daysText: string;
+  suggest: string;
+  peopleText: string;
+  costTitle: string;
+  total: string;
+  perPerson: string;
+  dates: string;
+  hasBefore: boolean;
+  before: string;
+  save: string;
+  summary: string;
+  daysMin: boolean;
+  daysMax: boolean;
+  peopleMin: boolean;
+  peopleMax: boolean;
+  back: string;
+  front: string;
+  tname: string;
+  tcls: string;
+};
+
+export type VTripRow = {
+  id: int;
+  name: string;
+  range: string;
+  status: string;
+};
+
+export type VTripsView = {
+  empty: boolean;
+  hasNext: boolean;
+  hasLater: boolean;
+  hasPast: boolean;
+  nextId: int;
+  status: string;
+  name: string;
+  line: string;
+  budget: string;
+  back: string;
+  front: string;
+  title: string;
+  tcls: string;
+  look: string;
+};
+
+export type VTripView = {
+  id: int;
+  name: string;
+  status: string;
+  meta: string;
+  leftLabel: string;
+  leftValue: string;
+  over: boolean;
+  spent: string;
+  pct: int;
+  packedText: string;
+  shortText: string;
+  isShort: boolean;
+  hasFree: boolean;
+  freeTitle: string;
+  freeText: string;
+  hasExpenses: boolean;
+  error: string;
+  hasError: boolean;
+  kind: int;
+  confirm: boolean;
+  visa: string;
+  book: string;
+  money: string;
+  deleteTitle: string;
+};
+
+export type VExpense = {
+  id: int;
+  label: string;
+  amount: string;
+  aria: string;
+};
+
+export type VPack = {
+  k: int;
+  name: string;
+  on: boolean;
+};
+
+export type VSettingsView = {
+  data: string;
+  confirm: boolean;
+};

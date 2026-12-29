@@ -1,0 +1,505 @@
+{
+  "version": 1,
+  "services": [
+    {
+      "id": "tessera.voyage",
+      "name": "VoyageService",
+      "cpp": {
+        "type": "voyage::VoyageService",
+        "header": "service.hpp"
+      },
+      "methods": [
+        {
+          "name": "go",
+          "params": [
+            {
+              "name": "path",
+              "type": "string"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "open",
+          "params": [
+            {
+              "name": "id",
+              "type": "string"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "open_at",
+          "params": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "journey",
+          "params": [
+            {
+              "name": "id",
+              "type": "string"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "plan",
+          "params": [
+            {
+              "name": "id",
+              "type": "string"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "open_trip",
+          "params": [
+            {
+              "name": "id",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "set_month",
+          "params": [
+            {
+              "name": "month",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "set_budget",
+          "params": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "set_style",
+          "params": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "set_view",
+          "params": [
+            {
+              "name": "view",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "relax_budget",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "map_select",
+          "params": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "map_zoom",
+          "params": [
+            {
+              "name": "step",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "select_leg",
+          "params": [
+            {
+              "name": "leg",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "select_stage",
+          "params": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "select_day",
+          "params": [
+            {
+              "name": "day",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "prev_leg",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "next_leg",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "set_date",
+          "params": [
+            {
+              "name": "date",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "change_days",
+          "params": [
+            {
+              "name": "step",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "change_people",
+          "params": [
+            {
+              "name": "step",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "set_level",
+          "params": [
+            {
+              "name": "level",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "set_home",
+          "params": [
+            {
+              "name": "home",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "save_trip",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "discard_edit",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "edit_trip",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "trip_journey",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "set_kind",
+          "params": [
+            {
+              "name": "kind",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "set_amount",
+          "params": [
+            {
+              "name": "text",
+              "type": "string"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "add_expense",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "remove_expense",
+          "params": [
+            {
+              "name": "id",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "toggle_pack",
+          "params": [
+            {
+              "name": "index",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "ask_delete",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "cancel_delete",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "delete_trip",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "set_scheme",
+          "params": [
+            {
+              "name": "scheme",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "set_default_home",
+          "params": [
+            {
+              "name": "home",
+              "type": "int"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "ask_reset",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "cancel_reset",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "reset_all",
+          "params": [],
+          "returns": "void"
+        },
+        {
+          "name": "system_dark",
+          "params": [
+            {
+              "name": "dark",
+              "type": "bool"
+            }
+          ],
+          "returns": "void"
+        }
+      ],
+      "observables": [
+        {
+          "name": "page",
+          "type": "string"
+        },
+        {
+          "name": "root_class",
+          "type": "string"
+        },
+        {
+          "name": "trips_count",
+          "type": "int"
+        },
+        {
+          "name": "trips_label",
+          "type": "string"
+        },
+        {
+          "name": "explore",
+          "type": "VExploreInfo"
+        },
+        {
+          "name": "months",
+          "type": "list<VChip>"
+        },
+        {
+          "name": "budgets",
+          "type": "list<VChip>"
+        },
+        {
+          "name": "styles",
+          "type": "list<VChip>"
+        },
+        {
+          "name": "views",
+          "type": "list<VChip>"
+        },
+        {
+          "name": "cards",
+          "type": "list<VCard>"
+        },
+        {
+          "name": "selected_card",
+          "type": "list<VCard>"
+        },
+        {
+          "name": "calendar",
+          "type": "list<VCalRow>"
+        },
+        {
+          "name": "map_info",
+          "type": "VMapInfo"
+        },
+        {
+          "name": "place",
+          "type": "VPlaceView"
+        },
+        {
+          "name": "fits",
+          "type": "list<VTextRow>"
+        },
+        {
+          "name": "weather",
+          "type": "list<VWeather>"
+        },
+        {
+          "name": "cost_rows",
+          "type": "list<VCostRow>"
+        },
+        {
+          "name": "price_cols",
+          "type": "list<VPriceCol>"
+        },
+        {
+          "name": "stages",
+          "type": "list<VStageRow>"
+        },
+        {
+          "name": "sights",
+          "type": "list<VSightRow>"
+        },
+        {
+          "name": "dest_map",
+          "type": "VMapInfo"
+        },
+        {
+          "name": "journey_view",
+          "type": "VJourney"
+        },
+        {
+          "name": "day_tabs",
+          "type": "list<VDayTab>"
+        },
+        {
+          "name": "deck",
+          "type": "list<VDeck>"
+        },
+        {
+          "name": "stops",
+          "type": "list<VStopRow>"
+        },
+        {
+          "name": "plan_view",
+          "type": "VPlanView"
+        },
+        {
+          "name": "levels",
+          "type": "list<VChip>"
+        },
+        {
+          "name": "homes",
+          "type": "list<VChip>"
+        },
+        {
+          "name": "trips_view",
+          "type": "VTripsView"
+        },
+        {
+          "name": "later",
+          "type": "list<VTripRow>"
+        },
+        {
+          "name": "past",
+          "type": "list<VTripRow>"
+        },
+        {
+          "name": "trip_view",
+          "type": "VTripView"
+        },
+        {
+          "name": "expenses",
+          "type": "list<VExpense>"
+        },
+        {
+          "name": "packs",
+          "type": "list<VPack>"
+        },
+        {
+          "name": "amount",
+          "type": "string"
+        },
+        {
+          "name": "schemes",
+          "type": "list<VChip>"
+        },
+        {
+          "name": "settings",
+          "type": "VSettingsView"
+        }
+      ]
+    }
+  ]
+}

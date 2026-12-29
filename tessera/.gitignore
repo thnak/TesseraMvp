@@ -1,0 +1,8 @@
+build/
+assets/
+packages/
+gen/
+ui/gen/
+voyage-data/
+*.png
+!docs/images/*.png

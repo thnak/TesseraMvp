@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: MIT
+//
+// Nơi ghép ứng dụng: bảng đường dẫn, router, service, stylesheet và theme. Cửa sổ, chế độ chụp ảnh
+// và kiểm thử đều dùng chung, nên chúng chạy đúng cùng một ứng dụng.
+#pragma once
+
+#include "service.hpp"
+
+#include "tessera/app/host.hpp"
+#include "tessera/appfw/navigation_route.hpp"
+#include "tessera/appfw/navigation_stack.hpp"
+#include "tessera/appfw/overlay_service.hpp"
+#include "tessera/appfw/router_service.hpp"
+#include "tessera/appfw/service_context.hpp"
+
+#include <memory>
+#include <string>
+
+namespace voyage {
+
+/** OverlayHost chỉ có sau khi host được dựng, nên service giữ con trỏ gắn muộn. */
+class DeferredOverlay final : public tessera::appfw::OverlayService {
+  public:
+    void bind(tessera::ui::OverlayHost& host) noexcept { host_ = &host; }
+    [[nodiscard]] tessera::ui::OverlayHost& host() noexcept override { return *host_; }
+
+  private:
+    tessera::ui::OverlayHost* host_ = nullptr;
+};
+
+class Composition {
+  public:
+    /** `today` dạng yyyymmdd. Trả về nullptr và ghi `error` khi không dựng được. */
+    [[nodiscard]] static std::unique_ptr<Composition>
+    create(tessera::ui::UpdateScheduler& scheduler, int today, std::string& error);
+
+    [[nodiscard]] VoyageService& voyage() noexcept { return *voyage_; }
+    [[nodiscard]] tessera::appfw::NavController& nav() noexcept { return *controller_; }
+    [[nodiscard]] tessera::appfw::ServiceContext& services() noexcept { return services_; }
+    void attach_overlays(tessera::ui::OverlayHost& host) noexcept { overlay_.bind(host); }
+
+  private:
+    Composition() = default;
+
+    std::unique_ptr<tessera::appfw::RouteTable> table_;
+    std::unique_ptr<tessera::appfw::NavController> controller_;
+    std::unique_ptr<tessera::appfw::NavRouterService> router_;
+    std::unique_ptr<VoyageService> voyage_;
+    DeferredOverlay overlay_;
+    tessera::appfw::ServiceContext services_;
+};
+
+/** Gói tessera-ui và các stylesheet của Voyage; rỗng khi thiếu tệp. Chạy từ thư mục tessera/. */
+[[nodiscard]] std::string load_css();
+/** Đăng ký 15 theme của bản thiết kế (assets/theme/voyage.theme.json). */
+[[nodiscard]] bool register_themes(tessera::app::AppHost& host, std::string& error);
+[[nodiscard]] std::vector<std::string> font_paths();
+[[nodiscard]] std::string read_text(const std::string& path);
+
+} // namespace voyage

@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: MIT
+import { VPlanView, VChip } from "./types";
+import { useService, useObservable } from "tessera";
+import { DatePicker } from "tessera-ui/DatePicker";
+import { Scene } from "./Scene";
+import { Choice } from "./Choice";
+import { CostTable } from "./CostTable";
+import { CountStepper } from "./CountStepper";
+import { Btn } from "./Btn";
+
+export function Plan() {
+  const voyage = useService<VoyageService>();
+  const v = useObservable(voyage.plan_view);
+  const levels = useObservable(voyage.levels);
+  const homes = useObservable(voyage.homes);
+  return (
+    <Scroll className="scroll">
+      <Scene cls="scene scene-slim" back={v.back} front={v.front} title={v.tname} tcls={v.tcls} />
+      <View className="page two">
+        <View className="two-head">
+          <Text className="h1">{v.title}</Text>
+          <Text className="lead">{v.lead}</Text>
+        </View>
+        <View className="two-main">
+          <View className="section">
+            <Text className="h2">Khi nào và mấy người</Text>
+            <DatePicker label="Ngày đi" controlled={true} value={v.date} today={v.today} onChange={(date: int) => voyage.set_date(date)}
+              weekdays={["CN", "T2", "T3", "T4", "T5", "T6", "T7"]}
+              monthNames={["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"]} />
+            {v.valid && (
+              <View className={v.noteCls}>
+                <Text className={v.vcls}>{v.verdict}</Text>
+                <Text>{v.reason}</Text>
+              </View>
+            )}
+            {!v.valid && <Text className="note note-danger" role="alert">{v.invalid}</Text>}
+            <CountStepper label="Đi mấy ngày" text={v.daysText} atMin={v.daysMin} atMax={v.daysMax} onStep={(step: int) => voyage.change_days(step)} />
+            <Text>{v.suggest}</Text>
+            <CountStepper label="Đi mấy người" text={v.peopleText} atMin={v.peopleMin} atMax={v.peopleMax} onStep={(step: int) => voyage.change_people(step)} />
+          </View>
+          <View className="section">
+            <Text className="h2">Chỗ ở</Text>
+            <View className="choices">
+              {levels.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} group="level" k={o.k} />)}
+            </View>
+          </View>
+          <View className="section">
+            <Text className="h2">Đi từ đâu</Text>
+            <View className="choices">
+              {homes.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} group="home" k={o.k} />)}
+            </View>
+          </View>
+          <View className="section">
+            <Text className="h2">{v.title}</Text>
+            <CostTable />
+          </View>
+        </View>
+        <View className="two-side summary">
+          <Text>{v.summary}</Text>
+          <Text className="kpi">{v.total}</Text>
+          <Text>{v.perPerson}</Text>
+          {v.valid && <Text>{v.dates}</Text>}
+          {v.hasBefore && <Text>{v.before}</Text>}
+          <Btn label={v.save} kind="primary" disabled={!v.valid} onPress={() => voyage.save_trip()} />
+          {v.editing && <Btn label="Bỏ thay đổi" kind="plain" disabled={false} onPress={() => voyage.discard_edit()} />}
+          <Text className="small muted">Voyage là bản demo. Lưu chuyến đi không mất tiền và không đặt vé.</Text>
+        </View>
+      </View>
+    </Scroll>
+  );
+}

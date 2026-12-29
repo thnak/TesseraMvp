@@ -1,0 +1,60 @@
+/* SPDX-License-Identifier: MIT */
+.road-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; }
+.tour { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; row-gap: 24px; align-items: start; }
+.road { display: flex; flex-direction: column; }
+.road-stop { display: flex; flex-direction: column; gap: 4px; padding: 16px 0 16px 20px; border-inline-start: 4px solid var(--border); }
+.road-on { border-inline-start-color: var(--accent); background: var(--surface-raised); }
+.road-day { font-weight: 600; color: var(--on-accent-subtle); }
+.road-place { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.road-photo { width: 100%; max-width: 420px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-lg); }
+.tour-view { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 0; }
+.stop-photo { display: flex; flex-direction: column; gap: 4px; }
+.stop-image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-lg); }
+.mode-icon { width: 22px; height: 22px; flex-shrink: 0; }
+.deck { width: 100%; height: 430px; flex-shrink: 0; }
+.deck-row { display: flex; gap: 16px; }
+.deck-card { display: flex; flex-direction: column; gap: 8px; width: 260px; flex-shrink: 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.deck-photo { width: 100%; height: 160px; flex-shrink: 0; object-fit: cover; border-radius: var(--radius-md); }
+.deck-blank { background: var(--surface-sunken); }
+
+.journey-map { display: flex; flex-direction: column; gap: 4px; }
+.sheet { position: relative; width: 100%; overflow: hidden; border-radius: var(--radius-lg); background: var(--map-water); }
+.sheet-image, .map-way-layer, .map-done-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.map-layer { width: 100%; height: 100%; }
+.map-way-layer { color: var(--on-surface-muted); }
+.map-done-layer { color: var(--accent); }
+.pin { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; cursor: pointer; }
+.pin-photo { width: 36px; height: 36px; border-radius: 18px; border: 2px solid var(--surface); object-fit: cover; }
+.pin-dot { width: 12px; height: 12px; margin: 12px; border-radius: 6px; background: var(--on-surface); }
+.traveller { position: absolute; display: flex; flex-direction: column; align-items: center; width: 160px; margin: -40px 0 0 -80px; }
+.traveller-badge { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 18px; color: var(--on-accent); background: var(--accent); }
+.traveller-name { padding: 0 8px; border-radius: var(--radius-sm); font-weight: 600; background: var(--surface); }
+.map-credit { font-size: var(--font-size-label); line-height: var(--line-height-label); color: var(--on-surface-muted); }
+
+/* Bản đồ thế giới */
+.map { position: relative; width: 100%; overflow: hidden; border-radius: var(--radius-lg); background: var(--map-water); }
+.map-stage { position: relative; width: 100%; aspect-ratio: 360 / 138; }
+/* TESSERA-GAP V-13: chưa kéo và lăn chuột được; phóng bằng nút, mỗi mức một hệ số cố định. */
+.map-zoom-2 { transform: scale(1.6); }
+.map-zoom-3 { transform: scale(2.4); }
+.map-zoom-4 { transform: scale(3.4); }
+.map-land-layer, .map-route-layer, .map-route-on-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.map-land-layer { color: var(--map-land); }
+.map-route-layer { color: var(--on-surface-muted); opacity: 0.45; }
+.map-route-on-layer { color: var(--accent); }
+.map-home, .map-island { position: absolute; display: flex; gap: 4px; align-items: center; margin: -4px 0 0 -4px; }
+.map-island { margin: -2px 0 0 -2px; }
+.map-home-dot { width: 8px; height: 8px; border-radius: 4px; background: var(--on-surface); }
+.map-island-dot { width: 4px; height: 4px; border-radius: 2px; background: var(--on-surface); }
+.map-island-text { font-size: var(--font-size-label); }
+.map-text { font-size: var(--font-size-label); line-height: var(--line-height-label); font-weight: 600; white-space: nowrap; }
+.map-pin { position: absolute; display: flex; gap: 4px; align-items: center; margin: -9px 0 0 -7px; cursor: pointer; }
+.map-pin-left { flex-direction: row-reverse; transform: translateX(-100%); margin-left: 7px; }
+.map-pin-ha-giang { margin-top: -18px; }
+.map-dot { width: 14px; height: 14px; border-radius: 7px; border: 2px solid var(--on-surface); }
+.pin-best .map-dot { background: var(--best); }
+.pin-ok .map-dot { background: var(--best-subtle); }
+.pin-avoid .map-dot { background: var(--season-avoid); }
+.pin-on .map-text { font-weight: 700; color: var(--on-accent-subtle); }
+.map-tools { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; }
+.map-tool { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); cursor: pointer; }

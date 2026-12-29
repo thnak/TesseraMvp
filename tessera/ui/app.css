@@ -1,0 +1,143 @@
+/* SPDX-License-Identifier: MIT */
+/* Chuyển từ src/styles của bản mẫu. Màu và kích thước đến từ assets/theme. */
+.app { display: flex; flex-direction: column; width: 100%; height: 100%; font-size: var(--font-size-body); line-height: var(--line-height-body); color: var(--on-surface); background: var(--surface); }
+.page-host { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+/* TESSERA-GAP V-31: danh sách đến sau làm neo cuộn dời trang khỏi đầu, nên tắt overflow-anchor. */
+.scroll { flex: 1; min-height: 0; width: 100%; overflow-anchor: none; }
+/* TESSERA-GAP V-01: font-family chưa chọn được font; tiêu đề đặt font-weight 800 để lấy Phudu. */
+.hero { font-weight: 800; font-size: 48px; line-height: 56px; }
+.brand { margin-inline-end: auto; display: flex; align-items: center; font-weight: 800; font-size: 24px; cursor: pointer; }
+.h1 { font-size: var(--font-size-display); line-height: var(--line-height-display); font-weight: 700; }
+.h2 { font-size: var(--font-size-title); line-height: var(--line-height-title); font-weight: 600; }
+.h3, .h4, .strong { font-weight: 600; }
+.kpi { font-size: var(--font-size-kpi); line-height: var(--line-height-kpi); font-weight: 700; }
+.small { font-size: var(--font-size-label); line-height: var(--line-height-label); }
+.muted { color: var(--on-surface-muted); }
+.lead { max-width: 640px; }
+.over { color: var(--on-danger-subtle); }
+
+.nav { display: flex; align-items: stretch; gap: 24px; height: 56px; flex-shrink: 0; padding: 0 24px; border-bottom: 1px solid var(--border); }
+.nav-link { display: flex; align-items: center; border-block: 3px solid transparent; cursor: pointer; }
+.nav-on { font-weight: 600; border-bottom-color: var(--accent); }
+
+.page { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 1168px; margin-inline: auto; padding: 40px 24px 64px; }
+.section { display: flex; flex-direction: column; gap: 12px; align-items: stretch; margin-top: 24px; }
+.stack-tight { display: flex; flex-direction: column; gap: 4px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 32px; }
+/* TESSERA-GAP V-28: grid-template viết gộp làm mất vùng, nên khai báo areas và columns riêng. */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-areas: "head side" "main side"; column-gap: 48px; row-gap: 16px; align-items: start; }
+.two-head { grid-area: head; display: flex; flex-direction: column; gap: 12px; }
+.two-main { grid-area: main; display: flex; flex-direction: column; gap: 16px; }
+.two-side { grid-area: side; }
+.summary { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: var(--radius-lg); background: var(--surface-raised); }
+
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); cursor: pointer; }
+.choice:hover { background: var(--surface-hover); }
+.choice-on, .choice-on:hover { border-color: var(--accent); color: var(--on-accent); background: var(--accent); font-weight: 600; }
+.choice-note { font-size: var(--font-size-label); line-height: var(--line-height-label); }
+.btn { display: flex; align-items: center; justify-content: center; align-self: flex-start; min-width: 40px; min-height: 40px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); font-weight: 600; background: var(--surface); cursor: pointer; }
+.btn:hover { background: var(--surface-hover); }
+.btn-primary, .btn-primary:hover { border-color: var(--accent); color: var(--on-accent); background: var(--accent); }
+.btn-off { opacity: var(--opacity-disabled); cursor: default; }
+.link { text-decoration: underline; cursor: pointer; align-self: flex-start; }
+.danger { color: var(--on-danger-subtle); }
+.ask { display: flex; flex-direction: column; gap: 12px; padding: 24px; margin-top: 16px; border-radius: var(--radius-lg); background: var(--surface-raised); }
+.empty { display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: var(--radius-lg); background: var(--surface-raised); }
+.note { display: flex; flex-direction: column; gap: 8px; max-width: 640px; padding: 12px 16px; border-radius: var(--radius-md); background: var(--surface-raised); }
+.note-warning { color: var(--on-warning-subtle); background: var(--warning-subtle); }
+.note-danger { color: var(--on-danger-subtle); background: var(--danger-subtle); }
+
+/* Cảnh ba lớp: ảnh, tên địa danh, rồi chính ảnh đã bỏ trời. */
+.scene { position: relative; overflow: hidden; width: 100%; flex-shrink: 0; background: var(--place-sky-bottom); }
+.scene-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.scene-dark .scene-layer { filter: brightness(0.5) saturate(0.85); }
+.scene-title { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; font-weight: 800; line-height: 1; margin-top: -0.84em; color: var(--place-title); }
+.scene-card { aspect-ratio: 2 / 1; border-radius: var(--radius-lg); }
+/* TESSERA-GAP V-24: clamp(), min() và calc() với vw bị bỏ qua; dùng mốc @media. */
+.scene-card .scene-title { top: 48%; font-size: 56px; }
+.scene-wide { height: 420px; }
+.scene-wide .scene-title { top: 56%; font-size: 150px; }
+.scene-banner { height: 360px; }
+.scene-banner .scene-title { top: 60%; font-size: 130px; }
+.scene-slim { height: 240px; }
+.scene-slim .scene-title { top: 76%; font-size: 100px; }
+
+.verdict { align-self: flex-start; padding: 2px 8px; border-radius: var(--radius-sm); font-weight: 600; }
+.verdict-best { color: var(--on-best); background: var(--best); }
+.verdict-ok { color: var(--on-best-subtle); background: var(--best-subtle); }
+.verdict-avoid { color: var(--on-surface); background: var(--surface-sunken); }
+.strip { display: flex; align-items: flex-end; gap: 3px; width: 100%; max-width: 560px; }
+.strip-cell { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; flex: 1; min-width: 0; }
+.strip-tap { min-height: 56px; cursor: pointer; }
+.bar { border-radius: 3px; min-width: 14px; }
+.bar-best { height: 28px; border: 1px solid var(--best-strong); background: var(--best); }
+.bar-ok { height: 17px; border: 1px solid var(--best-strong); background: var(--best-subtle); }
+.bar-avoid { height: 6px; background: var(--season-avoid); }
+.strip-label { border-radius: 3px; text-align: center; font-size: var(--font-size-label); line-height: var(--line-height-label); }
+.strip-now { color: var(--surface); background: var(--on-surface); }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; }
+.legend-item { display: flex; align-items: flex-end; gap: 8px; }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; }
+.place-card { display: flex; flex-direction: column; gap: 8px; align-items: stretch; border-radius: var(--radius-lg); cursor: pointer; }
+.place-card:hover .h3 { text-decoration: underline; }
+.map-split { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 24px; row-gap: 24px; align-items: start; }
+
+.calendar { display: flex; flex-direction: column; }
+.cal-row { display: flex; align-items: stretch; border-bottom: 1px solid var(--border); min-height: 44px; }
+.cal-name { display: flex; align-items: center; width: 120px; flex-shrink: 0; font-weight: 600; cursor: pointer; }
+.cal-cell { display: flex; flex-direction: column; justify-content: flex-end; flex: 1; min-width: 0; padding: 0 3px 6px; }
+.cal-col { background: var(--surface-raised); }
+.cal-month { display: flex; align-items: center; justify-content: center; flex: 1; min-width: 0; border-radius: var(--radius-sm); cursor: pointer; }
+.cal-now { font-weight: 700; color: var(--surface); background: var(--on-surface); }
+
+.tick { padding-inline-start: 16px; border-inline-start: 3px solid var(--accent); }
+.sights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 20px; }
+.sight { display: flex; flex-direction: column; gap: 4px; }
+.fact { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border); }
+.fact-name { width: 160px; flex-shrink: 0; font-weight: 600; }
+.fact-text { flex: 1; min-width: 0; }
+.timeline { display: flex; flex-direction: column; }
+.timeline-row { display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid var(--border); }
+.timeline-now { background: var(--surface-selected); }
+.timeline-day { width: 130px; flex-shrink: 0; font-weight: 600; color: var(--on-accent-subtle); }
+.timeline-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+
+.cost { display: flex; flex-direction: column; }
+.cost-row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.cost-what { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.cost-value { white-space: nowrap; }
+.weather, .price { display: flex; gap: 4px; align-items: flex-end; }
+.weather-col { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; font-size: var(--font-size-label); line-height: var(--line-height-label); }
+.weather-now { background: var(--surface-raised); }
+.weather-plot { display: flex; flex-direction: column; align-items: center; height: 190px; }
+.weather-gap { width: 1px; flex-shrink: 0; }
+.weather-bar { width: 12px; flex-shrink: 0; border-radius: 6px; background: var(--border-strong); }
+.weather-now .weather-bar { background: var(--accent); }
+.weather-month.strong { font-weight: 700; }
+.weather-wet { align-self: stretch; text-align: center; border-top: 1px solid var(--border); }
+.price-col { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; flex: 1; min-width: 0; cursor: pointer; }
+.price-value { text-align: center; font-size: var(--font-size-label); line-height: var(--line-height-label); }
+.price-bar { border-radius: var(--radius-sm); }
+
+.stepper { display: flex; align-items: center; gap: 12px; }
+.stepper-label { min-width: 120px; }
+.stepper-value { min-width: 80px; text-align: center; font-weight: 600; }
+
+.trip-next { display: flex; gap: 24px; align-items: center; cursor: pointer; }
+.trip-next-scene { flex: 1; min-width: 0; }
+.trip-next-text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.trip-row { display: flex; gap: 16px; padding: 16px 8px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.trip-row:hover { background: var(--surface-hover); }
+.trip-col { flex: 1; min-width: 0; }
+.meter { height: 10px; flex-shrink: 0; border-radius: 5px; overflow: hidden; background: var(--surface-pressed); }
+.meter-fill { height: 10px; background: var(--accent); }
+.expense { display: flex; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+.expense-label { flex: 1; min-width: 0; }
+.credits { display: flex; flex-direction: column; gap: 16px; }
+.credit-group { display: flex; flex-direction: column; gap: 8px; }
+.credit { display: flex; gap: 16px; }
+.credit-what { width: 240px; flex-shrink: 0; font-weight: 600; }
+.credit-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }

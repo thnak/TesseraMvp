@@ -1,0 +1,36 @@
+{
+  "$schema": "https://tessera.dev/schema/project-v1.json",
+  "schemaVersion": 3,
+  "app": {
+    "name": "voyage",
+    "displayName": "Tessera Voyage",
+    "version": "0.1.0",
+    "entry": "ui/App.tsx",
+    "namespace": "voyage",
+    "targets": [
+      "windows",
+      "linux"
+    ],
+    "renderer": "vulkan"
+  },
+  "window": {
+    "title": "Tessera Voyage",
+    "width": 1200,
+    "height": 800
+  },
+  "packages": [
+    {
+      "name": "tessera-ui",
+      "root": "packages/tessera-ui"
+    }
+  ],
+  "assets": {
+    "images": [
+      "assets/photos",
+      "assets/maps"
+    ]
+  },
+  "runtime": {
+    "renderOnDemand": true
+  }
+}
