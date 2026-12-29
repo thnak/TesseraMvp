@@ -140,7 +140,7 @@ void VoyageService::update_theme() {
     std::string theme = state_.scheme == 3       ? "voyage-high-contrast"
                         : place != nullptr       ? "voyage-" + place->id + "-" + look()
                                                  : "voyage-" + look();
-    root_class_.set("theme-" + look());
+    root_class_.set("theme-" + look() + (dark() ? " app-dark" : ""));
     if (theme != theme_) {
         theme_ = std::move(theme);
         if (on_theme_) {
