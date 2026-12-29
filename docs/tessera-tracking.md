@@ -2,7 +2,7 @@
 
 Voyage được phép thiết kế vượt khả năng hiện tại của Tessera. Mỗi chỗ vượt phải có một dòng ở đây, kèm cách làm tạm để app vẫn chạy được.
 
-Đối chiếu lại ngày 2026-12-29 với Tessera `c06e0fff4`, khi viết bản chạy bằng Tessera trong [`tessera/`](../tessera/README.md). Cột "Đã kiểm" nói rõ mức kiểm chứng: **Chạy** là đã build và chạy trong Voyage trên Linux (Vulkan bằng lavapipe, chụp khung hình hoặc kiểm thử headless); **Đọc** là chỉ đọc mã nguồn Tessera; **Chưa** là giữ nguyên đánh giá ngày 2026-12-22 (`19fbf332c`). Chưa mục nào được kiểm trên Windows.
+Đối chiếu lại ngày 2026-12-29 với Tessera `c06e0fff4`, khi viết bản chạy bằng Tessera trong [`tessera/`](../tessera/README.md). Cột "Đã kiểm" nói rõ mức kiểm chứng: **Chạy** là đã build và chạy trong Voyage trên Linux (Vulkan bằng lavapipe, chụp khung hình hoặc kiểm thử headless); **Đọc** là chỉ đọc mã nguồn Tessera; **Chưa** là giữ nguyên đánh giá ngày 2026-12-22 (`19fbf332c`). Chưa mục nào được kiểm trên Windows. App cũng build và qua kiểm thử với `origin/main` `754ab605d` (cùng ngày); các mục dưới đây không được đối chiếu lại ở bản đó.
 
 **Trạng thái:** `Thiếu` là chưa có. `Một phần` là có nền nhưng chưa đủ cho Voyage. `Cần thử` là code có vẻ đủ nhưng chưa kiểm chứng. `Xong` là đã chạy trong Voyage và đã bỏ cách làm tạm.
 
