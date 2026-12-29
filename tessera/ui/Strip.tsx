@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+// TESSERA-GAP V-35: mẫu danh sách lồng trong mẫu danh sách chưa sinh mã được, nên viết đủ 12 ô.
 export function Strip({ s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, month }: { s1: string; s2: string; s3: string; s4: string; s5: string; s6: string; s7: string; s8: string; s9: string; s10: string; s11: string; s12: string; month: int }) {
   return (
     <View className="strip">

@@ -1,6 +1,6 @@
 # Tessera Voyage
 
-App mẫu về du lịch. Voyage giúp người dùng biết nên đi đâu, đi khi nào và hết bao nhiêu trước khi lên chuyến. Đây là bản mẫu giao diện bằng React và Vite. Đích đến là một file chạy viết bằng [Tessera](https://github.com/thnak/Tessera), phần đó chưa bắt đầu.
+App mẫu về du lịch. Voyage giúp người dùng biết nên đi đâu, đi khi nào và hết bao nhiêu trước khi lên chuyến. Thư mục gốc là bản mẫu giao diện bằng React và Vite. Bản chạy native viết bằng [Tessera](https://github.com/thnak/Tessera) nằm ở [`tessera/`](tessera/README.md), đã chạy trên Linux, chưa kiểm trên Windows.
 
 Sáu điểm đến ở sáu châu lục, mỗi nơi có bảng màu ngày và đêm. Giá là số giả. Mùa, nhiệt độ và thị thực là bản nháp chưa đối chiếu nguồn. App không bán vé.
 

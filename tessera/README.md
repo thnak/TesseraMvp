@@ -1,0 +1,56 @@
+# Voyage chạy bằng Tessera
+
+Bản native của Voyage, viết bằng TSX và biên dịch thành C++ bằng [Tessera](https://github.com/thnak/Tessera). Không có trình duyệt, không có JavaScript lúc chạy. Bản mẫu React ở thư mục gốc vẫn là nguồn thiết kế và dữ liệu.
+
+![Một phiên mẫu: khám phá, điểm đến, hành trình, lên chuyến, bản tối](docs/images/voyage.png)
+
+| | |
+|---|---|
+| ![Khám phá](docs/images/explore.png) | ![Điểm đến](docs/images/destination.png) |
+| ![Hành trình](docs/images/journey.png) | ![Một chuyến đã lưu, bản tối](docs/images/trip-dark.png) |
+
+Ảnh chụp bằng lavapipe trên Linux. Ảnh địa danh trong các hình giữ giấy phép CC0, CC BY hoặc CC BY-SA của tác giả gốc; tên tác giả và giấy phép từng ảnh nằm ở [`src/data/photos.ts`](../src/data/photos.ts) và trang "Số liệu lấy từ đâu" trong app. Dữ liệu đường đi © những người đóng góp cho OpenStreetMap (ODbL); địa hình từ Terrain Tiles của Mapzen.
+
+## Build
+
+Cần CMake 3.24, Ninja, trình biên dịch C++23, Node (bản dùng được cho Vite 8), Vulkan SDK (có `glslc`) và một bản mã nguồn Tessera.
+
+```sh
+npm ci                       # ở thư mục gốc: dữ liệu được sinh từ bản mẫu
+cd tessera
+cmake --preset release -DTESSERA_SOURCE_DIR=<thư mục Tessera>
+cmake --build --preset release
+ctest --preset release -R voyage_
+./build/release/voyage       # chạy từ thư mục tessera/
+```
+
+Mới kiểm trên Linux (clang 21). **Windows chưa được build hay chạy.**
+
+Lần đầu thêm một thành phần TSX mới phải cấu hình lại (V-23).
+
+## Chụp ảnh tất định
+
+`--capture ra.png` chụp một trang không cần cửa sổ: `--route`, `--month`, `--scheme light|dark|high-contrast`, `--width`, `--height`, `--view map`, `--leg`, `--demo` (hai chuyến mẫu), `--today yyyymmdd`. `--record thư_mục` ghi chuỗi khung của một phiên mẫu.
+
+```sh
+tools/shots.sh build/release/voyage      # làm lại docs/images, chạy từ tessera/
+```
+
+Hai lần chạy trên cùng một máy cho tệp giống nhau từng byte. Máy không có màn hình thì bọc bằng `xvfb-run -a`.
+
+## Cấu trúc
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `ui/` | Giao diện TSX và CSS |
+| `src/domain.*`, `src/state.*` | Quy tắc giá, ngày, lưu trạng thái |
+| `src/service.*`, `src/view_*.cpp` | Service cho TSX |
+| `src/components/` | Lớp do người viết sở hữu, sinh một lần |
+| `tools/gen.mjs` | Sinh dữ liệu, bản đồ và ảnh từ bản mẫu |
+| `tests/` | Kiểm thử headless |
+
+Những chỗ phải làm tạm được đánh dấu `TESSERA-GAP V-xx`, xem [docs/tessera-tracking.md](../docs/tessera-tracking.md).
+
+## Khác bản mẫu
+
+Chưa có hiệu ứng chuyển trang và hiệu ứng theo cuộn, bộ thẻ trong trang hành trình là một hàng ngang, đường đi trên bản đồ đổi theo lựa chọn chứ không theo tay cuộn, "Theo máy" hiện giống bản sáng, ô chọn ngày hiện dạng `yyyy-mm-dd`, hình vẽ Anangu chưa có.

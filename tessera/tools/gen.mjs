@@ -79,6 +79,9 @@ put("gen/cost_cases.hpp", cases + "};\n");
 // ---- Biểu tượng phương tiện ----
 const iconSource = readFileSync(join(repo, "src/components/ModeIcon.tsx"), "utf8");
 const icons = [...iconSource.matchAll(/^  (\w+): "([^"]+)",?$/gm)].map((m) => [m[1], m[2]]);
+// TESSERA-GAP V-37: SVG chỉ nhận một phần: không var() trong fill/stroke, không className hay nét đứt
+// trên <path>, không có phần tử con động. Mỗi lớp màu là một <svg> riêng dùng currentColor; hình vẽ
+// Anangu (SightArt) chưa chuyển sang.
 let modeTsx = banner + "export function ModeIcon({ mode }: { mode: string }) {\n  return (\n    <View className=\"mode-icon\">\n";
 for (const [mode, d] of icons)
   modeTsx += `      {mode === "${mode}" && <svg viewBox="0 0 24 24" width={22} height={22}><path d="${d}" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" /></svg>}\n`;

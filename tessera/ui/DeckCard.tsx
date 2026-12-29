@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 import { useService } from "tessera";
 
+// TESSERA-GAP V-36: trong mẫu danh sách, <img src> không nhận trường của bản ghi, nên thẻ là một thành
+// phần riêng nhận prop vô hướng.
 export function DeckCard({ name, text, photo, dayText, hasDay, day }: { name: string; text: string; photo: string; dayText: string; hasDay: boolean; day: int }) {
   const voyage = useService<VoyageService>();
   return (

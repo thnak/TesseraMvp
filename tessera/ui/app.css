@@ -83,6 +83,8 @@
 .legend-item { display: flex; align-items: flex-end; gap: 8px; }
 
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; }
+/* TESSERA-GAP V-38: tên lớp CSS và tên thành phần của thư viện là toàn cục (.card, CalendarRow, Stepper
+   đã bị chiếm), nên app đổi sang .place-card, YearRow, CountStepper. */
 .place-card { display: flex; flex-direction: column; gap: 8px; align-items: stretch; border-radius: var(--radius-lg); cursor: pointer; }
 .place-card:hover .h3 { text-decoration: underline; }
 /* TESSERA-GAP V-34: ô lưới chỉ có con position: absolute không lấy chiều cao từ aspect-ratio, nên dùng flex. */
