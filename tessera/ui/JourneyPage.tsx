@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 import { VJourney, VDayTab } from "./types";
 import { useService, useObservable } from "tessera";
-import { Scene } from "./Scene";
 import { Btn } from "./Btn";
 import { StopList } from "./StopList";
 import { DeckRow } from "./DeckRow";
@@ -14,13 +13,20 @@ import { MapBanff } from "./gen/MapBanff";
 
 // TESSERA-GAP V-26: không có sự kiện cuộn hay chiều cao phần tử cho TSX, nên đường đi không vẽ
 // theo tay cuộn. Người dùng chọn điểm dừng, ngày hoặc ghim; ảnh và bản đồ đổi theo lựa chọn đó.
+// TESSERA-GAP V-33: thành phần cháu trong trang mở sau không nhận prop lấy từ observable, nên cảnh viết
+// thẳng vào trang thay vì dùng <Scene>.
 export function JourneyPage() {
   const voyage = useService<VoyageService>();
   const v = useObservable(voyage.journey_view);
   const tabs = useObservable(voyage.day_tabs);
   return (
     <Scroll className="scroll">
-      <Scene cls="scene scene-banner" back={v.back} front={v.front} title={v.bigTitle} tcls={v.tcls} />
+      <View className="column">
+      <View className="scene scene-banner" aria-hidden={true}>
+        {v.back !== "" && <img className="scene-layer" src={v.back} alt="" />}
+        <Text className={v.tcls}>{v.bigTitle}</Text>
+        {v.front !== "" && <img className="scene-layer" src={v.front} alt="" />}
+      </View>
       <View className="page">
         <Text className="h1">{v.title}</Text>
         <Text className="lead">{v.lead}</Text>
@@ -62,6 +68,7 @@ export function JourneyPage() {
           {!v.hasTrip && <Btn label="Lên chuyến đi này" kind="primary" disabled={false} onPress={() => voyage.plan(v.place)} />}
           {!v.hasTrip && <Btn label="Xem chi phí và mùa" kind="plain" disabled={false} onPress={() => voyage.open(v.place)} />}
         </View>
+      </View>
       </View>
     </Scroll>
   );

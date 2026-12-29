@@ -1,9 +1,10 @@
 /* SPDX-License-Identifier: MIT */
 /* Chuyển từ src/styles của bản mẫu. Màu và kích thước đến từ assets/theme. */
 .app { display: flex; flex-direction: column; width: 100%; height: 100%; font-size: var(--font-size-body); line-height: var(--line-height-body); color: var(--on-surface); background: var(--surface); }
+/* TESSERA-GAP V-32: Scroll xếp con theo hàng ngang, nên mỗi trang bọc nội dung trong một cột. */
+.column { display: flex; flex-direction: column; width: 100%; }
 .page-host { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-/* TESSERA-GAP V-31: danh sách đến sau làm neo cuộn dời trang khỏi đầu, nên tắt overflow-anchor. */
-.scroll { flex: 1; min-height: 0; width: 100%; overflow-anchor: none; }
+.scroll { flex: 1; min-height: 0; width: 100%; }
 /* TESSERA-GAP V-01: font-family chưa chọn được font; tiêu đề đặt font-weight 800 để lấy Phudu. */
 .hero { font-weight: 800; font-size: 48px; line-height: 56px; }
 .brand { margin-inline-end: auto; display: flex; align-items: center; font-weight: 800; font-size: 24px; cursor: pointer; }

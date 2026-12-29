@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: MIT
 import { VTripsView } from "./types";
 import { useService, useObservable } from "tessera";
-import { Scene } from "./Scene";
 import { TripList } from "./TripList";
 import { Btn } from "./Btn";
 
+// TESSERA-GAP V-33: thành phần cháu trong trang mở sau không nhận prop lấy từ observable, nên cảnh viết
+// thẳng vào trang thay vì dùng <Scene>.
 export function Trips() {
   const voyage = useService<VoyageService>();
   const v = useObservable(voyage.trips_view);
@@ -21,7 +22,11 @@ export function Trips() {
         {v.hasNext && <Text className="h2">Chuyến gần nhất</Text>}
         {v.hasNext && (
           <View role="button" tabIndex={0} aria-label={v.name} className="trip-next" onClick={() => voyage.open_trip(v.nextId)}>
-            <View className="trip-next-scene"><Scene cls={v.look} back={v.back} front={v.front} title={v.title} tcls={v.tcls} /></View>
+            <View className="trip-next-scene">      <View className={v.look} aria-hidden={true}>
+        {v.back !== "" && <img className="scene-layer" src={v.back} alt="" />}
+        <Text className={v.tcls}>{v.title}</Text>
+        {v.front !== "" && <img className="scene-layer" src={v.front} alt="" />}
+      </View></View>
             <View className="trip-next-text">
               <Text className="kpi">{v.status}</Text>
               <Text className="strong">{v.name}</Text>

@@ -16,6 +16,7 @@ export function TripPage() {
   const amount = useObservable(voyage.amount);
   return (
     <Scroll className="scroll">
+      <View className="column">
       <View className="page two">
         <View className="two-head">
           <Text className="kpi">{v.status}</Text>
@@ -68,6 +69,7 @@ export function TripPage() {
       <AlertDialog open={v.confirm} title={v.deleteTitle} description="Lịch, khoản chi và danh sách đồ của chuyến này sẽ mất. Không lấy lại được." variant="danger" acknowledgeLabel="Xóa chuyến đi" cancelLabel="Giữ lại" onAcknowledge={() => voyage.delete_trip()} onCancel={() => voyage.cancel_delete()}>
         <View />
       </AlertDialog>
+      </View>
     </Scroll>
   );
 }

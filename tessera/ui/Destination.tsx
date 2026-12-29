@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { VPlaceView, VTextRow, VSightRow } from "./types";
 import { useService, useObservable } from "tessera";
-import { Scene } from "./Scene";
-import { StripPick } from "./StripPick";
+import { DestStrip } from "./DestStrip";
 import { WeatherChart } from "./WeatherChart";
 import { PriceChart } from "./PriceChart";
 import { CostTable } from "./CostTable";
@@ -10,6 +9,8 @@ import { Stages } from "./Stages";
 import { DestMap } from "./DestMap";
 import { Btn } from "./Btn";
 
+// TESSERA-GAP V-33: thành phần cháu trong trang mở sau không nhận prop lấy từ observable, nên cảnh viết
+// thẳng vào trang thay vì dùng <Scene>.
 export function Destination() {
   const voyage = useService<VoyageService>();
   const v = useObservable(voyage.place);
@@ -17,7 +18,12 @@ export function Destination() {
   const sights = useObservable(voyage.sights);
   return (
     <Scroll className="scroll">
-      <Scene cls="scene scene-wide" back={v.back} front={v.front} title={v.title} tcls={v.tcls} />
+      <View className="column">
+      <View className="scene scene-wide" aria-hidden={true}>
+        {v.back !== "" && <img className="scene-layer" src={v.back} alt="" />}
+        <Text className={v.tcls}>{v.title}</Text>
+        {v.front !== "" && <img className="scene-layer" src={v.front} alt="" />}
+      </View>
       <View className="page two">
         <View className="two-head">
           <Text className="h1">{v.name}</Text>
@@ -33,7 +39,7 @@ export function Destination() {
             <Text className="h2">Khi nào nên đi</Text>
             <Text className={v.vcls}>{v.verdict}</Text>
             <Text className="lead">{v.reason}</Text>
-            <StripPick s1={v.s1} s2={v.s2} s3={v.s3} s4={v.s4} s5={v.s5} s6={v.s6} s7={v.s7} s8={v.s8} s9={v.s9} s10={v.s10} s11={v.s11} s12={v.s12} month={v.month} onPick={(month: int) => voyage.set_month(month)} />
+            <DestStrip />
             <Text className="h3">{v.weatherTitle}</Text>
             <WeatherChart />
             <Text className="small muted">Số trên và dưới mỗi cột là nhiệt độ ban ngày và ban đêm, hàng cuối là số ngày mưa.</Text>
@@ -81,6 +87,7 @@ export function Destination() {
           <Btn label="Lên chuyến đi này" kind="primary" disabled={false} onPress={() => voyage.plan(v.id)} />
           <Text className="small muted">Giá ước tính để bạn dự trù. Voyage là bản demo, không bán vé.</Text>
         </View>
+      </View>
       </View>
     </Scroll>
   );

@@ -2,12 +2,13 @@
 import { VPlanView, VChip } from "./types";
 import { useService, useObservable } from "tessera";
 import { DatePicker } from "tessera-ui/DatePicker";
-import { Scene } from "./Scene";
 import { Choice } from "./Choice";
 import { CostTable } from "./CostTable";
 import { CountStepper } from "./CountStepper";
 import { Btn } from "./Btn";
 
+// TESSERA-GAP V-33: thành phần cháu trong trang mở sau không nhận prop lấy từ observable, nên cảnh viết
+// thẳng vào trang thay vì dùng <Scene>.
 export function Plan() {
   const voyage = useService<VoyageService>();
   const v = useObservable(voyage.plan_view);
@@ -15,7 +16,12 @@ export function Plan() {
   const homes = useObservable(voyage.homes);
   return (
     <Scroll className="scroll">
-      <Scene cls="scene scene-slim" back={v.back} front={v.front} title={v.tname} tcls={v.tcls} />
+      <View className="column">
+      <View className="scene scene-slim" aria-hidden={true}>
+        {v.back !== "" && <img className="scene-layer" src={v.back} alt="" />}
+        <Text className={v.tcls}>{v.tname}</Text>
+        {v.front !== "" && <img className="scene-layer" src={v.front} alt="" />}
+      </View>
       <View className="page two">
         <View className="two-head">
           <Text className="h1">{v.title}</Text>
@@ -65,6 +71,7 @@ export function Plan() {
           {v.editing && <Btn label="Bỏ thay đổi" kind="plain" disabled={false} onPress={() => voyage.discard_edit()} />}
           <Text className="small muted">Voyage là bản demo. Lưu chuyến đi không mất tiền và không đặt vé.</Text>
         </View>
+      </View>
       </View>
     </Scroll>
   );
