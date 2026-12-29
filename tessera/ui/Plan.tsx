@@ -6,9 +6,8 @@ import { Choice } from "./Choice";
 import { CostTable } from "./CostTable";
 import { CountStepper } from "./CountStepper";
 import { Btn } from "./Btn";
+import { Scene } from "./Scene";
 
-// TESSERA-GAP V-33: thành phần cháu trong trang mở sau không nhận prop lấy từ observable, nên cảnh viết
-// thẳng vào trang thay vì dùng <Scene>.
 export function Plan() {
   const voyage = useService<VoyageService>();
   const v = useObservable(voyage.plan_view);
@@ -17,11 +16,7 @@ export function Plan() {
   return (
     <Scroll className="scroll">
       <View className="column">
-      <View className="scene scene-slim" aria-hidden={true}>
-        {v.back !== "" && <img className="scene-layer" src={v.back} alt="" />}
-        <Text className={v.tcls}>{v.tname}</Text>
-        {v.front !== "" && <img className="scene-layer" src={v.front} alt="" />}
-      </View>
+      <Scene cls="scene scene-slim" back={v.back} front={v.front} title={v.tname} tcls={v.tcls} />
       <View className="page two">
         <View className="two-head">
           <Text className="h1">{v.title}</Text>

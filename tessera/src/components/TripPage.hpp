@@ -4,10 +4,18 @@
 #pragma once
 
 #include "TripPage.g.hpp"
+#include "late_mount.hpp"
 
 namespace voyage {
 
 class TripPage final : public gen::TripPageBase<TripPage> {
+public:
+    // TESSERA-GAP V-33: xem late_mount.hpp.
+    void attach_scheduler(tessera::ui::UpdateScheduler& scheduler) {
+        gen::TripPageBase<TripPage>::attach_scheduler(scheduler);
+        kick_children(*this);
+    }
+
 private:
     friend struct gen::TripPageBase<TripPage>;
 };

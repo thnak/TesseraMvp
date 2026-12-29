@@ -13,8 +13,8 @@ import { MapBanff } from "./gen/MapBanff";
 
 // TESSERA-GAP V-26: không có sự kiện cuộn hay chiều cao phần tử cho TSX, nên đường đi không vẽ
 // theo tay cuộn. Người dùng chọn điểm dừng, ngày hoặc ghim; ảnh và bản đồ đổi theo lựa chọn đó.
-// TESSERA-GAP V-33: thành phần cháu trong trang mở sau không nhận prop lấy từ observable, nên cảnh viết
-// thẳng vào trang thay vì dùng <Scene>.
+import { Scene } from "./Scene";
+
 export function JourneyPage() {
   const voyage = useService<VoyageService>();
   const v = useObservable(voyage.journey_view);
@@ -22,11 +22,7 @@ export function JourneyPage() {
   return (
     <Scroll className="scroll">
       <View className="column">
-      <View className="scene scene-banner" aria-hidden={true}>
-        {v.back !== "" && <img className="scene-layer" src={v.back} alt="" />}
-        <Text className={v.tcls}>{v.bigTitle}</Text>
-        {v.front !== "" && <img className="scene-layer" src={v.front} alt="" />}
-      </View>
+      <Scene cls="scene scene-banner" back={v.back} front={v.front} title={v.bigTitle} tcls={v.tcls} />
       <View className="page">
         <Text className="h1">{v.title}</Text>
         <Text className="lead">{v.lead}</Text>
