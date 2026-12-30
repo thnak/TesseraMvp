@@ -50,6 +50,8 @@ class Composition {
     tessera::appfw::ServiceContext services_;
 };
 
+/** Đường dẫn các stylesheet theo thứ tự gắn; rỗng khi thiếu gói tessera-ui. */
+[[nodiscard]] std::vector<std::string> stylesheet_paths();
 /** Gói tessera-ui và các stylesheet của Voyage; rỗng khi thiếu tệp. Chạy từ thư mục tessera/. */
 [[nodiscard]] std::string load_css();
 /** Đăng ký 15 theme của bản thiết kế (assets/theme/voyage.theme.json). */

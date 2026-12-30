@@ -54,6 +54,12 @@ target_include_directories(voyage_core PUBLIC src src/components gen)
 add_executable(voyage src/main.cpp)
 target_link_libraries(voyage PRIVATE voyage_core)
 
+# Bản phát triển (không build mặc định): `cmake --build <dir> --target voyage_dev`, rồi
+# `voyage_dev` chạy các màn hình TSX với service C++ thật (xem README).
+if (COMMAND tessera_add_dev_app)
+    tessera_add_dev_app(voyage_dev APP voyage_core SOURCES dev/dev_app.cpp)
+endif ()
+
 option(VOYAGE_BUILD_TESTS "Build kiểm thử" ON)
 if (VOYAGE_BUILD_TESTS AND TARGET tessera_testing AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tests/CMakeLists.txt)
     enable_testing()

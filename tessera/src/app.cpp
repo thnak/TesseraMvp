@@ -71,7 +71,7 @@ std::string read_text(const std::string& path) {
     return std::string((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
 }
 
-std::string load_css() {
+std::vector<std::string> stylesheet_paths() {
     std::vector<std::string> sheets;
     std::error_code error;
     for (const auto& entry : std::filesystem::directory_iterator("packages/tessera-ui", error)) {
@@ -81,12 +81,17 @@ std::string load_css() {
     }
     std::ranges::sort(sheets);
     if (sheets.empty()) {
-        return {};
+        return sheets;
     }
     for (const char* sheet : {"../assets/theme/themes.css", "ui/app.css", "ui/journey.css",
                               "ui/gen/maps.css", "ui/narrow.css"}) {
         sheets.emplace_back(sheet);
     }
+    return sheets;
+}
+
+std::string load_css() {
+    const std::vector<std::string> sheets = stylesheet_paths();
     std::string css;
     for (const std::string& sheet : sheets) {
         const std::string part = read_text(sheet);
