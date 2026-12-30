@@ -7,7 +7,7 @@ export function Nav() {
   const page = useObservable(voyage.page);
   const trips = useObservable(voyage.trips_label);
   return (
-    <View className="nav" role="navigation" aria-label="Chính">
+    <View className="nav" viewTransitionName="nav" role="navigation" aria-label="Chính">
       <View role="button" tabIndex={0} aria-label="Voyage" className="brand" onClick={() => voyage.go("/")}>
         <Text>Voyage</Text>
       </View>

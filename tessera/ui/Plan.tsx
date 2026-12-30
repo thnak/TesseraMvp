@@ -16,7 +16,7 @@ export function Plan() {
   return (
     <Scroll className="scroll">
       <View className="column">
-      <Scene cls="scene scene-slim" back={v.back} front={v.front} title={v.tname} tcls={v.tcls} />
+      <Scene cls="scene scene-slim" back={v.back} front={v.front} title={v.tname} tcls={v.tcls} vt="" />
       <View className="page two">
         <View className="two-head">
           <Text className="h1">{v.title}</Text>

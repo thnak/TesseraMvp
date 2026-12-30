@@ -2,9 +2,11 @@
 
 Voyage được phép thiết kế vượt khả năng hiện tại của Tessera. Mỗi chỗ vượt phải có một dòng ở đây, kèm cách làm tạm để app vẫn chạy được.
 
-Đối chiếu lại ngày 2026-12-29 với Tessera `c06e0fff4`, khi viết bản chạy bằng Tessera trong [`tessera/`](../tessera/README.md). Cột "Đã kiểm" nói rõ mức kiểm chứng: **Chạy** là đã build và chạy trong Voyage trên Linux (Vulkan bằng lavapipe, chụp khung hình hoặc kiểm thử headless); **Đọc** là chỉ đọc mã nguồn Tessera; **Chưa** là giữ nguyên đánh giá ngày 2026-12-22 (`19fbf332c`). Chưa mục nào được kiểm trên Windows. App cũng build và qua kiểm thử với `origin/main` `754ab605d` (cùng ngày); các mục dưới đây không được đối chiếu lại ở bản đó.
+Đối chiếu lại ngày 2026-12-29 với Tessera `c06e0fff4`, khi viết bản chạy bằng Tessera trong [`tessera/`](../tessera/README.md). Cột "Đã kiểm" nói rõ mức kiểm chứng: **Chạy** là đã build và chạy trong Voyage trên Linux (Vulkan bằng lavapipe, chụp khung hình hoặc kiểm thử headless); **Đọc** là chỉ đọc mã nguồn Tessera; **Chưa** là giữ nguyên đánh giá ngày 2026-12-22 (`19fbf332c`). Lần đó chưa mục nào được kiểm trên Windows. App cũng build và qua kiểm thử với `origin/main` `754ab605d` (cùng ngày); các mục dưới đây không được đối chiếu lại ở bản đó.
 
 Ngày 2026-12-30, với `main` `07170b880` trên Linux: đối chiếu lại **V-01, V-08 và V-33**. App build, qua `voyage_` và được chụp lại. Các dòng khác giữ nguyên đánh giá cũ.
+
+Ngày 2026-12-31, trên Windows: chỉ đối chiếu lại **V-09, V-10** và phần `AlertDialog` của **V-17**. Các dòng khác chưa kiểm trên Windows.
 
 **Trạng thái:** `Thiếu` là chưa có. `Một phần` là có nền nhưng chưa đủ cho Voyage. `Cần thử` là code có vẻ đủ nhưng chưa kiểm chứng. `Xong` là đã chạy trong Voyage và đã bỏ cách làm tạm.
 
@@ -32,8 +34,8 @@ Ngày 2026-12-30, với `main` `07170b880` trên Linux: đối chiếu lại **V
 
 | Mã | Ưu tiên | Voyage cần | Trạng thái | Hiện có ở Tessera | Làm tạm | Issue | Đã kiểm |
 |---|---|---|---|---|---|---|---|
-| V-09 | P0 | Cảnh ba lớp phóng từ thẻ sang trang chi tiết | Cần thử | Có phần chụp phần tử dùng chung trong engine; chưa thử | Đổi trang ngay, không hiệu ứng | [#1319](https://github.com/thnak/Tessera/issues/1319) | Đọc |
-| V-10 | P1 | Hiệu ứng khác nhau theo từng trang | Thiếu | Chưa xem lại | Đổi trang ngay, không hiệu ứng | Chưa có | Chưa |
+| V-09 | P0 | Cảnh ba lớp phóng từ thẻ sang trang chi tiết | Một phần | Bật `<Navigator>` và `viewTransitionName`; ảnh thẻ phóng thành ảnh đầu trang (mở Banff, Windows). Cần Tessera `a94527619` trở lên. Chưa thử quay lại và mở từ danh sách đã cuộn | Không cần | [#1319](https://github.com/thnak/Tessera/issues/1319) | Chạy |
+| V-10 | P1 | Hiệu ứng khác nhau theo từng trang | Một phần | Một hiệu ứng `crossfade` cho cả app; chưa đặt hiệu ứng riêng theo trang | Một hiệu ứng chung | Chưa có | Chạy |
 | V-11 | P0 | App không phải tự nối vòng lặp và điều hướng | Một phần | `AppRuntime::commit_each_frame` lo việc commit; `main.cpp` vẫn phải đẩy và commit đường dẫn đầu tiên, và tự tạo `CaretSeam`, `BehaviorBinding` | Nối trong `main.cpp` | [#1238](https://github.com/thnak/Tessera/issues/1238), [#1225](https://github.com/thnak/Tessera/issues/1225) | Chạy |
 
 ## Bản đồ, biểu đồ, số liệu
@@ -50,7 +52,7 @@ Ngày 2026-12-30, với `main` `07170b880` trên Linux: đối chiếu lại **V
 
 | Mã | Ưu tiên | Voyage cần | Trạng thái | Hiện có ở Tessera | Làm tạm | Issue | Đã kiểm |
 |---|---|---|---|---|---|---|---|
-| V-17 | P0 | Component không vỡ khi nút cao 40, chữ 16 | Một phần | `Select`, `DatePicker`, `TextField`, `Checkbox` không cắt chữ trong các theme của Voyage; `AlertDialog` chưa chụp lúc mở, ba theme gốc chưa thử | Chỉnh CSS trong app | Mở khi gặp lỗi | Chạy |
+| V-17 | P0 | Component không vỡ khi nút cao 40, chữ 16 | Một phần | `Select`, `DatePicker`, `TextField`, `Checkbox` không cắt chữ trong các theme của Voyage; `AlertDialog` chỉ rộng khoảng 190 px và gãy chữ nút, đã sửa ở Tessera `41f786355` (bản tối, Windows), ba theme gốc chưa thử | Chỉnh CSS trong app | Mở khi gặp lỗi | Chạy |
 | V-18 | P0 | Chạy trên máy không có Vulkan 1.3 | Cần thử | Chưa thử: chỉ chạy trên Linux | Ghi rõ yêu cầu máy | Chưa rõ | Chưa |
 | V-19 | P1 | RAM hợp lý khi có nhiều ảnh lớn | Một phần | Chưa đo RAM của Voyage | Giới hạn cỡ ảnh | [#1272](https://github.com/thnak/Tessera/issues/1272) | Chưa |
 | V-20 | P2 | Bộ cài và bản portable chính thức | Thiếu | Có CPack; chưa thử đóng gói Voyage | File zip | [#1863](https://github.com/thnak/Tessera/issues/1863) | Đọc |

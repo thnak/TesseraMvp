@@ -2,7 +2,7 @@
 
 #include "script.hpp"
 
-#include "App.hpp"
+#include "components/App.hpp"
 #include "app.hpp"
 
 #include "tessera/app/window.hpp"

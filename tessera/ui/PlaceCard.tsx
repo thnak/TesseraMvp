@@ -9,7 +9,7 @@ export function PlaceCard({ look, back, front, title, tcls, id, name, verdict, v
   const voyage = useService<VoyageService>();
   return (
     <View role="button" tabIndex={0} aria-label={name} className="place-card" onClick={() => voyage.open(id)}>
-      <Scene cls={look} back={back} front={front} title={title} tcls={tcls} />
+      <Scene cls={look} back={back} front={front} title={title} tcls={tcls} vt={"scene-" + id} />
       <Text className="h3">{name}</Text>
       <Text className={vcls}>{verdict}</Text>
       <Text>{reason}</Text>

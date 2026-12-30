@@ -3,7 +3,7 @@
 // Chạy đúng ứng dụng (Composition + App sinh từ TSX) bằng TestApp: mở từng trang và đọc scene.
 // Chạy từ thư mục tessera/.
 
-#include "App.hpp"
+#include "components/App.hpp"
 #include "app.hpp"
 
 #include "tessera/testing/expect.hpp"

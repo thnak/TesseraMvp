@@ -37,6 +37,10 @@ class Composition {
     [[nodiscard]] VoyageService& voyage() noexcept { return *voyage_; }
     [[nodiscard]] tessera::appfw::NavController& nav() noexcept { return *controller_; }
     [[nodiscard]] tessera::appfw::ServiceContext& services() noexcept { return services_; }
+    /** Máy chủ view transition của cửa sổ; không gắn thì đổi trang ngay. */
+    void attach_transitions(tessera::appfw::ViewTransitionHost* host) noexcept {
+        router_->attach_view_transitions(host);
+    }
     void attach_overlays(tessera::ui::OverlayHost& host) noexcept { overlay_.bind(host); }
 
   private:

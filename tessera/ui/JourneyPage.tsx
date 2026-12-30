@@ -22,7 +22,7 @@ export function JourneyPage() {
   return (
     <Scroll className="scroll">
       <View className="column">
-      <Scene cls="scene scene-banner" back={v.back} front={v.front} title={v.bigTitle} tcls={v.tcls} />
+      <Scene cls="scene scene-banner" back={v.back} front={v.front} title={v.bigTitle} tcls={v.tcls} vt={"scene-" + v.place} />
       <View className="page">
         <Text className="h1">{v.title}</Text>
         <Text className="lead">{v.lead}</Text>

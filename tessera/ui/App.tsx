@@ -21,6 +21,7 @@ export default function App() {
     <View className={"app " + cls}>
       <Nav />
       <View className="page-host">
+        <Navigator effect="crossfade" duration="slow" easing="ease-in-out">
         <Routes>
           <Route path="/" element={<Explore />} />
           <Route path="/destinations/:id" element={<Destination />} />
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/not-found" element={<NotFound />} />
         </Routes>
+        </Navigator>
       </View>
     </View>
   );

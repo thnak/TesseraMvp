@@ -6,7 +6,7 @@
 //          [--width W --height H] [--demo] [--today yyyymmdd] [--view map] [--leg N] [--month M]
 //   voyage --record DIR [--fps N] [--width W --height H]   chuỗi khung hình của một phiên mẫu
 
-#include "App.hpp"
+#include "components/App.hpp"
 #include "app.hpp"
 #include "script.hpp"
 
@@ -116,6 +116,8 @@ int main(int argc, char** argv) {
     const std::vector<std::string> fonts = voyage::font_paths();
     tessera::app::WindowDeviceOptions device_options;
     device_options.font_path = fonts.front();
+    // The group names the faces, so it needs all of them: a window's extras are not read after this.
+    device_options.extra_font_paths.assign(fonts.begin() + 1, fonts.end());
     tessera::app::AppRuntime runtime(device_options);
     const auto files = tessera::hal::create_native_file_system();
     (void)files->create_directory(data_dir);
@@ -149,6 +151,7 @@ int main(int argc, char** argv) {
         return 1;
     }
     composed->attach_overlays(host.host().overlays());
+    composed->attach_transitions(host.services().find<tessera::appfw::ViewTransitionHost>());
     composed->voyage().set_on_theme(
         [&host](const std::string& theme) { (void)host.host().set_theme(theme); });
     // Đẩy đường dẫn đầu tiên để Routes có gì để dựng ngay khung đầu (#1231).

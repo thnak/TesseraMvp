@@ -18,7 +18,7 @@ export function Destination() {
   return (
     <Scroll className="scroll">
       <View className="column">
-      <Scene cls="scene scene-wide" back={v.back} front={v.front} title={v.title} tcls={v.tcls} />
+      <Scene cls="scene scene-wide" back={v.back} front={v.front} title={v.title} tcls={v.tcls} vt={"scene-" + v.id} />
       <View className="page two">
         <View className="two-head">
           <Text className="h1">{v.name}</Text>
