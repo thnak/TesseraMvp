@@ -9,7 +9,7 @@ export function DeckCard({ name, text, photo, dayText, hasDay, day }: { name: st
     <View className="deck-card">
       {photo !== "" && <img className="deck-photo" src={photo} alt="" />}
       {photo === "" && <View className="deck-photo deck-blank" />}
-      <Text className="h3">{name}</Text>
+      <Text className="deck-name">{name}</Text>
       <Text>{text}</Text>
       <Text className="small muted">{dayText}</Text>
       {hasDay && <View role="button" tabIndex={0} aria-label={`Xem trên đường đi: ${name}`} className="link" onClick={() => voyage.select_day(day)}><Text>Xem trên đường đi</Text></View>}

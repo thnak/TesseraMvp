@@ -112,7 +112,7 @@ void test_explore_lists_every_place() {
     testing::expect(!nameless_button(app.root()), "every button on Explore has a name");
 }
 
-// Hồi quy cho V-33: prop của thành phần cháu trong trang mở sau phải tới nơi.
+// Hồi quy cho V-33 (đã sửa ở Tessera): prop của thành phần cháu trong trang mở sau phải tới nơi.
 void test_plan_page_receives_grandchild_props() {
     VoyageApp app;
     app.build();

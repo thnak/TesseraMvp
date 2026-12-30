@@ -4,18 +4,11 @@
 #pragma once
 
 #include "Plan.g.hpp"
-#include "late_mount.hpp"
 
 namespace voyage {
 
 class Plan final : public gen::PlanBase<Plan> {
 public:
-    // TESSERA-GAP V-33: xem late_mount.hpp.
-    void attach_scheduler(tessera::ui::UpdateScheduler& scheduler) {
-        gen::PlanBase<Plan>::attach_scheduler(scheduler);
-        kick_children(*this);
-    }
-
 private:
     friend struct gen::PlanBase<Plan>;
 };

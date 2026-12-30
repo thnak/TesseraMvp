@@ -110,7 +110,7 @@ bool register_themes(tessera::app::AppHost& host, std::string& error) {
 }
 
 std::vector<std::string> font_paths() {
-    // TESSERA-GAP V-01: nạp một gói font; Phudu chỉ có mức 800 nên tiêu đề dùng font-weight 800.
+    // Mỗi tệp mang tên họ font và độ đậm của nó, CSS chọn bằng font-family. Tệp đầu tiên là họ mặc định.
     return {"../assets/fonts/IBMPlexSans-Regular.ttf", "../assets/fonts/IBMPlexSans-SemiBold.ttf",
             "../assets/fonts/IBMPlexSans-Bold.ttf", "../assets/fonts/Phudu-ExtraBold.ttf"};
 }

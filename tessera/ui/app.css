@@ -6,9 +6,9 @@
 .column { display: flex; flex-direction: column; width: 100%; }
 .page-host { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .scroll { flex: 1; min-height: 0; width: 100%; }
-/* TESSERA-GAP V-01: font-family chưa chọn được font; tiêu đề đặt font-weight 800 để lấy Phudu. */
-.hero { font-weight: 800; font-size: 48px; line-height: 56px; }
-.brand { margin-inline-end: auto; display: flex; align-items: center; font-weight: 800; font-size: 24px; cursor: pointer; }
+/* Phudu cho những chỗ mà bản mẫu dùng --font-display; còn lại là IBM Plex Sans (họ của font nạp đầu tiên). */
+.hero { font-family: var(--font-display); font-weight: 800; font-size: 48px; line-height: 56px; }
+.brand { margin-inline-end: auto; display: flex; align-items: center; font-family: var(--font-display); font-weight: 800; font-size: 24px; cursor: pointer; }
 .h1 { font-size: var(--font-size-display); line-height: var(--line-height-display); font-weight: 700; }
 .h2 { font-size: var(--font-size-title); line-height: var(--line-height-title); font-weight: 600; }
 .h3, .h4, .strong { font-weight: 600; }
@@ -55,7 +55,7 @@
 .scene { position: relative; overflow: hidden; width: 100%; flex-shrink: 0; background: var(--place-sky-bottom); }
 .scene-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .app-dark .scene-layer { filter: brightness(0.5) saturate(0.85); }
-.scene-title { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; font-weight: 800; line-height: 1; margin-top: -0.84em; color: var(--place-title); }
+.scene-title { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; font-family: var(--font-display); font-weight: 800; line-height: 1; margin-top: -0.84em; color: var(--place-title); }
 .scene-card { aspect-ratio: 2 / 1; border-radius: var(--radius-lg); }
 /* TESSERA-GAP V-24: clamp(), min() và calc() với vw bị bỏ qua; dùng mốc @media. */
 .scene-card .scene-title { top: 48%; font-size: 56px; }

@@ -4,6 +4,8 @@ Voyage được phép thiết kế vượt khả năng hiện tại của Tesser
 
 Đối chiếu lại ngày 2026-12-29 với Tessera `c06e0fff4`, khi viết bản chạy bằng Tessera trong [`tessera/`](../tessera/README.md). Cột "Đã kiểm" nói rõ mức kiểm chứng: **Chạy** là đã build và chạy trong Voyage trên Linux (Vulkan bằng lavapipe, chụp khung hình hoặc kiểm thử headless); **Đọc** là chỉ đọc mã nguồn Tessera; **Chưa** là giữ nguyên đánh giá ngày 2026-12-22 (`19fbf332c`). Chưa mục nào được kiểm trên Windows. App cũng build và qua kiểm thử với `origin/main` `754ab605d` (cùng ngày); các mục dưới đây không được đối chiếu lại ở bản đó.
 
+Ngày 2026-12-30, với `main` `07170b880` trên Linux: đối chiếu lại **V-01, V-08 và V-33**. App build, qua `voyage_` và được chụp lại. Các dòng khác giữ nguyên đánh giá cũ.
+
 **Trạng thái:** `Thiếu` là chưa có. `Một phần` là có nền nhưng chưa đủ cho Voyage. `Cần thử` là code có vẻ đủ nhưng chưa kiểm chứng. `Xong` là đã chạy trong Voyage và đã bỏ cách làm tạm.
 
 **Ưu tiên:** `P0` chặn luồng chính hoặc nhận diện. `P1` làm trải nghiệm tốt hơn rõ rệt. `P2` làm sau bản demo đầu tiên.
@@ -12,7 +14,7 @@ Voyage được phép thiết kế vượt khả năng hiện tại của Tesser
 
 | Mã | Ưu tiên | Voyage cần | Trạng thái | Hiện có ở Tessera | Làm tạm | Issue | Đã kiểm |
 |---|---|---|---|---|---|---|---|
-| V-01 | P0 | Hai font: Phudu cho tiêu đề, Plex cho nội dung | Thiếu | `font-family` vẫn bị bỏ qua: chạy thử thấy chỉ độ đậm chọn font. Chưa có commit nào tới `754ab605d` đổi điều này | Nạp Plex 400, 600, 700 và Phudu 800 (`src/app.cpp`); tiêu đề đặt `font-weight: 800` | Chưa có issue mở | Chạy |
+| V-01 | P0 | Hai font: Phudu cho tiêu đề, Plex cho nội dung | Xong | `font-family` chọn đúng họ font (Tessera `796d718a2`). Chỗ bản mẫu dùng `--font-display` nay cũng dùng nó; đổi `.hero` sang độ đậm 700 vẫn ra Phudu, ảnh giống từng byte | Không cần | Không cần | Chạy |
 | V-02 | P0 | Tên địa danh nằm sau dãy núi | Một phần | Ba lớp ảnh đúng thứ tự, chữ nằm sau núi ở 420, 800, 1200, 1600 px | Vị trí và cỡ chữ đặt theo mốc `@media` (xem V-25); ở banner và slim chữ bị che nhiều ở vài cỡ | Không cần | Chạy |
 | V-03 | P1 | Ảnh lồng trong nét chữ | Thiếu | `background-clip` bị từ chối; `mask-image` chỉ nhận gradient | Không dùng kiểu này | Chưa có | Đọc |
 | V-04 | P1 | Trời, chữ và núi trôi lệch nhau khi cuộn | Một phần | `animation-timeline` được phân tích; chưa thử trong app | Để tĩnh | [#1721](https://github.com/thnak/Tessera/issues/1721) | Đọc |
@@ -24,7 +26,7 @@ Voyage được phép thiết kế vượt khả năng hiện tại của Tesser
 |---|---|---|---|---|---|---|---|
 | V-06 | P0 | Nhiều bảng màu cùng lúc trên một màn hình | Xong | Sáu thẻ mang sáu bảng màu, đúng ở bản sáng và bản tối | Không cần | Không cần | Chạy |
 | V-07 | P1 | Đổi 15 theme lúc chạy, màu chuyển mượt khi mở điểm đến | Một phần | `set_theme` đổi đúng theme theo địa điểm và sáng, tối, tương phản cao; chưa có chuyển màu mượt | Đổi ngay | Không cần | Chạy |
-| V-08 | P1 | Kiểm tra font cho theme dùng hai gói font | Thiếu | Mỗi theme chỉ ghim một gói font | App truyền thẳng bốn tệp font cho host, không qua theme | Chưa có | Chưa |
+| V-08 | P1 | Kiểm tra font cho theme dùng hai gói font | Cần thử | Một theme đã ghim được nhiều gói font (Tessera `796d718a2`). Gói chỉ ghim phiên bản, không nạp font; Voyage vẫn khai một gói `ibm-plex` và chưa thử thêm gói Phudu | App truyền bốn tệp font cho host | Không cần | Đọc |
 
 ## Điều hướng và chuyển cảnh
 
@@ -70,24 +72,22 @@ Voyage được phép thiết kế vượt khả năng hiện tại của Tesser
 | V-29 | P1 | `useMediaQuery` trong thành phần có `useService` sinh getter sai kiểu, C++ không biên dịch | Thiếu | "Theo máy" hiện giống bản sáng |
 | V-30 | P1 | Callback của thành phần con trong `.map` đọc trường bản ghi sinh ra C++ sai kiểu | Đã sửa ở `596424456` (sau `c06e0fff4`), chưa thử lại | Con nhận khóa vô hướng và tự gọi service |
 | V-32 | P1 | `Scroll` xếp các con theo hàng ngang, khác khối cuộn của trình duyệt | Thiếu | Bọc nội dung trong một `View` cột |
-| V-33 | **P0** | Thành phần dựng muộn (trang theo route) mất prop của thành phần cháu: cảnh, nhãn nút, số bước để trống | Thiếu | `src/late_mount.hpp` |
+| V-33 | **P0** | Thành phần dựng muộn (trang theo route) mất prop của thành phần cháu: cảnh, nhãn nút, số bước để trống | Xong | Đã sửa ở `e38fb475d`; `src/late_mount.hpp` đã xóa |
 | V-34 | P2 | Ô lưới chỉ chứa con `position: absolute` không lấy chiều cao từ `aspect-ratio` (bản đồ thế giới cao gần bằng 0) | Thiếu | Dùng flex |
 | V-35 | P2 | Mẫu danh sách lồng trong mẫu danh sách báo `TESSERA_CODEGEN_UNSUPPORTED` | Thiếu | Viết đủ 12 ô |
 | V-36 | P2 | Trong mẫu danh sách, `<img src={record.field}>` báo lỗi "does not name a declared cell or prop" | Thiếu | Thành phần con nhận prop vô hướng |
 | V-37 | P1 | SVG: không `var()` trong `fill`/`stroke`, không `className` hay `strokeDasharray` trên `<path>`, không có con động | Một phần | Mỗi lớp màu một `<svg>` dùng `currentColor`; hình Anangu chưa chuyển, thẻ đó để trống |
 | V-38 | P2 | Tên lớp CSS và tên thành phần của `tessera-ui` là toàn cục, trùng với tên của app | Thiếu | Đổi tên trong app |
 
-### V-33: nguyên nhân và cách tái hiện
+### V-33: đã sửa
 
-Mã sinh ra gắn một trang theo thứ tự `mount_child` (gọi `update()`), rồi `attach_scheduler`, rồi `update()`. Lần `update()` đầu đặt prop cho con và con gọi `schedule_update()` cho cháu khi cháu chưa gắn scheduler, nên lệnh bị bỏ. Lần sau giá trị không đổi nên không đặt lại. Xem `include/tessera/appfw/service_context.hpp` (`mount_child`) và `src/compiler/codegen/src/nodes/emit_composition.cpp`.
-
-Tái hiện: trong `tessera/src/late_mount.hpp` thay `self.child_##n().schedule_update();` bằng `(void)0;`, build và chạy `voyage_app_tests`. Trang `/plan/ha-giang` mất "2 người" và "Lưu chuyến đi". Chưa rút thành app tối thiểu.
+Trước đây lệnh `schedule_update()` gọi trước khi thành phần gắn scheduler bị bỏ; nay Tessera giữ lại (`e38fb475d`). Đã xóa `src/late_mount.hpp`: `voyage_app_tests` đạt, `explore`, `destination`, `trip-dark` và đoạn hoạt hình chụp lại giống từng byte bản có cách làm tạm, các trang `/plan`, `/trips`, `/trips/1`, `/settings` hiện đủ chữ.
 
 ## Điều kiện đóng các mục P0
 
-- **V-01:** hai font cùng độ đậm 700 trên một màn hình hiện đúng font của mình, đo và vẽ khớp nhau.
+- **V-01** (đạt 2026-12-30): hai font cùng độ đậm 700 trên một màn hình hiện đúng font của mình, đo và vẽ khớp nhau.
 - **V-02:** ở mọi cỡ cửa sổ từ 420 đến 1600 px, chữ bị che đúng theo viền núi và không có viền răng cưa.
-- **V-33:** xóa được `late_mount.hpp` mà `voyage_app_tests` vẫn đạt.
+- **V-33** (đạt 2026-12-30): xóa được `late_mount.hpp` mà `voyage_app_tests` vẫn đạt.
 - **V-09:** mở và quay lại từ thẻ bất kỳ, kể cả khi danh sách đã cuộn, không nháy và không méo.
 - **V-11:** `main.cpp` và `script.cpp` của Voyage không gọi commit điều hướng hay xử lý hàng đợi.
 - **V-12, V-13:** thấy đủ 6 điểm đến, kéo và lăn chuột được. Khi ngừng thao tác, app không vẽ thêm khung hình.

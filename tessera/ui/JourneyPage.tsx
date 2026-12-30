@@ -45,7 +45,7 @@ export function JourneyPage() {
             {v.photo !== "" && (
               <View className="stop-photo">
                 <img className="stop-image" src={v.photo} alt="" />
-                <Text className="strong">{v.photoName}</Text>
+                <Text className="stop-name">{v.photoName}</Text>
                 <Text className="small muted">{v.photoCredit}</Text>
               </View>
             )}

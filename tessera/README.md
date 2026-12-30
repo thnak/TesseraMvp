@@ -38,6 +38,10 @@ tools/shots.sh build/release/voyage      # làm lại docs/images, chạy từ t
 
 Hai lần chạy trên cùng một máy cho tệp giống nhau từng byte. Máy không có màn hình thì bọc bằng `xvfb-run -a`.
 
+## Font
+
+App nạp IBM Plex Sans (400, 600, 700) và Phudu ExtraBold (`font_paths()` trong `src/app.cpp`). CSS chọn font bằng `font-family`, như bản mẫu: tiêu đề lớn, tên địa danh và tên điểm dừng dùng `var(--font-display)` (Phudu); phần còn lại là IBM Plex Sans, họ của tệp nạp đầu tiên. Phudu chỉ có độ đậm 800 nên mọi `font-weight` trên chữ Phudu đều ra bản ExtraBold.
+
 ## Cấu trúc
 
 | Đường dẫn | Nội dung |
