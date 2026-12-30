@@ -28,6 +28,17 @@ Mới kiểm trên Linux (clang 21). **Windows chưa được build hay chạy.*
 
 Lần đầu thêm một thành phần TSX mới phải cấu hình lại (V-23).
 
+## Chạy với công cụ phát triển (`voyage_dev`)
+
+`voyage_dev` chạy các màn hình TSX qua trình thông dịch, với service C++ thật của app. Sửa TSX hoặc CSS thì thấy ngay, không phải build lại; sửa C++ thì vẫn phải build. Bản này không build mặc định và chưa kiểm trên Windows.
+
+```sh
+cmake --build --preset release --target voyage_dev
+./build/release/voyage_dev --window      # bỏ --window để điều khiển bằng lệnh JSON qua stdin
+```
+
+Chưa làm được: ảnh địa danh và hình vector chưa vẽ, và bản này không lưu chuyến đi. Lệnh đầy đủ xem [`docs/guides/dev-tool.md`](https://github.com/thnak/Tessera/blob/main/docs/guides/dev-tool.md) của Tessera.
+
 ## Chụp ảnh tất định
 
 `--capture ra.png` chụp một trang không cần cửa sổ: `--route`, `--month`, `--scheme light|dark|high-contrast`, `--width`, `--height`, `--view map`, `--leg`, `--demo` (hai chuyến mẫu), `--today yyyymmdd`. `--record thư_mục` ghi chuỗi khung của một phiên mẫu.
