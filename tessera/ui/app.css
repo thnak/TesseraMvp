@@ -27,8 +27,7 @@
 .stack-tight { display: flex; flex-direction: column; gap: 4px; }
 .row { display: flex; flex-wrap: wrap; gap: 12px; }
 .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 32px; }
-/* TESSERA-GAP V-28: grid-template viết gộp làm mất vùng, nên khai báo areas và columns riêng. */
-.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-areas: "head side" "main side"; column-gap: 48px; row-gap: 16px; align-items: start; }
+.two { display: grid; grid-template: "head side" auto "main side" 1fr / minmax(0, 1fr) 320px; column-gap: 48px; row-gap: 16px; align-items: start; }
 .two-head { grid-area: head; display: flex; flex-direction: column; gap: 12px; }
 .two-main { grid-area: main; display: flex; flex-direction: column; gap: 16px; }
 .two-side { grid-area: side; }
