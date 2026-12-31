@@ -14,12 +14,10 @@ inline std::string bar_class(char season) {
     return season == 'b' ? "bar bar-best" : season == 'o' ? "bar bar-ok" : "bar bar-avoid";
 }
 
-/** Điền mười hai cột s1..s12 của dải mùa. */
+/** Điền mười hai ô của dải mùa. */
 template <class Record> void fill_strip(Record& out, const data::Place& place) {
-    std::string* const cells[] = {&out.s1, &out.s2, &out.s3, &out.s4,  &out.s5,  &out.s6,
-                                  &out.s7, &out.s8, &out.s9, &out.s10, &out.s11, &out.s12};
     for (int i = 0; i < 12; ++i) {
-        *cells[i] = bar_class(place.season[static_cast<std::size_t>(i)]);
+        out.strip.push_back({i + 1, bar_class(place.season[static_cast<std::size_t>(i)])});
     }
 }
 

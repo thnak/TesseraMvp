@@ -13,6 +13,12 @@ export type VTextRow = {
   text: string;
 };
 
+// Một ô của dải mùa; k là tháng 1 đến 12.
+export type VCell = {
+  k: int;
+  cls: string;
+};
+
 export type VCard = {
   k: int;
   id: string;
@@ -28,18 +34,7 @@ export type VCard = {
   title: string;
   tcls: string;
   month: int;
-  s1: string;
-  s2: string;
-  s3: string;
-  s4: string;
-  s5: string;
-  s6: string;
-  s7: string;
-  s8: string;
-  s9: string;
-  s10: string;
-  s11: string;
-  s12: string;
+  strip: VCell[];
 };
 
 export type VCalRow = {
@@ -47,18 +42,7 @@ export type VCalRow = {
   id: string;
   name: string;
   month: int;
-  s1: string;
-  s2: string;
-  s3: string;
-  s4: string;
-  s5: string;
-  s6: string;
-  s7: string;
-  s8: string;
-  s9: string;
-  s10: string;
-  s11: string;
-  s12: string;
+  strip: VCell[];
 };
 
 export type VExploreInfo = {
@@ -123,18 +107,7 @@ export type VPlaceView = {
   front: string;
   title: string;
   tcls: string;
-  s1: string;
-  s2: string;
-  s3: string;
-  s4: string;
-  s5: string;
-  s6: string;
-  s7: string;
-  s8: string;
-  s9: string;
-  s10: string;
-  s11: string;
-  s12: string;
+  strip: VCell[];
 };
 
 export type VWeather = {

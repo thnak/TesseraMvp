@@ -33,7 +33,7 @@ export function Destination() {
             <Text className="h2">Khi nào nên đi</Text>
             <Text className={v.vcls}>{v.verdict}</Text>
             <Text className="lead">{v.reason}</Text>
-            <StripPick s1={v.s1} s2={v.s2} s3={v.s3} s4={v.s4} s5={v.s5} s6={v.s6} s7={v.s7} s8={v.s8} s9={v.s9} s10={v.s10} s11={v.s11} s12={v.s12} month={v.month} onPick={(month: int) => voyage.set_month(month)} />
+            <StripPick strip={v.strip} month={v.month} onPick={(month: int) => voyage.set_month(month)} />
             <Text className="h3">{v.weatherTitle}</Text>
             <WeatherChart />
             <Text className="small muted">Số trên và dưới mỗi cột là nhiệt độ ban ngày và ban đêm, hàng cuối là số ngày mưa.</Text>

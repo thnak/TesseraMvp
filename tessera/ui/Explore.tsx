@@ -70,7 +70,7 @@ export function Explore() {
             ))}
           </View>
           {calendar.map((c) => (
-            <YearRow key={c.k} name={c.name} s1={c.s1} s2={c.s2} s3={c.s3} s4={c.s4} s5={c.s5} s6={c.s6} s7={c.s7} s8={c.s8} s9={c.s9} s10={c.s10} s11={c.s11} s12={c.s12} month={c.month} id={c.id} />
+            <YearRow key={c.k} name={c.name} strip={c.strip} month={c.month} id={c.id} />
           ))}
         </View>
       </View>
