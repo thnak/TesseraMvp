@@ -34,6 +34,18 @@ bool has_text(const Node& node, std::string_view needle) {
     return false;
 }
 
+bool has_prefix(const Node& node, std::string_view prefix) {
+    if (node.paint_data().has_value() && node.paint_data()->text.starts_with(prefix)) {
+        return true;
+    }
+    for (const auto& child : node.children()) {
+        if (has_prefix(*child, prefix)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 bool nameless_button(const Node& node) {
     if (node.role() == "button") {
         bool named = false;
@@ -50,6 +62,20 @@ bool nameless_button(const Node& node) {
         }
     }
     return false;
+}
+
+Node* labelled(Node& node, std::string_view label) {
+    for (const auto& pair : node.aria_attributes()) {
+        if (pair.name == std::string_view("aria-label") && pair.value == label) {
+            return &node;
+        }
+    }
+    for (const auto& child : node.children()) {
+        if (Node* found = labelled(*child, label)) {
+            return found;
+        }
+    }
+    return nullptr;
 }
 
 class VoyageApp final : public testing::TestApp {
@@ -80,6 +106,31 @@ class VoyageApp final : public testing::TestApp {
         settle_frame();
     }
 
+    // Bấm vào nút mang tên này, qua đúng đường đi của chuột.
+    void press(std::string_view label) {
+        Node* node = labelled(root(), label);
+        testing::expect(node != nullptr, "a button named " + std::string(label) + " exists");
+        if (node == nullptr) {
+            return;
+        }
+        // Đưa nút vào khung nhìn trước khi bấm ở giữa nút.
+        const auto bounds = node->world_bounds();
+        for (const auto type : {tessera::ui::InputEventType::PointerMove,
+                                tessera::ui::InputEventType::PointerDown,
+                                tessera::ui::InputEventType::PointerUp}) {
+            tessera::ui::InputEvent event;
+            event.type = type;
+            event.x = bounds.x + bounds.width * 0.5f;
+            event.y = bounds.y + bounds.height * 0.5f;
+            event.pointer_kind = tessera::ui::PointerKind::Mouse;
+            event.button = tessera::ui::PointerButton::Left;
+            event.is_primary = true;
+            testing::expect(bounds.y >= 0.0f && event.y < 4000.0f, std::string(label) + " is on screen");
+            send(event);
+        }
+        frame();
+    }
+
     void expect_shows(std::string_view text) {
         testing::expect(has_text(root(), text),
                         "page " + service().path() + " shows: " + std::string(text));
@@ -89,7 +140,7 @@ class VoyageApp final : public testing::TestApp {
     static Config config() {
         Config result;
         result.width = 1200.0f;
-        result.height = 800.0f;
+        result.height = 4000.0f; // cao để nút nào cũng nằm trong khung
         result.stylesheet = voyage::load_css();
         if (result.stylesheet.empty()) {
             std::cerr << "fixture: run from tessera/\n";
@@ -167,10 +218,28 @@ void test_every_page_builds() {
 
 } // namespace
 
+// Hồi quy cho V-30, V-35, V-36 (đã sửa ở Tessera): callback trong mẫu danh sách đọc đúng trường
+// của bản ghi.
+void test_list_callbacks_reach_the_service() {
+    VoyageApp app;
+    app.build();
+    app.press("11");
+    testing::expect_eq(app.service().state().month, 11, "month chip");
+    app.service().open("ha-giang");
+    app.frame();
+    app.press("Tháng 3");
+    testing::expect_eq(app.service().state().month, 3, "cell of the season strip");
+    app.service().journey("ha-giang");
+    app.frame();
+    app.press("Xem trên đường đi: Cột cờ Lũng Cú");
+    testing::expect(has_prefix(app.root(), "Ngày 2, "), "the deck card moves the road to day 2");
+}
+
 int main() {
     test_explore_lists_every_place();
     test_plan_page_receives_grandchild_props();
     test_save_a_trip();
     test_every_page_builds();
+    test_list_callbacks_reach_the_service();
     return testing::g_failures == 0 ? 0 : 1;
 }
