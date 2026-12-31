@@ -17,14 +17,14 @@ export function Settings() {
         <View className="section">
           <Text className="h2">Giao diện</Text>
           <View className="choices">
-            {schemes.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} group="scheme" k={o.k} />)}
+            {schemes.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} onPick={() => voyage.set_scheme(o.k)} />)}
           </View>
           <Text>Bản tối chuyển cảnh của từng nơi sang ban đêm.</Text>
         </View>
         <View className="section">
           <Text className="h2">Bạn thường xuất phát từ</Text>
           <View className="choices">
-            {homes.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} group="default-home" k={o.k} />)}
+            {homes.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} onPick={() => voyage.set_default_home(o.k)} />)}
           </View>
           <Text>Dùng để tính tiền đi lại và vẽ đường bay.</Text>
         </View>

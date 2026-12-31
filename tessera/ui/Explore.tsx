@@ -23,15 +23,15 @@ export function Explore() {
         <View className="ask">
           <Text className="strong">Bạn đi tháng mấy?</Text>
           <View className="choices">
-            {months.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} group="month" k={o.k} />)}
+            {months.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} onPick={() => voyage.set_month(o.k)} />)}
           </View>
           <Text className="strong">Chi tối đa mỗi người</Text>
           <View className="choices">
-            {budgets.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} group="budget" k={o.k} />)}
+            {budgets.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} onPick={() => voyage.set_budget(o.k)} />)}
           </View>
           <Text className="strong">Bạn thích gì?</Text>
           <View className="choices">
-            {styles.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} group="style" k={o.k} />)}
+            {styles.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} onPick={() => voyage.set_style(o.k)} />)}
           </View>
         </View>
         <View className="section-head">
@@ -40,7 +40,7 @@ export function Explore() {
             <Text role="status">{v.summary}</Text>
           </View>
           <View className="choices">
-            {views.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} group="view" k={o.k} />)}
+            {views.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} onPick={() => voyage.set_view(o.k)} />)}
           </View>
         </View>
         {v.empty && (

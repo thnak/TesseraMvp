@@ -41,13 +41,13 @@ export function Plan() {
           <View className="section">
             <Text className="h2">Chỗ ở</Text>
             <View className="choices">
-              {levels.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} group="level" k={o.k} />)}
+              {levels.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} onPick={() => voyage.set_level(o.k)} />)}
             </View>
           </View>
           <View className="section">
             <Text className="h2">Đi từ đâu</Text>
             <View className="choices">
-              {homes.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} group="home" k={o.k} />)}
+              {homes.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} onPick={() => voyage.set_home(o.k)} />)}
             </View>
           </View>
           <View className="section">
