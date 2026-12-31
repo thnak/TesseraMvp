@@ -11,8 +11,8 @@ import { MapIceland } from "./gen/MapIceland";
 import { MapPatagonia } from "./gen/MapPatagonia";
 import { MapBanff } from "./gen/MapBanff";
 
-// TESSERA-GAP V-26: không có sự kiện cuộn hay chiều cao phần tử cho TSX, nên đường đi không vẽ
-// theo tay cuộn. Người dùng chọn điểm dừng, ngày hoặc ghim; ảnh và bản đồ đổi theo lựa chọn đó.
+// TESSERA-GAP V-26: đường đi chưa vẽ theo tay cuộn (onScroll và useElementSize đã có, app chưa
+// dùng). Người dùng chọn điểm dừng, ngày hoặc ghim; ảnh và bản đồ đổi theo lựa chọn đó.
 import { Scene } from "./Scene";
 
 export function JourneyPage() {

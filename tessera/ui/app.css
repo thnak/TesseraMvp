@@ -84,7 +84,7 @@
    đã bị chiếm), nên app đổi sang .place-card, YearRow, CountStepper. */
 .place-card { display: flex; flex-direction: column; gap: 8px; align-items: stretch; border-radius: var(--radius-lg); cursor: pointer; }
 .place-card:hover .h3 { text-decoration: underline; }
-/* TESSERA-GAP V-34: ô lưới chỉ có con position: absolute không lấy chiều cao từ aspect-ratio, nên dùng flex. */
+/* TESSERA-GAP V-34: ô lưới có width: 100% (.map) quanh hộp aspect-ratio cao 0, nên dùng flex. */
 .map-split { display: flex; column-gap: 24px; row-gap: 24px; align-items: flex-start; }
 .map-cell { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .map-side { width: 300px; }

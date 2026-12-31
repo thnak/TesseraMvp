@@ -12,7 +12,7 @@ import { Settings } from "./Settings";
 import { About } from "./About";
 import { NotFound } from "./NotFound";
 
-// TESSERA-GAP V-29: getter của useMediaQuery bị sinh sai kiểu trong thành phần này, nên chế độ
+// TESSERA-GAP V-29: app native không đưa giá trị cho useMediaQuery (luôn false), nên chế độ
 // "Theo máy" hiện giống bản sáng.
 export default function App() {
   const voyage = useService<VoyageService>();
