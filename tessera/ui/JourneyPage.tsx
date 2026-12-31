@@ -21,7 +21,6 @@ export function JourneyPage() {
   const tabs = useObservable(voyage.day_tabs);
   return (
     <Scroll className="scroll">
-      <View className="column">
       <Scene cls="scene scene-banner" back={v.back} front={v.front} title={v.bigTitle} tcls={v.tcls} vt={"scene-" + v.place} />
       <View className="page">
         <Text className="h1">{v.title}</Text>
@@ -64,7 +63,6 @@ export function JourneyPage() {
           {!v.hasTrip && <Btn label="Lên chuyến đi này" kind="primary" disabled={false} onPress={() => voyage.plan(v.place)} />}
           {!v.hasTrip && <Btn label="Xem chi phí và mùa" kind="plain" disabled={false} onPress={() => voyage.open(v.place)} />}
         </View>
-      </View>
       </View>
     </Scroll>
   );

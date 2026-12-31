@@ -15,7 +15,6 @@ export function Plan() {
   const homes = useObservable(voyage.homes);
   return (
     <Scroll className="scroll">
-      <View className="column">
       <Scene cls="scene scene-slim" back={v.back} front={v.front} title={v.tname} tcls={v.tcls} vt="" />
       <View className="page two">
         <View className="two-head">
@@ -66,7 +65,6 @@ export function Plan() {
           {v.editing && <Btn label="Bỏ thay đổi" kind="plain" disabled={false} onPress={() => voyage.discard_edit()} />}
           <Text className="small muted">Voyage là bản demo. Lưu chuyến đi không mất tiền và không đặt vé.</Text>
         </View>
-      </View>
       </View>
     </Scroll>
   );

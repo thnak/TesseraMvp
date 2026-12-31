@@ -17,7 +17,6 @@ export function Destination() {
   const sights = useObservable(voyage.sights);
   return (
     <Scroll className="scroll">
-      <View className="column">
       <Scene cls="scene scene-wide" back={v.back} front={v.front} title={v.title} tcls={v.tcls} vt={"scene-" + v.id} />
       <View className="page two">
         <View className="two-head">
@@ -82,7 +81,6 @@ export function Destination() {
           <Btn label="Lên chuyến đi này" kind="primary" disabled={false} onPress={() => voyage.plan(v.id)} />
           <Text className="small muted">Giá ước tính để bạn dự trù. Voyage là bản demo, không bán vé.</Text>
         </View>
-      </View>
       </View>
     </Scroll>
   );
