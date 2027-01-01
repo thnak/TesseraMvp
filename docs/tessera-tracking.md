@@ -21,8 +21,8 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 | Mã | Ưu tiên | Voyage cần | Trạng thái | Hiện có ở Tessera | Làm tạm | Issue | Đã kiểm |
 |---|---|---|---|---|---|---|---|
 | V-01 | P0 | Hai font: Phudu cho tiêu đề, Plex cho nội dung | Xong | `font-family` chọn đúng họ font (Tessera `796d718a2`). Chỗ bản mẫu dùng `--font-display` nay cũng dùng nó; đổi `.hero` sang độ đậm 700 vẫn ra Phudu, ảnh giống từng byte | Không cần | Không cần | Chạy |
-| V-02 | P0 | Xong | Ba lớp ảnh đúng thứ tự; chân chữ đặt theo đường chân trời của từng ảnh như bản mẫu (xem trên Windows ở 420, 800, 1200 px) | Phần `cqw` của công thức vị trí cộng vào `margin-top` vì `calc()` không trộn % với `cqw` | Vị trí và cỡ chữ đặt theo mốc `@media` (xem V-25); ở banner và slim chữ bị che nhiều ở vài cỡ | Không cần | Chạy |
-| V-03 | P1 | Ảnh lồng trong nét chữ | Thiếu | `background-clip` bị từ chối; `mask-image` chỉ nhận gradient | Không dùng kiểu này | Chưa có | Đọc |
+| V-02 | P0 | Xong | Ba lớp ảnh đúng thứ tự; chân chữ đặt theo đường chân trời của từng ảnh như bản mẫu (xem trên Windows ở 420, 800, 1200 px) | Ba lớp ảnh đúng thứ tự; chân chữ đặt theo đường chân trời của từng ảnh như bản mẫu (xem trên Windows ở 420, 800, 1200 px). `top: calc(30% + Xcqw)` dùng được từ Tessera `c4cb3d0be` | Không cần | Không cần | Chạy |
+| V-03 | P1 | Ảnh lồng trong nét chữ | Một phần | Tessera `c4cb3d0be` có `background-clip: text` và `mask-image: url()`, mới kiểm bằng kiểm thử; Voyage chưa dùng | Chưa dùng kiểu này trong Voyage | Chưa có | Đọc |
 | V-04 | P1 | Trời, chữ và núi trôi lệch nhau khi cuộn | Xong | `animation-range` chưa được hỗ trợ, nên `Scene.tsx` tính dịch chuyển từ `onScroll` của `Scroll` theo đúng mốc của bản mẫu; tắt khi người dùng giảm chuyển động. Đã thử ở trang điểm đến | Không cần | [#1721](https://github.com/thnak/Tessera/issues/1721) | Chạy |
 | V-05 | P1 | Video ngắn không tiếng ở đầu trang | Cần thử | Đã có provider phát media cho Windows (Media Foundation) và Linux (GStreamer) | Ba lớp ảnh | [#1303](https://github.com/thnak/Tessera/issues/1303), [#1302](https://github.com/thnak/Tessera/issues/1302), [#1301](https://github.com/thnak/Tessera/issues/1301) | Đọc |
 
@@ -31,7 +31,7 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 | Mã | Ưu tiên | Voyage cần | Trạng thái | Hiện có ở Tessera | Làm tạm | Issue | Đã kiểm |
 |---|---|---|---|---|---|---|---|
 | V-06 | P0 | Nhiều bảng màu cùng lúc trên một màn hình | Xong | Sáu thẻ mang sáu bảng màu, đúng ở bản sáng và bản tối | Không cần | Không cần | Chạy |
-| V-07 | P1 | Đổi 15 theme lúc chạy, màu chuyển mượt khi mở điểm đến | Một phần | `set_theme` đổi đúng theme theo địa điểm và sáng, tối, tương phản cao; chưa có chuyển màu mượt | Đổi ngay | Không cần | Chạy |
+| V-07 | P1 | Đổi 15 theme lúc chạy, màu chuyển mượt khi mở điểm đến | Cần thử | `set_theme` đổi đúng theme; `* { transition: color, background-color, border-color }` trong `app.css` chuyển màu mượt (kiểm bằng kiểm thử của Tessera `c4cb3d0be`), chưa xem trong cửa sổ | Không cần | Không cần | Chạy |
 | V-08 | P1 | Kiểm tra font cho theme dùng hai gói font | Cần thử | Một theme đã ghim được nhiều gói font (Tessera `796d718a2`). Gói chỉ ghim phiên bản, không nạp font; Voyage vẫn khai một gói `ibm-plex` và chưa thử thêm gói Phudu | App truyền bốn tệp font cho host | Không cần | Đọc |
 
 ## Điều hướng và chuyển cảnh
@@ -70,7 +70,7 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 
 | Mã | Ưu tiên | Hiện tượng | Trạng thái | Làm tạm |
 |---|---|---|---|---|
-| V-23 | P2 | Lớp của thành phần mới chỉ được tạo lúc build, nên lần build đầu lỗi liên kết cho tới khi cấu hình lại | Thiếu | Commit các lớp trong `src/components` |
+| V-23 | P2 | Lớp của thành phần mới chỉ được tạo lúc build, nên lần build đầu lỗi liên kết cho tới khi cấu hình lại | Xong (Tessera `c4cb3d0be`): lớp mới liên kết được ngay lần build đầu | Không cần |
 | V-24 | P1 | `clamp()`, `min()`, `calc()` chứa `vw` bị bỏ qua ở `height` và `font-size` | Xong | Đã bỏ mốc `@media`: chiều cao cảnh và cỡ chữ dùng `clamp()`, `min()` như bản mẫu |
 | V-25 | P1 | Cỡ chữ theo bề ngang khung (`cqw`) | Xong | Đã bỏ mốc `@media`: tên địa danh dùng `cqw` (Tessera `4b12944b9`; xem V-40) |
 | V-26 | P1 | Đường đi vẽ theo tay cuộn | Cần thử | `onScroll` trên `Scroll` và `useElementSize` chạy trong kiểm thử headless (lăn chuột đổi được `offsetY`, đo được 400 x 34). Đường `--capture` không gắn behavior nên `useElementSize` ở đó là 0 x 0. Chưa thử trong cửa sổ và chưa viết phần vẽ theo cuộn | Chọn điểm dừng, ngày hoặc ghim |
@@ -83,12 +83,12 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 | V-34 | P2 | Ô lưới có `width: 100%` bọc (hoặc là) hộp `aspect-ratio` cao 0, nên bản đồ thế giới gần như biến mất | Xong | Đã bỏ: `.map-split` dùng lưới như bản mẫu |
 | V-35 | P2 | Mẫu danh sách lồng trong mẫu danh sách báo `TESSERA_CODEGEN_UNSUPPORTED` | Xong | Đã bỏ 12 ô viết tay: `Strip`, `YearRow`, `StripPick` dùng `strip.map` |
 | V-36 | P2 | Trong mẫu danh sách, `<img src={record.field}>` báo lỗi "does not name a declared cell or prop" | Xong | Đã bỏ thành phần `DeckCard` |
-| V-37 | P1 | SVG: `var()` trong `fill`/`stroke`, `className` và `strokeDasharray` trên `<path>`, con động | Một phần | `var()`, `strokeDasharray` và `className` đã dùng được (`5b75c76fa`), hình Anangu đã chuyển. Con động vẫn bị từ chối |
+| V-37 | P1 | SVG: `var()` trong `fill`/`stroke`, `className` và `strokeDasharray` trên `<path>`, con động | Xong | `var()`, `strokeDasharray`, `className` và con sinh bằng `.map` hoặc điều kiện trong `<svg>` đã dùng được (Tessera `c4cb3d0be`, kiểm thử) |
 | V-38 | P2 | Tên lớp CSS và tên thành phần của `tessera-ui` là toàn cục, trùng với tên của app | Thiếu | Đổi tên trong app. Tệp `.module.css` cho tên lớp riêng, chưa dùng |
 | V-40 | P1 | Giá trị `cq*` (ví dụ `font-size: 18cqw`) có thể bị bố cục tính như chữ 16px sau khi cây style được dựng lại: chữ vẽ đúng cỡ nhưng hộp chỉ cao 16px, nên lề `em` lệch. Lỗi ở `AppHost`, không phải ở `em` | Xong | Đã vào `main` của Tessera (`9f496823b`) |
 | V-41 | P2 | `Math.min(700.0, e.offsetY)` (trường `float` của sự kiện với số thực) qua được bộ phân tích nhưng sinh ra C++ không biên dịch được (`std::min` khác kiểu) | Xong | Đã vào `main` của Tessera (`9f496823b`) |
 | V-42 | P1 | Lịch trong `DatePicker` mở ở tháng 1/1970 khi giá trị của app đến sau lúc dựng (`useObservable`) | Xong | Đã vào `main` của Tessera (`9f496823b`) |
-| V-43 | P2 | `tessera_add_app` chỉ chép `tessera-ui` vào `packages/` khi chưa có, nên cập nhật Tessera không cập nhật thư viện thành phần của app | Thiếu | Xóa `tessera/packages` rồi cấu hình lại sau khi cập nhật Tessera |
+| V-43 | P2 | `tessera_add_app` chỉ chép `tessera-ui` vào `packages/` khi chưa có, nên cập nhật Tessera không cập nhật thư viện thành phần của app | Xong (Tessera `c4cb3d0be`): tệp chưa sửa được cập nhật, tệp app đã sửa được giữ | Không cần |
 
 ### V-33: đã sửa
 
