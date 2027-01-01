@@ -26,15 +26,15 @@ Ngày 2027-01-01, trên Linux (clang, lavapipe), với nhánh Tessera `ca0f87f9d
 | V-02 | P0 | Tên địa danh nằm sau dãy núi | Xong | Ba lớp ảnh đúng thứ tự; chân chữ đặt theo đường chân trời của từng ảnh như bản mẫu (xem trên Windows ở 420, 800, 1200 px). `top: calc(30% + Xcqw)` dùng được từ Tessera `c4cb3d0be` | Không cần | Không cần | Chạy |
 | V-03 | P1 | Ảnh lồng trong nét chữ | Cần thử | Tessera `ca0f87f9d` có `background-clip: text` và `mask-image: url()`. Bản mẫu không dùng kiểu nào trong hai kiểu này (chữ lớn nằm giữa hai lớp ảnh, xem V-02), nên Voyage không có gì để làm hay để chụp kiểm | Không cần | Chưa có | Đọc |
 | V-04 | P1 | Trời, chữ và núi trôi lệch nhau khi cuộn | Xong | `animation-range` chưa được hỗ trợ, nên `Scene.tsx` tính dịch chuyển từ `onScroll` của `Scroll` theo đúng mốc của bản mẫu; tắt khi người dùng giảm chuyển động. Đã thử ở trang điểm đến | Không cần | [#1721](https://github.com/thnak/Tessera/issues/1721) | Chạy |
-| V-05 | P1 | Video ngắn không tiếng ở đầu trang | Cần thử | Đã có provider phát media cho Windows (Media Foundation) và Linux (GStreamer) | Ba lớp ảnh | [#1303](https://github.com/thnak/Tessera/issues/1303), [#1302](https://github.com/thnak/Tessera/issues/1302), [#1301](https://github.com/thnak/Tessera/issues/1301) | Đọc |
+| V-05 | P1 | Video ngắn không tiếng ở đầu trang | Một phần | Tessera `d23c74053` cho `<video autoPlay muted loop>` trong TSX với `PlatformMedia` (đã thử trên Linux); Voyage chưa dùng và chưa thử trên Windows | Ba lớp ảnh | [#1303](https://github.com/thnak/Tessera/issues/1303), [#1302](https://github.com/thnak/Tessera/issues/1302), [#1301](https://github.com/thnak/Tessera/issues/1301) | Đọc |
 
 ## Màu theo địa điểm
 
 | Mã | Ưu tiên | Voyage cần | Trạng thái | Hiện có ở Tessera | Làm tạm | Issue | Đã kiểm |
 |---|---|---|---|---|---|---|---|
 | V-06 | P0 | Nhiều bảng màu cùng lúc trên một màn hình | Xong | Sáu thẻ mang sáu bảng màu, đúng ở bản sáng và bản tối | Không cần | Không cần | Chạy |
-| V-07 | P1 | Đổi 15 theme lúc chạy, màu chuyển mượt khi mở điểm đến | Cần thử | `set_theme` đổi đúng theme; `* { transition: color, background-color, border-color }` trong `app.css` chuyển màu mượt (kiểm bằng kiểm thử của Tessera `c4cb3d0be`), chưa xem trong cửa sổ | Không cần | Không cần | Chạy |
-| V-08 | P1 | Kiểm tra font cho theme dùng hai gói font | Cần thử | Một theme đã ghim được nhiều gói font (Tessera `796d718a2`). Gói chỉ ghim phiên bản, không nạp font; Voyage vẫn khai một gói `ibm-plex` và chưa thử thêm gói Phudu | App truyền bốn tệp font cho host | Không cần | Đọc |
+| V-07 | P1 | Đổi 15 theme lúc chạy, màu chuyển mượt khi mở điểm đến | Xong | `set_theme` đổi đúng theme và màu chuyển mượt khi đổi (xem trong cửa sổ trên Windows, Tessera `d23c74053`) | Không cần | Không cần | Chạy |
+| V-08 | P1 | Kiểm tra font cho theme dùng hai gói font | Cần thử | Tessera `d23c74053` có `app::add_font_packs` nạp mọi mặt chữ của các gói được nêu tên; Voyage chưa dùng | App truyền bốn tệp font cho host | Không cần | Đọc |
 
 ## Điều hướng và chuyển cảnh
 
@@ -49,7 +49,7 @@ Ngày 2027-01-01, trên Linux (clang, lavapipe), với nhánh Tessera `ca0f87f9d
 
 | Mã | Ưu tiên | Voyage cần | Trạng thái | Hiện có ở Tessera | Làm tạm | Issue | Đã kiểm |
 |---|---|---|---|---|---|---|---|
-| V-12 | P0 | Bản đồ thế giới thật | Một phần | Voyage tự sinh bản đồ SVG từ dữ liệu của bản mẫu và hiển thị được, có ghi nguồn. `Map` trong `tessera-ui` chưa thử | `tools/gen.mjs` | [#1536](https://github.com/thnak/Tessera/issues/1536) | Chạy |
+| V-12 | P0 | Bản đồ thế giới thật | Một phần | Voyage tự sinh bản đồ SVG từ dữ liệu của bản mẫu và hiển thị được, có ghi nguồn. `Map` trong `tessera-ui` nay có `MapSurfaceHost` và lớp đất liền ngoại tuyến (Tessera `d23c74053`); Voyage chưa dùng | `tools/gen.mjs` | [#1536](https://github.com/thnak/Tessera/issues/1536) | Chạy |
 | V-13 | P0 | Kéo và phóng bản đồ bằng chuột | Xong | `WorldMap` (sinh bởi `tools/gen.mjs`) dùng `onWheel` và sự kiện con trỏ: lăn chuột để phóng theo bốn mức, kéo để dời, ghim và nút vẫn bấm được | Không cần | [#1536](https://github.com/thnak/Tessera/issues/1536) | Chạy |
 | V-14 | P1 | Đường bay từ Việt Nam đến châu Mỹ | Xong | Cung đường bay sinh sẵn theo phép chiếu của bản mẫu, vẽ đúng tới Banff và Patagonia | Không cần | [#1536](https://github.com/thnak/Tessera/issues/1536) | Chạy |
 | V-15 | P0 | Biểu đồ sống qua đổi trang, đổi theme, đổi cỡ | Cần thử | Biểu đồ của Voyage dựng bằng khối nên không dùng `ChartSurfaceHost` | Không cần | [#1097](https://github.com/thnak/Tessera/issues/1097), [#1087](https://github.com/thnak/Tessera/issues/1087) | Chưa |
@@ -61,9 +61,9 @@ Ngày 2027-01-01, trên Linux (clang, lavapipe), với nhánh Tessera `ca0f87f9d
 |---|---|---|---|---|---|---|---|
 | V-17 | P0 | Component không vỡ khi nút cao 40, chữ 16 | Một phần | `Select`, `DatePicker`, `TextField`, `Checkbox` không cắt chữ trong các theme của Voyage. `AlertDialog` (hộp "Xóa hết dữ liệu?") hiện đủ chữ, nút không gãy ở ba theme sáng, tối, tương phản cao của Voyage và ở bề ngang 420 px (Tessera `f1fa042e6`, Linux). Ba theme gốc của Tessera chưa thử | App không còn CSS nào chỉnh `AlertDialog` | Mở khi gặp lỗi | Chạy |
 | V-18 | P0 | Chạy trên máy không có Vulkan 1.3 | Cần thử | Chưa thử: chỉ chạy trên Linux | Ghi rõ yêu cầu máy | Chưa rõ | Chưa |
-| V-19 | P1 | RAM hợp lý khi có nhiều ảnh lớn | Bản release trên Windows 11, cửa sổ 1200 x 800: working set 122 MB lúc mở, khoảng 198 MB sau khi xem Uluru, Banff và Iceland (private 158 lên 338 MB). Lặp 5 vòng không tăng thêm sau vòng 2. Chưa đo bộ nhớ GPU, chưa xem đủ mọi điểm đến | Chưa đo RAM của Voyage | Giới hạn cỡ ảnh | [#1272](https://github.com/thnak/Tessera/issues/1272) | Chạy |
+| V-19 | P1 | RAM hợp lý khi có nhiều ảnh lớn | Bản release trên Windows 11, cửa sổ 1200 x 800: working set 122 MB lúc mở, khoảng 198 MB sau khi xem Uluru, Banff và Iceland (private 158 lên 338 MB). Lặp 5 vòng không tăng thêm sau vòng 2. Chưa đo bộ nhớ GPU, chưa xem đủ mọi điểm đến | Đã sửa rò ảnh bị loại khỏi bộ đệm (Tessera `d23c74053`). Đo nhanh trên Windows: working set 119 lên 166 MB, private 134 lên 277 MB khi xem trang điểm đến và hành trình; chưa đo lại đủ các điểm như lần trước | Giới hạn cỡ ảnh | [#1272](https://github.com/thnak/Tessera/issues/1272) | Chạy |
 | V-20 | P2 | Bộ cài và bản portable chính thức | Thiếu | Có CPack; chưa thử đóng gói Voyage | File zip | [#1863](https://github.com/thnak/Tessera/issues/1863) | Đọc |
-| V-21 | P2 | Thông báo Windows nhắc chuyến đi | Thiếu | Có giao diện `NotificationService`, chưa thấy backend hệ điều hành | Nhắc trong app | [#1036](https://github.com/thnak/Tessera/issues/1036) | Đọc |
+| V-21 | P2 | Thông báo Windows nhắc chuyến đi | Một phần | Tessera `d23c74053` có backend Linux và Windows (khay hệ thống); chưa nối vào app và chưa thấy thông báo thật trên Windows | Nhắc trong app | [#1036](https://github.com/thnak/Tessera/issues/1036) | Đọc |
 | V-22 | P2 | Tự cập nhật | Thiếu | Chưa xem lại | Tải bản mới từ GitHub | [#1862](https://github.com/thnak/Tessera/issues/1862) | Chưa |
 
 ## Phát hiện khi viết app
@@ -86,12 +86,12 @@ Ngày 2027-01-01, trên Linux (clang, lavapipe), với nhánh Tessera `ca0f87f9d
 | V-35 | P2 | Mẫu danh sách lồng trong mẫu danh sách báo `TESSERA_CODEGEN_UNSUPPORTED` | Xong | Đã bỏ 12 ô viết tay: `Strip`, `YearRow`, `StripPick` dùng `strip.map` |
 | V-36 | P2 | Trong mẫu danh sách, `<img src={record.field}>` báo lỗi "does not name a declared cell or prop" | Xong | Đã bỏ thành phần `DeckCard` |
 | V-37 | P1 | SVG: `var()` trong `fill`/`stroke`, `className` và `strokeDasharray` trên `<path>`, con động | Xong | `var()`, `strokeDasharray`, `className` và con sinh bằng `.map` hoặc điều kiện trong `<svg>` đã dùng được (Tessera `c4cb3d0be`, kiểm thử) |
-| V-38 | P2 | Tên lớp CSS và tên thành phần của `tessera-ui` là toàn cục, trùng với tên của app | Thiếu | Đổi tên trong app. Tệp `.module.css` cho tên lớp riêng, chưa dùng |
+| V-38 | P2 | Tên lớp CSS và tên thành phần của `tessera-ui` là toàn cục, trùng với tên của app | Xong (Tessera `d23c74053`): CSS của `tessera-ui` nằm trong `@layer`, lớp và thành phần của app được ưu tiên | Không cần (tên đã đổi trong app có thể giữ) |
 | V-40 | P1 | Giá trị `cq*` (ví dụ `font-size: 18cqw`) có thể bị bố cục tính như chữ 16px sau khi cây style được dựng lại: chữ vẽ đúng cỡ nhưng hộp chỉ cao 16px, nên lề `em` lệch. Lỗi ở `AppHost`, không phải ở `em` | Xong | Đã vào `main` của Tessera (`9f496823b`) |
 | V-41 | P2 | `Math.min(700.0, e.offsetY)` (trường `float` của sự kiện với số thực) qua được bộ phân tích nhưng sinh ra C++ không biên dịch được (`std::min` khác kiểu) | Xong | Đã vào `main` của Tessera (`9f496823b`) |
 | V-42 | P1 | Lịch trong `DatePicker` mở ở tháng 1/1970 khi giá trị của app đến sau lúc dựng (`useObservable`) | Xong | Đã vào `main` của Tessera (`9f496823b`) |
 | V-43 | P2 | `tessera_add_app` chỉ chép `tessera-ui` vào `packages/` khi chưa có, nên cập nhật Tessera không cập nhật thư viện thành phần của app | Xong (Tessera `c4cb3d0be`): tệp chưa sửa được cập nhật, tệp app đã sửa được giữ | Không cần |
-| V-44 | P1 | `position: sticky` không bám: phần tử được dàn như `relative` và cuộn đi mất (`style_resolve.cpp`, Tessera `ca0f87f9d`) | Thiếu | Trang Hành trình đẩy cột ảnh và bản đồ bằng `translateY` theo `onScroll`, chỉ khi rộng hơn 900 px. Thanh chọn ngày vẫn cuộn đi, khác bản mẫu |
+| V-44 | P1 | `position: sticky` không bám: phần tử được dàn như `relative` và cuộn đi mất (`style_resolve.cpp`, Tessera `ca0f87f9d`) | Xong trong Tessera (`d23c74053`); app vẫn còn cách làm tạm | Có thể bỏ `translateY` và dùng `position: sticky` |
 
 ### V-33: đã sửa
 
