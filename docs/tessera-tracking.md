@@ -10,7 +10,7 @@ Ngày 2026-12-31, trên Windows: chỉ đối chiếu lại **V-09, V-10** và p
 
 Ngày 2026-12-31, trên Linux (clang 21, lavapipe), với `main` `f1fa042e6`: đối chiếu lại **V-28, V-29, V-30, V-32, V-34, V-35, V-36**, phần `AlertDialog` của **V-17**, và thử **V-25, V-26, V-37**. App build, qua `voyage_` và được chụp 14 khung trước và sau khi bỏ cách làm tạm; 14 khung giống nhau từng byte. Các phép thử riêng dùng một trang tạm, không nằm trong repo. Các dòng khác giữ nguyên đánh giá cũ; chưa mục nào trong đợt này được kiểm trên Windows.
 
-Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chiếu lại **V-24, V-25, V-29, V-34, V-37, V-39** và bỏ các cách làm tạm tương ứng; thêm V-40. V-04 chỉ đọc lại mã. Các dòng khác giữ nguyên đánh giá cũ.
+Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chiếu lại **V-24, V-25, V-29, V-34, V-37, V-39** và bỏ các cách làm tạm tương ứng; thêm V-40. V-13 được làm xong cùng ngày (thử bằng thông điệp cửa sổ; chưa thử bàn di chuột, chưa đo khung hình lúc nghỉ). V-04 chỉ đọc lại mã. Các dòng khác giữ nguyên đánh giá cũ.
 
 **Trạng thái:** `Thiếu` là chưa có. `Một phần` là có nền nhưng chưa đủ cho Voyage. `Cần thử` là code có vẻ đủ nhưng chưa kiểm chứng. `Xong` là đã chạy trong Voyage và đã bỏ cách làm tạm.
 
@@ -48,7 +48,7 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 | Mã | Ưu tiên | Voyage cần | Trạng thái | Hiện có ở Tessera | Làm tạm | Issue | Đã kiểm |
 |---|---|---|---|---|---|---|---|
 | V-12 | P0 | Bản đồ thế giới thật | Một phần | Voyage tự sinh bản đồ SVG từ dữ liệu của bản mẫu và hiển thị được, có ghi nguồn. `Map` trong `tessera-ui` chưa thử | `tools/gen.mjs` | [#1536](https://github.com/thnak/Tessera/issues/1536) | Chạy |
-| V-13 | P0 | Kéo và phóng bản đồ bằng chuột | Thiếu | Chưa xem lại phần `Map` của thư viện | Nút phóng to, thu nhỏ | [#1536](https://github.com/thnak/Tessera/issues/1536) | Chưa |
+| V-13 | P0 | Kéo và phóng bản đồ bằng chuột | Xong | `WorldMap` (sinh bởi `tools/gen.mjs`) dùng `onWheel` và sự kiện con trỏ: lăn chuột để phóng theo bốn mức, kéo để dời, ghim và nút vẫn bấm được | Không cần | [#1536](https://github.com/thnak/Tessera/issues/1536) | Chạy |
 | V-14 | P1 | Đường bay từ Việt Nam đến châu Mỹ | Xong | Cung đường bay sinh sẵn theo phép chiếu của bản mẫu, vẽ đúng tới Banff và Patagonia | Không cần | [#1536](https://github.com/thnak/Tessera/issues/1536) | Chạy |
 | V-15 | P0 | Biểu đồ sống qua đổi trang, đổi theme, đổi cỡ | Cần thử | Biểu đồ của Voyage dựng bằng khối nên không dùng `ChartSurfaceHost` | Không cần | [#1097](https://github.com/thnak/Tessera/issues/1097), [#1087](https://github.com/thnak/Tessera/issues/1087) | Chưa |
 | V-16 | P1 | Tiền ₫, ngày, tháng theo tiếng Việt | Một phần | `DatePicker` hiện ngày dạng `2027-10-10`, không theo tiếng Việt | App tự định dạng tiền, ngày, số (`src/domain.cpp`) | [#1084](https://github.com/thnak/Tessera/issues/1084), [#1172](https://github.com/thnak/Tessera/issues/1172) | Chạy |

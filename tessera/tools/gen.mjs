@@ -80,8 +80,7 @@ put("gen/cost_cases.hpp", cases + "};\n");
 const iconSource = readFileSync(join(repo, "src/components/ModeIcon.tsx"), "utf8");
 const icons = [...iconSource.matchAll(/^  (\w+): "([^"]+)",?$/gm)].map((m) => [m[1], m[2]]);
 // TESSERA-GAP V-37: SVG chỉ nhận một phần: không var() trong fill/stroke, không className hay nét đứt
-// trên <path>, không có phần tử con động. Mỗi lớp màu là một <svg> riêng dùng currentColor; hình vẽ
-// Anangu (SightArt) chưa chuyển sang.
+// trên <path>, không có phần tử con động. Mỗi lớp màu là một <svg> riêng dùng currentColor.
 let modeTsx = banner + "export function ModeIcon({ mode }: { mode: string }) {\n  return (\n    <View className=\"mode-icon\">\n";
 for (const [mode, d] of icons)
   modeTsx += `      {mode === "${mode}" && <svg viewBox="0 0 24 24" width={22} height={22}><path d="${d}" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" /></svg>}\n`;
@@ -112,7 +111,9 @@ const camel = (id) => id.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
 const layer = (d, attrs) => `<svg className="map-layer" viewBox="0 0 ${W} ${H}"><path d="${d}" ${attrs} /></svg>`;
 
 const props = PLACES.map((p) => `show${camel(p.id)}: boolean; tip${camel(p.id)}: string; cls${camel(p.id)}: string;`).join("\n  ");
-let world = banner + `export function WorldMap({
+let world = banner + `import { useState } from "react";
+
+export function WorldMap({
   ${PLACES.map((p) => `show${camel(p.id)}, tip${camel(p.id)}, cls${camel(p.id)}`).join(",\n  ")},
   selected, saigon, zoom, onSelect, onZoomIn, onZoomOut,
 }: {
@@ -120,9 +121,38 @@ let world = banner + `export function WorldMap({
   selected: string; saigon: boolean; zoom: int;
   onSelect: (index: int) => void; onZoomIn: () => void; onZoomOut: () => void;
 }) {
+  // Vị trí kéo tính theo % của khung bản đồ, giới hạn để mép bản đồ không lọt vào trong khung.
+  const [panX, setPanX] = useState(0.0);
+  const [panY, setPanY] = useState(0.0);
+  const [dragging, setDragging] = useState(false);
+  const [lastX, setLastX] = useState(0.0);
+  const [lastY, setLastY] = useState(0.0);
+  const [turned, setTurned] = useState(0.0);
+  const scale = zoom === 4 ? 3.4 : zoom === 3 ? 2.4 : zoom === 2 ? 1.6 : 1.0;
+  const limit = (scale - 1.0) * 50.0;
+  const x = Math.min(limit, Math.max(-limit, panX));
+  const y = Math.min(limit, Math.max(-limit, panY));
   return (
-    <View className="map">
-      <View className={\`map-stage map-zoom-\${zoom}\`}>
+    <View className="map"
+      onPointerDown={(e: PointerEvent) => { setDragging(true); setLastX(e.x); setLastY(e.y); }}
+      onPointerUp={() => setDragging(false)}
+      onPointerCancel={() => setDragging(false)}
+      onPointerMove={(e: PointerEvent) => {
+        if (dragging && e.width > 0) {
+          setPanX(Math.min(limit, Math.max(-limit, x + (e.x - lastX) * 100.0 / e.width)));
+          setPanY(Math.min(limit, Math.max(-limit, y + (e.y - lastY) * ${W * 100}.0 / (e.width * ${H}.0))));
+          setLastX(e.x);
+          setLastY(e.y);
+        }
+      }}
+      onWheel={(e: WheelEvent) => {
+        e.preventDefault();
+        const total = turned + e.deltaY;
+        if (total <= -1.0) { onZoomIn(); setTurned(0.0); }
+        else if (total >= 1.0) { onZoomOut(); setTurned(0.0); }
+        else { setTurned(total); }
+      }}>
+      <View className="map-stage" style={{ transform: \`translate(\${x}%, \${y}%) scale(\${scale})\` }}>
         <View className="map-land-layer">${layer(LAND, 'fill="currentColor"')}</View>
 `;
 for (const [home, h] of Object.entries(HOMES)) {
