@@ -2,10 +2,11 @@
 
 #include "app.hpp"
 
+// Bảng stylesheet sinh lúc build (STYLESHEETS trong CMakeLists.txt).
+#include "voyage_style_tables.hpp"
+
 #include "tessera/ui/style/theme/theme_asset.hpp"
 
-#include <algorithm>
-#include <filesystem>
 #include <fstream>
 #include <iterator>
 #include <vector>
@@ -71,36 +72,14 @@ std::string read_text(const std::string& path) {
     return std::string((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
 }
 
-std::vector<std::string> stylesheet_paths() {
-    std::vector<std::string> sheets;
-    std::error_code error;
-    for (const auto& entry : std::filesystem::directory_iterator("packages/tessera-ui", error)) {
-        if (entry.path().extension() == ".css") {
-            sheets.push_back(entry.path().generic_string());
-        }
-    }
-    std::ranges::sort(sheets);
-    if (sheets.empty()) {
-        return sheets;
-    }
-    for (const char* sheet : {"../assets/theme/themes.css", "ui/app.css", "ui/journey.css",
-                              "ui/gen/maps.css", "ui/narrow.css"}) {
-        sheets.emplace_back(sheet);
-    }
-    return sheets;
-}
+std::span<const tessera::ui::style::StaticStylesheet> stylesheets() { return kStaticStylesheets; }
 
-std::string load_css() {
-    const std::vector<std::string> sheets = stylesheet_paths();
-    std::string css;
-    for (const std::string& sheet : sheets) {
-        const std::string part = read_text(sheet);
-        if (part.empty()) {
-            return {};
-        }
-        css += part + "\n";
+std::vector<std::string> stylesheet_paths() {
+    std::vector<std::string> paths;
+    for (const tessera::ui::style::StaticStylesheet& sheet : kStaticStylesheets) {
+        paths.emplace_back(sheet.path);
     }
-    return css;
+    return paths;
 }
 
 bool register_themes(tessera::app::AppHost& host, std::string& error) {

@@ -5,7 +5,6 @@
 #pragma once
 
 #include "tessera/ui/assets/asset_bundle.hpp"
-#include "tessera/ui/style/stylesheet/prepared_stylesheet.hpp"
 
 #include <functional>
 #include <string>
@@ -35,8 +34,7 @@ struct Script {
 /** Dữ liệu mẫu cố định: hai chuyến, một chuyến đã có khoản chi và đồ đã xếp. */
 void seed_demo(VoyageService& service, int today);
 
-int run_script(const Script& script, const tessera::ui::style::PreparedStyleSheet& sheet,
-               const tessera::ui::assets::AssetBundle& images,
+int run_script(const Script& script, const tessera::ui::assets::AssetBundle& images,
                const tessera::ui::assets::AssetBundle& vectors);
 
 } // namespace voyage

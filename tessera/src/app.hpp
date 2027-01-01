@@ -12,9 +12,12 @@
 #include "tessera/appfw/overlay_service.hpp"
 #include "tessera/appfw/router_service.hpp"
 #include "tessera/appfw/service_context.hpp"
+#include "tessera/ui/style/stylesheet/static_stylesheet.hpp"
 
 #include <memory>
+#include <span>
 #include <string>
+#include <vector>
 
 namespace voyage {
 
@@ -54,10 +57,10 @@ class Composition {
     tessera::appfw::ServiceContext services_;
 };
 
-/** Đường dẫn các stylesheet theo thứ tự gắn; rỗng khi thiếu gói tessera-ui. */
+/** Gói tessera-ui và các stylesheet của Voyage, đã biên dịch sẵn, theo thứ tự gắn. */
+[[nodiscard]] std::span<const tessera::ui::style::StaticStylesheet> stylesheets();
+/** Tệp nguồn của các bảng trên, cho voyage_dev đọc lại khi CSS đổi. Tính từ thư mục tessera/. */
 [[nodiscard]] std::vector<std::string> stylesheet_paths();
-/** Gói tessera-ui và các stylesheet của Voyage; rỗng khi thiếu tệp. Chạy từ thư mục tessera/. */
-[[nodiscard]] std::string load_css();
 /** Đăng ký 15 theme của bản thiết kế (assets/theme/voyage.theme.json). */
 [[nodiscard]] bool register_themes(tessera::app::AppHost& host, std::string& error);
 [[nodiscard]] std::vector<std::string> font_paths();

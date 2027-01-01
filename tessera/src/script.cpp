@@ -11,6 +11,7 @@
 #include "tessera/ui/scene/node.hpp"
 #include "tessera/ui/scene/scroll.hpp"
 #include "tessera/ui/scene/update_scheduler.hpp"
+#include "tessera/ui/style/stylesheet/prepared_stylesheet.hpp"
 
 #include <cstdio>
 #include <cstdlib>
@@ -126,8 +127,7 @@ void seed_demo(VoyageService& service, int today) {
     service.load(std::move(state));
 }
 
-int run_script(const Script& script, const tessera::ui::style::PreparedStyleSheet& sheet,
-               const tessera::ui::assets::AssetBundle& images,
+int run_script(const Script& script, const tessera::ui::assets::AssetBundle& images,
                const tessera::ui::assets::AssetBundle& vectors) {
     tessera::ui::Node root{900};
     tessera::ui::UpdateScheduler scheduler;
@@ -152,8 +152,11 @@ int run_script(const Script& script, const tessera::ui::style::PreparedStyleShee
     tessera::app::capture_behaviors(options, app);
     options.image_assets = &images;
     options.vector_assets = &vectors;
+    // Như main.cpp: tờ dựng host để rỗng, CSS là bảng biên dịch sẵn.
+    const tessera::ui::style::PreparedStyleSheet sheet;
     bool themed = true;
     options.configure_host = [&](tessera::app::AppHost& host) {
+        host.register_static_stylesheets(stylesheets());
         themed = register_themes(host, error);
         composed->attach_overlays(host.overlays());
         service.set_on_theme(

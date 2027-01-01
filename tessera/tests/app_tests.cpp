@@ -88,6 +88,7 @@ class VoyageApp final : public testing::TestApp {
             std::cerr << "fixture: " << error << "\n";
             std::exit(1);
         }
+        host().register_static_stylesheets(voyage::stylesheets());
     }
 
     void build_scene() override {
@@ -142,11 +143,6 @@ class VoyageApp final : public testing::TestApp {
         Config result;
         result.width = 1200.0f;
         result.height = height; // mặc định cao để nút nào cũng nằm trong khung
-        result.stylesheet = voyage::load_css();
-        if (result.stylesheet.empty()) {
-            std::cerr << "fixture: run from tessera/\n";
-            std::exit(1);
-        }
         return result;
     }
 

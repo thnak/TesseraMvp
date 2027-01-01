@@ -85,16 +85,10 @@ int main(int argc, char** argv) {
             return 2;
         }
     }
-    const std::string css = voyage::load_css();
-    if (css.empty()) {
-        std::cerr << "voyage: thiếu stylesheet; hãy chạy từ thư mục tessera/\n";
-        return 1;
-    }
-    const auto sheet = tessera::ui::style::prepare_stylesheet(css);
     const auto images = voyage::gen::images::bundle();
     const auto vectors = voyage::gen::vector_assets::bundle();
     if (script.offscreen()) {
-        return voyage::run_script(script, sheet, images, vectors);
+        return voyage::run_script(script, images, vectors);
     }
 
     tessera::ui::Node root{900};
@@ -132,11 +126,14 @@ int main(int argc, char** argv) {
     options.extra_font_paths.assign(fonts.begin() + 1, fonts.end());
     options.image_assets = &images;
     options.vector_assets = &vectors;
-    tessera::app::WindowHost host(root, sheet, options, runtime.device(), &scheduler);
+    // Tờ dựng host để rỗng: mọi CSS là bảng biên dịch sẵn, đăng ký ngay dưới đây.
+    tessera::app::WindowHost host(root, tessera::ui::style::PreparedStyleSheet{}, options,
+                                  runtime.device(), &scheduler);
     if (!host.available()) {
         std::cout << "voyage: skipped (không mở được cửa sổ)\n";
         return 0;
     }
+    host.host().register_static_stylesheets(voyage::stylesheets());
     runtime.commit_each_frame(composed->nav());
     if (!voyage::register_themes(host.host(), error)) {
         std::cerr << "voyage: " << error << "\n";
