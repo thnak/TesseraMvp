@@ -23,7 +23,7 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 | V-01 | P0 | Hai font: Phudu cho tiêu đề, Plex cho nội dung | Xong | `font-family` chọn đúng họ font (Tessera `796d718a2`). Chỗ bản mẫu dùng `--font-display` nay cũng dùng nó; đổi `.hero` sang độ đậm 700 vẫn ra Phudu, ảnh giống từng byte | Không cần | Không cần | Chạy |
 | V-02 | P0 | Tên địa danh nằm sau dãy núi | Một phần | Ba lớp ảnh đúng thứ tự, chữ nằm sau núi ở 420, 800, 1200, 1600 px | Vị trí và cỡ chữ đặt theo mốc `@media` (xem V-25); ở banner và slim chữ bị che nhiều ở vài cỡ | Không cần | Chạy |
 | V-03 | P1 | Ảnh lồng trong nét chữ | Thiếu | `background-clip` bị từ chối; `mask-image` chỉ nhận gradient | Không dùng kiểu này | Chưa có | Đọc |
-| V-04 | P1 | Trời, chữ và núi trôi lệch nhau khi cuộn | Một phần | `animation-timeline: scroll()` và `view()` đã được hỗ trợ (`stylesheet-v1.md`); chưa thử trong app | Để tĩnh | [#1721](https://github.com/thnak/Tessera/issues/1721) | Đọc |
+| V-04 | P1 | Trời, chữ và núi trôi lệch nhau khi cuộn | Xong | `animation-range` chưa được hỗ trợ, nên `Scene.tsx` tính dịch chuyển từ `onScroll` của `Scroll` theo đúng mốc của bản mẫu; tắt khi người dùng giảm chuyển động. Đã thử ở trang điểm đến | Không cần | [#1721](https://github.com/thnak/Tessera/issues/1721) | Chạy |
 | V-05 | P1 | Video ngắn không tiếng ở đầu trang | Cần thử | Đã có provider phát media cho Windows (Media Foundation) và Linux (GStreamer) | Ba lớp ảnh | [#1303](https://github.com/thnak/Tessera/issues/1303), [#1302](https://github.com/thnak/Tessera/issues/1302), [#1301](https://github.com/thnak/Tessera/issues/1301) | Đọc |
 
 ## Màu theo địa điểm
@@ -86,6 +86,7 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 | V-37 | P1 | SVG: `var()` trong `fill`/`stroke`, `className` và `strokeDasharray` trên `<path>`, con động | Một phần | `var()`, `strokeDasharray` và `className` đã dùng được (`5b75c76fa`), hình Anangu đã chuyển. Con động vẫn bị từ chối |
 | V-38 | P2 | Tên lớp CSS và tên thành phần của `tessera-ui` là toàn cục, trùng với tên của app | Thiếu | Đổi tên trong app. Tệp `.module.css` cho tên lớp riêng, chưa dùng |
 | V-40 | P1 | Giá trị `cq*` (ví dụ `font-size: 18cqw`) có thể bị bố cục tính như chữ 16px sau khi cây style được dựng lại: chữ vẽ đúng cỡ nhưng hộp chỉ cao 16px, nên lề `em` lệch. Lỗi ở `AppHost`, không phải ở `em` | Một phần | Đã sửa trên nhánh `fix/cq-units-after-tree-rebuild` của Tessera, chưa vào `main`. Tới lúc đó viết lề bằng `cqw` |
+| V-41 | P2 | `Math.min(700.0, e.offsetY)` (trường `float` của sự kiện với số thực) qua được bộ phân tích nhưng sinh ra C++ không biên dịch được (`std::min` khác kiểu) | Thiếu | Dùng toán tử ba ngôi |
 
 ### V-33: đã sửa
 

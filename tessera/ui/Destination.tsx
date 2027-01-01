@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import { VPlaceView, VTextRow, VSightRow } from "./types";
+import { useState } from "react";
 import { useService, useObservable } from "tessera";
 import { StripPick } from "./StripPick";
 import { WeatherChart } from "./WeatherChart";
@@ -12,12 +13,13 @@ import { Scene } from "./Scene";
 
 export function Destination() {
   const voyage = useService<VoyageService>();
+  const [scroll, setScroll] = useState(0.0);
   const v = useObservable(voyage.place);
   const fits = useObservable(voyage.fits);
   const sights = useObservable(voyage.sights);
   return (
-    <Scroll className="scroll">
-      <Scene cls="scene scene-wide" back={v.back} front={v.front} title={v.title} tcls={v.tcls} vt={"scene-" + v.id} />
+    <Scroll className="scroll" onScroll={(e: ScrollEvent) => setScroll(e.offsetY < 700.0 ? e.offsetY : 700.0)}>
+      <Scene cls="scene scene-wide" back={v.back} front={v.front} title={v.title} tcls={v.tcls} scroll={scroll} depth={1} vt={"scene-" + v.id} />
       <View className="page two">
         <View className="two-head">
           <Text className="h1">{v.name}</Text>

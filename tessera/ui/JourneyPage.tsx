@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import { VJourney, VDayTab } from "./types";
+import { useState } from "react";
 import { useService, useObservable } from "tessera";
 import { Btn } from "./Btn";
 import { StopList } from "./StopList";
@@ -17,11 +18,12 @@ import { Scene } from "./Scene";
 
 export function JourneyPage() {
   const voyage = useService<VoyageService>();
+  const [scroll, setScroll] = useState(0.0);
   const v = useObservable(voyage.journey_view);
   const tabs = useObservable(voyage.day_tabs);
   return (
-    <Scroll className="scroll">
-      <Scene cls="scene scene-banner" back={v.back} front={v.front} title={v.bigTitle} tcls={v.tcls} vt={"scene-" + v.place} />
+    <Scroll className="scroll" onScroll={(e: ScrollEvent) => setScroll(e.offsetY < 700.0 ? e.offsetY : 700.0)}>
+      <Scene cls="scene scene-banner" back={v.back} front={v.front} title={v.bigTitle} tcls={v.tcls} scroll={scroll} depth={2} vt={"scene-" + v.place} />
       <View className="page">
         <Text className="h1">{v.title}</Text>
         <Text className="lead">{v.lead}</Text>

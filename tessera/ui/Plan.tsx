@@ -15,7 +15,7 @@ export function Plan() {
   const homes = useObservable(voyage.homes);
   return (
     <Scroll className="scroll">
-      <Scene cls="scene scene-slim" back={v.back} front={v.front} title={v.tname} tcls={v.tcls} vt="" />
+      <Scene scroll={0.0} depth={0} cls="scene scene-slim" back={v.back} front={v.front} title={v.tname} tcls={v.tcls} vt="" />
       <View className="page two">
         <View className="two-head">
           <Text className="h1">{v.title}</Text>
