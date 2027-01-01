@@ -25,7 +25,6 @@
 #include <chrono>
 #include <cstdlib>
 #include <iostream>
-#include <optional>
 #include <string>
 
 namespace {
@@ -144,7 +143,6 @@ int main(int argc, char** argv) {
         std::cout << "voyage: skipped (không mở được cửa sổ)\n";
         return 0;
     }
-    runtime.attach(host);
     runtime.commit_each_frame(composed->nav());
     if (!voyage::register_themes(host.host(), error)) {
         std::cerr << "voyage: " << error << "\n";
@@ -162,11 +160,8 @@ int main(int argc, char** argv) {
     Persistence persistence{&storage, &composed->voyage(), today};
     persistence.load();
 
-    std::optional<tessera::app::BehaviorBinding<voyage::App>> behaviors;
-    behaviors.emplace(host, app);
-    const auto stats = host.run(static_cast<std::uint32_t>(frames));
+    const auto stats = runtime.run(host, app, static_cast<std::uint32_t>(frames));
     std::cout << "voyage: frames=" << stats.frames << " presented=" << stats.presented << "\n";
-    behaviors.reset();
     composed->voyage().set_on_theme({});
     app.unmount();
     runtime.shutdown();
