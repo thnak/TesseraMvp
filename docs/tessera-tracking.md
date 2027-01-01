@@ -51,7 +51,7 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 | V-13 | P0 | Kéo và phóng bản đồ bằng chuột | Xong | `WorldMap` (sinh bởi `tools/gen.mjs`) dùng `onWheel` và sự kiện con trỏ: lăn chuột để phóng theo bốn mức, kéo để dời, ghim và nút vẫn bấm được | Không cần | [#1536](https://github.com/thnak/Tessera/issues/1536) | Chạy |
 | V-14 | P1 | Đường bay từ Việt Nam đến châu Mỹ | Xong | Cung đường bay sinh sẵn theo phép chiếu của bản mẫu, vẽ đúng tới Banff và Patagonia | Không cần | [#1536](https://github.com/thnak/Tessera/issues/1536) | Chạy |
 | V-15 | P0 | Biểu đồ sống qua đổi trang, đổi theme, đổi cỡ | Cần thử | Biểu đồ của Voyage dựng bằng khối nên không dùng `ChartSurfaceHost` | Không cần | [#1097](https://github.com/thnak/Tessera/issues/1097), [#1087](https://github.com/thnak/Tessera/issues/1087) | Chưa |
-| V-16 | P1 | Tiền ₫, ngày, tháng theo tiếng Việt | Một phần | `DatePicker` hiện ngày dạng `2027-10-10`, không theo tiếng Việt | App tự định dạng tiền, ngày, số (`src/domain.cpp`) | [#1084](https://github.com/thnak/Tessera/issues/1084), [#1172](https://github.com/thnak/Tessera/issues/1172) | Chạy |
+| V-16 | P1 | Tiền ₫, ngày, tháng theo tiếng Việt | Lịch của `DatePicker` đã có tên thứ, tháng tiếng Việt (truyền `weekdays`, `monthNames`). Ô ngày vẫn hiện `2027-10-10`; `dayFirst` (hiện `10/10/2027`) đã thêm trên nhánh `feat/datepicker-dmy` của Tessera, chưa vào `main` | `DatePicker` hiện ngày dạng `2027-10-10`, không theo tiếng Việt | App tự định dạng tiền, ngày, số (`src/domain.cpp`) | [#1084](https://github.com/thnak/Tessera/issues/1084), [#1172](https://github.com/thnak/Tessera/issues/1172) | Chạy |
 
 ## Chạy và phát hành
 
@@ -87,6 +87,8 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 | V-38 | P2 | Tên lớp CSS và tên thành phần của `tessera-ui` là toàn cục, trùng với tên của app | Thiếu | Đổi tên trong app. Tệp `.module.css` cho tên lớp riêng, chưa dùng |
 | V-40 | P1 | Giá trị `cq*` (ví dụ `font-size: 18cqw`) có thể bị bố cục tính như chữ 16px sau khi cây style được dựng lại: chữ vẽ đúng cỡ nhưng hộp chỉ cao 16px, nên lề `em` lệch. Lỗi ở `AppHost`, không phải ở `em` | Một phần | Đã sửa trên nhánh `fix/cq-units-after-tree-rebuild` của Tessera, chưa vào `main`. Tới lúc đó viết lề bằng `cqw` |
 | V-41 | P2 | `Math.min(700.0, e.offsetY)` (trường `float` của sự kiện với số thực) qua được bộ phân tích nhưng sinh ra C++ không biên dịch được (`std::min` khác kiểu) | Một phần | Đã sửa trên nhánh `fix/codegen-math-min-max-types` của Tessera, chưa vào `main`. Tới lúc đó dùng toán tử ba ngôi |
+| V-42 | P1 | Lịch trong `DatePicker` mở ở tháng 1/1970 khi giá trị của app đến sau lúc dựng (`useObservable`) | Một phần | Đã sửa trên nhánh `fix/calendar-follows-value` của Tessera, chưa vào `main` | Chưa có |
+| V-43 | P2 | `tessera_add_app` chỉ chép `tessera-ui` vào `packages/` khi chưa có, nên cập nhật Tessera không cập nhật thư viện thành phần của app | Thiếu | Xóa `tessera/packages` rồi cấu hình lại sau khi cập nhật Tessera |
 
 ### V-33: đã sửa
 
