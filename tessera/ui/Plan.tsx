@@ -24,7 +24,7 @@ export function Plan() {
         <View className="two-main">
           <View className="section">
             <Text className="h2">Khi nào và mấy người</Text>
-            <DatePicker label="Ngày đi" weekdays={["CN", "T2", "T3", "T4", "T5", "T6", "T7"]} monthNames={["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"]} controlled={true} value={v.date} today={v.today} onChange={(date: int) => voyage.set_date(date)}
+            <DatePicker label="Ngày đi" dayFirst={true} weekdays={["CN", "T2", "T3", "T4", "T5", "T6", "T7"]} monthNames={["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"]} controlled={true} value={v.date} today={v.today} onChange={(date: int) => voyage.set_date(date)}
               weekdays={["CN", "T2", "T3", "T4", "T5", "T6", "T7"]}
               monthNames={["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"]} />
             {v.valid && (

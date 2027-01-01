@@ -59,8 +59,6 @@
    Chân chữ nằm ở đường chân trời của từng ảnh: top = 30% + (foot - 0.3) x 56.25cqw - 0.84em. Tessera không
    trộn % với cqw trong calc(), nên phần cqw được cộng vào margin-top: 9cqw (mặc định), 7.59cqw (Uluru),
    7.88cqw (Sahara), trừ 0.84 x cỡ chữ. */
-/* TESSERA-GAP V-40: với Tessera main, bố cục có thể còn dùng cỡ chữ 16px cho chữ cỡ cqw, nên lề
-   trên (-0.84em) được viết lại bằng cqw, mỗi cỡ chữ một dòng. */
 .scene-title { top: 30%; font-size: 18cqw; margin-top: -6.12cqw; }
 .scene-title.t-uluru { margin-top: -7.53cqw; }
 .scene-title.t-sahara { margin-top: -7.24cqw; }
