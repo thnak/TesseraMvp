@@ -5,6 +5,7 @@
 #include "components/App.hpp"
 #include "app.hpp"
 
+#include "tessera/app/capture_behaviors.hpp"
 #include "tessera/app/window.hpp"
 #include "tessera/harness/image_compare.hpp"
 #include "tessera/ui/scene/node.hpp"
@@ -132,6 +133,7 @@ int run_script(const Script& script, const tessera::ui::style::PreparedStyleShee
     options.font_path = fonts.front();
     options.extra_font_paths.assign(fonts.begin() + 1, fonts.end());
     options.scheduler = &scheduler;
+    tessera::app::capture_behaviors(options, app);
     options.image_assets = &images;
     options.vector_assets = &vectors;
     bool themed = true;
