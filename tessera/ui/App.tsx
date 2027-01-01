@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
-import { useService, useObservable } from "tessera";
+import { useEffect } from "react";
+import { useService, useObservable, useMediaQuery } from "tessera";
 import { Routes, Route } from "react-router-dom";
 import { Nav } from "./Nav";
 import { Explore } from "./Explore";
@@ -12,11 +13,12 @@ import { Settings } from "./Settings";
 import { About } from "./About";
 import { NotFound } from "./NotFound";
 
-// TESSERA-GAP V-29: app native không đưa giá trị cho useMediaQuery (luôn false), nên chế độ
-// "Theo máy" hiện giống bản sáng.
 export default function App() {
   const voyage = useService<VoyageService>();
   const cls = useObservable(voyage.root_class);
+  // "Theo máy" đi theo chế độ sáng, tối của hệ điều hành.
+  const osDark = useMediaQuery("(prefers-color-scheme: dark)");
+  useEffect(() => { voyage.system_dark(osDark); }, [osDark]);
   return (
     <View className={"app " + cls}>
       <Nav />

@@ -7,8 +7,7 @@
 .road-day { font-weight: 600; color: var(--on-accent-subtle); }
 .road-title { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 34px; }
 .deck-name { font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 26px; }
-/* TESSERA-GAP V-24: bản mẫu dùng clamp(26px, 3vw, 44px). */
-.stop-name { font-family: var(--font-display); font-weight: 800; font-size: 36px; line-height: 1.15; }
+.stop-name { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 3vw, 44px); line-height: 1.15; }
 .road-place { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .road-photo { width: 100%; max-width: 420px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-lg); }
 .tour-view { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 0; }

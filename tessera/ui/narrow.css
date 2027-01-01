@@ -3,16 +3,10 @@
   .two { grid-template: "head" "side" "main" / minmax(0, 1fr); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tour { grid-template-columns: minmax(0, 1fr); }
-  .map-split { flex-direction: column; align-items: stretch; }
-  .map-side { width: 100%; }
-  .map-cell { flex: none; }
+  .map-split { grid-template-columns: minmax(0, 1fr); }
   .tour-view { position: static; }
-  .scene-card .scene-title { font-size: 56px; }
-  .scene-wide { height: 300px; }
-  .scene-wide .scene-title { font-size: 100px; top: 62%; }
-  .scene-banner { height: 260px; }
-  .scene-banner .scene-title { font-size: 90px; top: 68%; }
-  .scene-slim .scene-title { font-size: 76px; }
+  .scene-wide .scene-title { top: 62%; }
+  .scene-banner .scene-title { top: 68%; }
 }
 @media (max-width: 600px) {
   .page { padding: 24px 16px 48px; }
@@ -22,13 +16,9 @@
   .brand { font-size: 18px; }
   .nav-link { font-size: 14px; }
   .cards, .sights { grid-template-columns: minmax(0, 1fr); }
-  .scene-card .scene-title { font-size: 60px; }
-  .scene-wide { height: 220px; }
-  .scene-wide .scene-title { font-size: 56px; top: 56%; }
-  .scene-banner { height: 200px; }
-  .scene-banner .scene-title { font-size: 56px; top: 58%; }
-  .scene-slim { height: 160px; }
-  .scene-slim .scene-title { font-size: 48px; top: 70%; }
+  .scene-wide .scene-title { top: 56%; }
+  .scene-banner .scene-title { top: 58%; }
+  .scene-slim .scene-title { top: 70%; }
   .trip-next, .trip-row, .credit, .timeline-row, .fact { flex-direction: column; gap: 4px; }
   .cal-name { width: 84px; }
   .weather, .price { gap: 1px; }

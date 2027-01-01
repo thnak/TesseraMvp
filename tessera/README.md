@@ -68,4 +68,4 @@ Những chỗ phải làm tạm được đánh dấu `TESSERA-GAP V-xx`, xem [d
 
 ## Khác bản mẫu
 
-Chưa có hiệu ứng chuyển trang và hiệu ứng theo cuộn, bộ thẻ trong trang hành trình là một hàng ngang, đường đi trên bản đồ đổi theo lựa chọn chứ không theo tay cuộn, "Theo máy" hiện giống bản sáng, ô chọn ngày hiện dạng `yyyy-mm-dd`, hình vẽ Anangu chưa có.
+Chưa có hiệu ứng theo cuộn, bộ thẻ trong trang hành trình là một hàng ngang, đường đi trên bản đồ đổi theo lựa chọn chứ không theo tay cuộn, ô chọn ngày hiện dạng `yyyy-mm-dd`.

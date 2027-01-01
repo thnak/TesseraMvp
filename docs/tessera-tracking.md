@@ -10,6 +10,8 @@ Ngày 2026-12-31, trên Windows: chỉ đối chiếu lại **V-09, V-10** và p
 
 Ngày 2026-12-31, trên Linux (clang 21, lavapipe), với `main` `f1fa042e6`: đối chiếu lại **V-28, V-29, V-30, V-32, V-34, V-35, V-36**, phần `AlertDialog` của **V-17**, và thử **V-25, V-26, V-37**. App build, qua `voyage_` và được chụp 14 khung trước và sau khi bỏ cách làm tạm; 14 khung giống nhau từng byte. Các phép thử riêng dùng một trang tạm, không nằm trong repo. Các dòng khác giữ nguyên đánh giá cũ; chưa mục nào trong đợt này được kiểm trên Windows.
 
+Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chiếu lại **V-24, V-25, V-29, V-34, V-37, V-39** và bỏ các cách làm tạm tương ứng; thêm V-40. V-04 chỉ đọc lại mã. Các dòng khác giữ nguyên đánh giá cũ.
+
 **Trạng thái:** `Thiếu` là chưa có. `Một phần` là có nền nhưng chưa đủ cho Voyage. `Cần thử` là code có vẻ đủ nhưng chưa kiểm chứng. `Xong` là đã chạy trong Voyage và đã bỏ cách làm tạm.
 
 **Ưu tiên:** `P0` chặn luồng chính hoặc nhận diện. `P1` làm trải nghiệm tốt hơn rõ rệt. `P2` làm sau bản demo đầu tiên.
@@ -21,7 +23,7 @@ Ngày 2026-12-31, trên Linux (clang 21, lavapipe), với `main` `f1fa042e6`: đ
 | V-01 | P0 | Hai font: Phudu cho tiêu đề, Plex cho nội dung | Xong | `font-family` chọn đúng họ font (Tessera `796d718a2`). Chỗ bản mẫu dùng `--font-display` nay cũng dùng nó; đổi `.hero` sang độ đậm 700 vẫn ra Phudu, ảnh giống từng byte | Không cần | Không cần | Chạy |
 | V-02 | P0 | Tên địa danh nằm sau dãy núi | Một phần | Ba lớp ảnh đúng thứ tự, chữ nằm sau núi ở 420, 800, 1200, 1600 px | Vị trí và cỡ chữ đặt theo mốc `@media` (xem V-25); ở banner và slim chữ bị che nhiều ở vài cỡ | Không cần | Chạy |
 | V-03 | P1 | Ảnh lồng trong nét chữ | Thiếu | `background-clip` bị từ chối; `mask-image` chỉ nhận gradient | Không dùng kiểu này | Chưa có | Đọc |
-| V-04 | P1 | Trời, chữ và núi trôi lệch nhau khi cuộn | Một phần | `animation-timeline` được phân tích; chưa thử trong app | Để tĩnh | [#1721](https://github.com/thnak/Tessera/issues/1721) | Đọc |
+| V-04 | P1 | Trời, chữ và núi trôi lệch nhau khi cuộn | Một phần | `animation-timeline: scroll()` và `view()` đã được hỗ trợ (`stylesheet-v1.md`); chưa thử trong app | Để tĩnh | [#1721](https://github.com/thnak/Tessera/issues/1721) | Đọc |
 | V-05 | P1 | Video ngắn không tiếng ở đầu trang | Cần thử | Đã có provider phát media cho Windows (Media Foundation) và Linux (GStreamer) | Ba lớp ảnh | [#1303](https://github.com/thnak/Tessera/issues/1303), [#1302](https://github.com/thnak/Tessera/issues/1302), [#1301](https://github.com/thnak/Tessera/issues/1301) | Đọc |
 
 ## Màu theo địa điểm
@@ -39,7 +41,7 @@ Ngày 2026-12-31, trên Linux (clang 21, lavapipe), với `main` `f1fa042e6`: đ
 | V-09 | P0 | Cảnh ba lớp phóng từ thẻ sang trang chi tiết | Xong | Bật `<Navigator>` và `viewTransitionName`; ảnh thẻ phóng thành ảnh đầu trang (mở Banff, Windows). Cần Tessera `a94527619` trở lên. Ngày 2027-01-01 đã thử mở từ danh sách đã cuộn rồi quay lại: giữ đúng vị trí cuộn | Không cần | [#1319](https://github.com/thnak/Tessera/issues/1319) | Chạy |
 | V-10 | P1 | Hiệu ứng khác nhau theo từng trang | Xong | `<Route effect="slide">` cho trang lên chuyến và trang hành trình, còn lại `crossfade`. Cần Tessera có [PR #1912](https://github.com/thnak/Tessera/pull/1912). `slide` không đảo chiều khi quay lại | Không cần | [#1910](https://github.com/thnak/Tessera/issues/1910) | Chạy |
 | V-11 | P0 | App không phải tự nối vòng lặp và điều hướng | Một phần | `AppRuntime::commit_each_frame` lo việc commit; `main.cpp` vẫn phải đẩy và commit đường dẫn đầu tiên, và tự tạo `CaretSeam`, `BehaviorBinding` | Nối trong `main.cpp` | [#1238](https://github.com/thnak/Tessera/issues/1238), [#1225](https://github.com/thnak/Tessera/issues/1225) | Chạy |
-| V-39 | P1 | Nút chuột bên (lùi, tới) để quay lại và đi tiếp | Thiếu | App không phản ứng gì. Lớp nền tảng Linux có đổi hai nút này thành `PointerButton::Back`/`Forward`; chưa xem phần còn lại | Dùng thanh điều hướng và nút trong trang | Chưa có (đang được sửa ở Tessera) | Chủ dự án thấy trên Windows ngày 2026-12-30; chưa tái hiện lại |
+| V-39 | P1 | Nút chuột bên (lùi, tới) để quay lại và đi tiếp | Xong | Tessera `a4d37bad8`. Cả hai nút chạy trên Windows (gửi thông điệp cửa sổ, chưa bấm chuột thật) | Không cần | Không cần | Chạy |
 
 ## Bản đồ, biểu đồ, số liệu
 
@@ -69,20 +71,21 @@ Ngày 2026-12-31, trên Linux (clang 21, lavapipe), với `main` `f1fa042e6`: đ
 | Mã | Ưu tiên | Hiện tượng | Trạng thái | Làm tạm |
 |---|---|---|---|---|
 | V-23 | P2 | Lớp của thành phần mới chỉ được tạo lúc build, nên lần build đầu lỗi liên kết cho tới khi cấu hình lại | Thiếu | Commit các lớp trong `src/components` |
-| V-24 | P1 | `clamp()`, `min()`, `calc()` chứa `vw` bị bỏ qua ở `height` và `font-size` | Thiếu | Mốc `@media` |
-| V-25 | P1 | Cỡ chữ theo bề ngang khung (`cqw`) | Một phần | `cqw` dùng được cho độ dài của hộp (`width: 50cqw` trong khung 400 px ra 200 px), không dùng được cho `font-size` (`10cqw` bị bỏ, chữ giữ cỡ cũ; `stylesheet-v1.md` ghi rõ) | Mốc `@media` |
+| V-24 | P1 | `clamp()`, `min()`, `calc()` chứa `vw` bị bỏ qua ở `height` và `font-size` | Xong | Đã bỏ mốc `@media`: chiều cao cảnh và cỡ chữ dùng `clamp()`, `min()` như bản mẫu |
+| V-25 | P1 | Cỡ chữ theo bề ngang khung (`cqw`) | Xong | Đã bỏ mốc `@media`: tên địa danh dùng `cqw` (Tessera `4b12944b9`; xem V-40) |
 | V-26 | P1 | Đường đi vẽ theo tay cuộn | Cần thử | `onScroll` trên `Scroll` và `useElementSize` chạy trong kiểm thử headless (lăn chuột đổi được `offsetY`, đo được 400 x 34). Đường `--capture` không gắn behavior nên `useElementSize` ở đó là 0 x 0. Chưa thử trong cửa sổ và chưa viết phần vẽ theo cuộn | Chọn điểm dừng, ngày hoặc ghim |
 | V-27 | P2 | Không nghiêng được bộ thẻ theo vị trí cuộn | Thiếu | Một hàng cuộn ngang |
 | V-28 | P1 | `grid-template` viết gộp làm mất tên vùng | Xong | Đã bỏ: `.two` dùng `grid-template` viết gộp như bản mẫu |
-| V-29 | P1 | "Theo máy" theo chế độ sáng, tối của hệ điều hành | Một phần | Lỗi sinh mã đã sửa (`9444b0fc6`), nhưng giá trị không tới app: `useMediaQuery` luôn là `false`, kể cả `(max-width: 100000px)`, và đổi giao diện hệ điều hành của host không làm gì. Mã sinh ra không đăng ký `media_query`, và `src/` không gọi `attach_environment` (đọc mã, nên `useBreakpoint` cũng vậy). Ngoài ra giá trị này không đứng được trong danh sách phụ thuộc của `useEffect` (`TESSERA_REACT_EFFECT_DEPS`). "Theo máy" vẫn giống bản sáng |
+| V-29 | P1 | "Theo máy" theo chế độ sáng, tối của hệ điều hành | Xong | Đã bỏ: `App.tsx` đọc `useMediaQuery` (Tessera `c23409f07`). Giá trị tới app lúc mở; chưa thử đổi giao diện hệ điều hành khi app đang chạy |
 | V-30 | P1 | Callback của thành phần con trong `.map` đọc trường bản ghi sinh ra C++ sai kiểu | Xong | Đã bỏ: `Choice` nhận `onPick` đọc `o.k`; kiểm thử bấm nút thật |
 | V-32 | P1 | `Scroll` xếp các con theo hàng ngang, khác khối cuộn của trình duyệt | Xong | Đã bỏ cột bọc trong `Scroll` |
 | V-33 | **P0** | Thành phần dựng muộn (trang theo route) mất prop của thành phần cháu: cảnh, nhãn nút, số bước để trống | Xong | Đã sửa ở `e38fb475d`; `src/late_mount.hpp` đã xóa |
-| V-34 | P2 | Ô lưới có `width: 100%` bọc (hoặc là) hộp `aspect-ratio` cao 0, nên bản đồ thế giới gần như biến mất | Một phần | Dùng flex. Trường hợp không có `width: 100%` đã sửa (`612f57165`). Tái hiện: `grid-template-columns: minmax(0, 1fr) 100px; align-items: start`, ô là `<View style={{width: "100%"}}><View style={{width: "100%", aspectRatio: "360 / 138"}} /></View>` |
+| V-34 | P2 | Ô lưới có `width: 100%` bọc (hoặc là) hộp `aspect-ratio` cao 0, nên bản đồ thế giới gần như biến mất | Xong | Đã bỏ: `.map-split` dùng lưới như bản mẫu |
 | V-35 | P2 | Mẫu danh sách lồng trong mẫu danh sách báo `TESSERA_CODEGEN_UNSUPPORTED` | Xong | Đã bỏ 12 ô viết tay: `Strip`, `YearRow`, `StripPick` dùng `strip.map` |
 | V-36 | P2 | Trong mẫu danh sách, `<img src={record.field}>` báo lỗi "does not name a declared cell or prop" | Xong | Đã bỏ thành phần `DeckCard` |
-| V-37 | P1 | SVG: `var()` trong `fill`/`stroke`, `className` và `strokeDasharray` trên `<path>`, con động | Một phần | Làm được bằng CSS: `className` trên `<svg>` một lớp màu, rồi `fill: var(--x)` hoặc `stroke-dasharray` (đã vẽ đúng). Vẫn bị từ chối: thuộc tính `strokeDasharray`, `className` trên `<path>`, con động (`TESSERA_JSX_SUBSET_SVG`), và `fill="var(--x)"` (`TESSERA_CODEGEN_UNSUPPORTED`, dù `jsx-subset-v1-jsx.md` ghi là nhận). Mỗi lớp màu vẫn là một `<svg>`; hình Anangu chưa chuyển, thẻ đó để trống |
-| V-38 | P2 | Tên lớp CSS và tên thành phần của `tessera-ui` là toàn cục, trùng với tên của app | Thiếu | Đổi tên trong app |
+| V-37 | P1 | SVG: `var()` trong `fill`/`stroke`, `className` và `strokeDasharray` trên `<path>`, con động | Một phần | `var()`, `strokeDasharray` và `className` đã dùng được (`5b75c76fa`), hình Anangu đã chuyển. Con động vẫn bị từ chối |
+| V-38 | P2 | Tên lớp CSS và tên thành phần của `tessera-ui` là toàn cục, trùng với tên của app | Thiếu | Đổi tên trong app. Tệp `.module.css` cho tên lớp riêng, chưa dùng |
+| V-40 | P1 | Lề tính bằng `em` không theo cỡ chữ `cqw`: `margin-top: -0.84em` cho kết quả như chữ 16px trong app native, còn `tessera_dev` đặt đúng | Thiếu | Viết lề bằng `cqw` |
 
 ### V-33: đã sửa
 
