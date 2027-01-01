@@ -74,7 +74,7 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 | V-24 | P1 | `clamp()`, `min()`, `calc()` chứa `vw` bị bỏ qua ở `height` và `font-size` | Xong | Đã bỏ mốc `@media`: chiều cao cảnh và cỡ chữ dùng `clamp()`, `min()` như bản mẫu |
 | V-25 | P1 | Cỡ chữ theo bề ngang khung (`cqw`) | Xong | Đã bỏ mốc `@media`: tên địa danh dùng `cqw` (Tessera `4b12944b9`; xem V-40) |
 | V-26 | P1 | Đường đi vẽ theo tay cuộn | Cần thử | `onScroll` trên `Scroll` và `useElementSize` chạy trong kiểm thử headless (lăn chuột đổi được `offsetY`, đo được 400 x 34). Đường `--capture` không gắn behavior nên `useElementSize` ở đó là 0 x 0. Chưa thử trong cửa sổ và chưa viết phần vẽ theo cuộn | Chọn điểm dừng, ngày hoặc ghim |
-| V-27 | P2 | Không nghiêng được bộ thẻ theo vị trí cuộn | Thiếu | Một hàng cuộn ngang |
+| V-27 | P2 | Không nghiêng được bộ thẻ theo vị trí cuộn | Xong | Bộ thẻ xòe theo `offsetX` và `useElementSize` (`ui/Fan.tsx`), đã thử trong cửa sổ trên Windows; các thẻ chưa chồng lên nhau như bản mẫu |
 | V-28 | P1 | `grid-template` viết gộp làm mất tên vùng | Xong | Đã bỏ: `.two` dùng `grid-template` viết gộp như bản mẫu |
 | V-29 | P1 | "Theo máy" theo chế độ sáng, tối của hệ điều hành | Xong | Đã bỏ: `App.tsx` đọc `useMediaQuery` (Tessera `c23409f07`). Giá trị tới app lúc mở; chưa thử đổi giao diện hệ điều hành khi app đang chạy |
 | V-30 | P1 | Callback của thành phần con trong `.map` đọc trường bản ghi sinh ra C++ sai kiểu | Xong | Đã bỏ: `Choice` nhận `onPick` đọc `o.k`; kiểm thử bấm nút thật |

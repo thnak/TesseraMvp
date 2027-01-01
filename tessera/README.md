@@ -68,4 +68,4 @@ Những chỗ phải làm tạm được đánh dấu `TESSERA-GAP V-xx`, xem [d
 
 ## Khác bản mẫu
 
-Hiệu ứng theo cuộn mới có ở ảnh đầu trang; bộ thẻ trong trang hành trình là một hàng ngang, đường đi trên bản đồ đổi theo lựa chọn chứ không theo tay cuộn, ô chọn ngày hiện dạng `yyyy-mm-dd`.
+Hiệu ứng theo cuộn mới có ở ảnh đầu trang; bộ thẻ xòe theo tay cuộn ngang nhưng các thẻ không chồng lên nhau, đường đi trên bản đồ đổi theo lựa chọn chứ không theo tay cuộn, ô chọn ngày hiện dạng `yyyy-mm-dd`.

@@ -1,16 +1,22 @@
 // SPDX-License-Identifier: MIT
 import { VDeck } from "./types";
-import { useService, useObservable } from "tessera";
+import { useService, useObservable, useState, useRef, useElementSize, ScrollEvent } from "tessera";
+import { Fan } from "./Fan";
 
-// TESSERA-GAP V-27: không có phép nghiêng thẻ theo vị trí cuộn, nên bộ thẻ xếp thành một hàng ngang.
 export function DeckRow() {
   const voyage = useService<VoyageService>();
   const deck = useObservable(voyage.deck);
+  const strip = useRef<View>(null);
+  const size = useElementSize(strip);
+  const [x, setX] = useState(0.0);
+  // Đệm hai đầu để thẻ đầu và thẻ cuối đứng được giữa hàng.
+  const pad = size.width > 260.0 ? (size.width - 260.0) * 0.5 : 0.0;
   return (
-    <Scroll className="deck">
-      <View className="deck-row">
+    <Scroll ref={strip} axis="x" className="deck" onScroll={(e: ScrollEvent) => setX(e.offsetX)}>
+      <View className="deck-row" style={{ paddingLeft: pad, paddingRight: pad }}>
         {deck.map((d) => (
-          <View key={d.k} className="deck-card">
+          <Fan key={d.k} k={d.k} x={x} width={size.width}>
+          <View className="deck-card">
             {d.photo !== "" && <img className="deck-photo" src={d.photo} alt="" />}
             {/* Điểm chưa có ảnh dùng hình vẽ của bản mẫu; chế độ tương phản cao ẩn mọi ảnh. */}
             {d.photo === "" && d.name === "Trung tâm văn hóa Anangu" && (
@@ -29,6 +35,7 @@ export function DeckRow() {
             <Text className="small muted">{d.dayText}</Text>
             {d.hasDay && <View role="button" tabIndex={0} aria-label={`Xem trên đường đi: ${d.name}`} className="link" onClick={() => voyage.select_day(d.day)}><Text>Xem trên đường đi</Text></View>}
           </View>
+          </Fan>
         ))}
       </View>
     </Scroll>
