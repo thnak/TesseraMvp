@@ -55,8 +55,8 @@
 .scene-title { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; font-family: var(--font-display); font-weight: 800; line-height: 1; color: var(--place-title); }
 .scene-card { aspect-ratio: 2 / 1; border-radius: var(--radius-lg); }
 /* Cỡ chữ theo bề ngang cảnh (cqw), chiều cao theo cửa sổ, như bản mẫu. */
-/* TESSERA-GAP V-40: trong app native, lề tính bằng em không theo cỡ chữ cqw, nên lề trên (-0.84em)
-   được viết lại bằng cqw, mỗi cỡ chữ một dòng. */
+/* TESSERA-GAP V-40: với Tessera main, bố cục có thể còn dùng cỡ chữ 16px cho chữ cỡ cqw, nên lề
+   trên (-0.84em) được viết lại bằng cqw, mỗi cỡ chữ một dòng. */
 .scene-title { font-size: 18cqw; margin-top: -15.12cqw; }
 .scene-title.t-patagonia { font-size: 14.5cqw; margin-top: -12.18cqw; }
 .scene-title.t-ha-giang { font-size: 16.5cqw; margin-top: -13.86cqw; }

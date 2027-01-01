@@ -85,7 +85,7 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 | V-36 | P2 | Trong mẫu danh sách, `<img src={record.field}>` báo lỗi "does not name a declared cell or prop" | Xong | Đã bỏ thành phần `DeckCard` |
 | V-37 | P1 | SVG: `var()` trong `fill`/`stroke`, `className` và `strokeDasharray` trên `<path>`, con động | Một phần | `var()`, `strokeDasharray` và `className` đã dùng được (`5b75c76fa`), hình Anangu đã chuyển. Con động vẫn bị từ chối |
 | V-38 | P2 | Tên lớp CSS và tên thành phần của `tessera-ui` là toàn cục, trùng với tên của app | Thiếu | Đổi tên trong app. Tệp `.module.css` cho tên lớp riêng, chưa dùng |
-| V-40 | P1 | Lề tính bằng `em` không theo cỡ chữ `cqw`: `margin-top: -0.84em` cho kết quả như chữ 16px trong app native, còn `tessera_dev` đặt đúng | Thiếu | Viết lề bằng `cqw` |
+| V-40 | P1 | Giá trị `cq*` (ví dụ `font-size: 18cqw`) có thể bị bố cục tính như chữ 16px sau khi cây style được dựng lại: chữ vẽ đúng cỡ nhưng hộp chỉ cao 16px, nên lề `em` lệch. Lỗi ở `AppHost`, không phải ở `em` | Một phần | Đã sửa trên nhánh `fix/cq-units-after-tree-rebuild` của Tessera, chưa vào `main`. Tới lúc đó viết lề bằng `cqw` |
 
 ### V-33: đã sửa
 
