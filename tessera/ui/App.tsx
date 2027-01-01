@@ -25,12 +25,12 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Explore />} />
           <Route path="/destinations/:id" element={<Destination />} />
-          <Route path="/destinations/:id/journey" element={<JourneyPage />} />
-          <Route path="/plan/:id" element={<Plan />} />
+          <Route path="/destinations/:id/journey" effect="slide" element={<JourneyPage />} />
+          <Route path="/plan/:id" effect="slide" element={<Plan />} />
           <Route path="/trips" element={<Trips />} />
           <Route path="/trips/:tripId" element={<TripPage />} />
-          <Route path="/trips/:tripId/edit" element={<Plan />} />
-          <Route path="/trips/:tripId/journey" element={<JourneyPage />} />
+          <Route path="/trips/:tripId/edit" effect="slide" element={<Plan />} />
+          <Route path="/trips/:tripId/journey" effect="slide" element={<JourneyPage />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/about" element={<About />} />
           <Route path="/not-found" element={<NotFound />} />
