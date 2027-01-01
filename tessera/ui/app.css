@@ -55,20 +55,30 @@
 .scene-title { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; font-family: var(--font-display); font-weight: 800; line-height: 1; color: var(--place-title); }
 .scene-front { transform-origin: 50% 100%; }
 .scene-card { aspect-ratio: 2 / 1; border-radius: var(--radius-lg); }
-/* Cỡ chữ theo bề ngang cảnh (cqw), chiều cao theo cửa sổ, như bản mẫu. */
+/* Cỡ chữ theo bề ngang cảnh (cqw), chiều cao theo cửa sổ, như bản mẫu.
+   Chân chữ nằm ở đường chân trời của từng ảnh: top = 30% + (foot - 0.3) x 56.25cqw - 0.84em. Tessera không
+   trộn % với cqw trong calc(), nên phần cqw được cộng vào margin-top: 9cqw (mặc định), 7.59cqw (Uluru),
+   7.88cqw (Sahara), trừ 0.84 x cỡ chữ. */
 /* TESSERA-GAP V-40: với Tessera main, bố cục có thể còn dùng cỡ chữ 16px cho chữ cỡ cqw, nên lề
    trên (-0.84em) được viết lại bằng cqw, mỗi cỡ chữ một dòng. */
-.scene-title { font-size: 18cqw; margin-top: -15.12cqw; }
-.scene-title.t-patagonia { font-size: 14.5cqw; margin-top: -12.18cqw; }
-.scene-title.t-ha-giang { font-size: 16.5cqw; margin-top: -13.86cqw; }
-.scene-card .scene-title { top: 48%; }
+.scene-title { top: 30%; font-size: 18cqw; margin-top: -6.12cqw; }
+.scene-title.t-uluru { margin-top: -7.53cqw; }
+.scene-title.t-sahara { margin-top: -7.24cqw; }
+.scene-title.t-patagonia { font-size: 14.5cqw; margin-top: -3.18cqw; }
+.scene-title.t-ha-giang { font-size: 16.5cqw; margin-top: -4.86cqw; }
 .scene-wide { height: clamp(220px, 36vw, 480px); }
-.scene-wide .scene-title { top: 56%; font-size: min(200px, 13.5cqw); margin-top: max(-168px, -11.34cqw); }
+.scene-wide .scene-title { font-size: min(200px, 13.5cqw); margin-top: max(calc(9cqw - 168px), -2.34cqw); }
+.scene-wide .scene-title.t-uluru { margin-top: max(calc(7.59cqw - 168px), -3.75cqw); }
+.scene-wide .scene-title.t-sahara { margin-top: max(calc(7.88cqw - 168px), -3.46cqw); }
 .scene-banner { height: clamp(200px, 30vw, 480px); }
-.scene-banner .scene-title { top: 60%; font-size: min(208px, 11cqw); margin-top: max(-174.7px, -9.24cqw); }
-.scene-banner .scene-title.t-patagonia { font-size: min(180px, 9.5cqw); margin-top: max(-151.2px, -7.98cqw); }
+.scene-banner .scene-title { font-size: min(208px, 11cqw); margin-top: max(calc(9cqw - 174.7px), -0.24cqw); }
+.scene-banner .scene-title.t-uluru { margin-top: max(calc(7.59cqw - 174.7px), -1.65cqw); }
+.scene-banner .scene-title.t-sahara { margin-top: max(calc(7.88cqw - 174.7px), -1.36cqw); }
+.scene-banner .scene-title.t-patagonia { font-size: min(180px, 9.5cqw); margin-top: max(calc(9cqw - 151.2px), 1.02cqw); }
 .scene-slim { height: clamp(150px, 20vw, 260px); }
-.scene-slim .scene-title { top: 76%; font-size: min(130px, 9cqw); margin-top: max(-109.2px, -7.56cqw); }
+.scene-slim .scene-title { font-size: min(130px, 9cqw); margin-top: max(calc(9cqw - 109.2px), 1.44cqw); }
+.scene-slim .scene-title.t-uluru { margin-top: max(calc(7.59cqw - 109.2px), 0.03cqw); }
+.scene-slim .scene-title.t-sahara { margin-top: max(calc(7.88cqw - 109.2px), 0.32cqw); }
 
 .verdict { align-self: flex-start; padding: 2px 8px; border-radius: var(--radius-sm); font-weight: 600; }
 .verdict-best { color: var(--on-best); background: var(--best); }
