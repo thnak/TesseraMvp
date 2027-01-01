@@ -12,10 +12,8 @@
 
 #include "tessera/app/app_runtime.hpp"
 #include "tessera/app/behavior_host.hpp"
-#include "tessera/app/caret_seam.hpp"
 #include "tessera/app/window.hpp"
 #include "tessera/appfw/storage.hpp"
-#include "tessera/hal/filesystem.hpp"
 #include "tessera/ui/scene/node.hpp"
 #include "tessera/ui/scene/update_scheduler.hpp"
 #include "tessera/ui/style/stylesheet/prepared_stylesheet.hpp"
@@ -118,17 +116,14 @@ int main(int argc, char** argv) {
     // The group names the faces, so it needs all of them: a window's extras are not read after this.
     device_options.extra_font_paths.assign(fonts.begin() + 1, fonts.end());
     tessera::app::AppRuntime runtime(device_options);
-    const auto files = tessera::hal::create_native_file_system();
-    (void)files->create_directory(data_dir);
     tessera::appfw::StorageConfig storage_config;
     storage_config.root = data_dir;
-    tessera::appfw::Storage storage(storage_config, runtime.io(), *files);
+    tessera::appfw::Storage& storage = runtime.open_storage(storage_config);
     if (!runtime.device().available()) {
         std::cout << "voyage: skipped (không có thiết bị Vulkan)\n";
         return 0;
     }
 
-    tessera::app::CaretSeam caret(root);
     tessera::app::WindowOptions options;
     options.title = "Tessera Voyage";
     options.width = 1200;
@@ -137,7 +132,6 @@ int main(int argc, char** argv) {
     options.extra_font_paths.assign(fonts.begin() + 1, fonts.end());
     options.image_assets = &images;
     options.vector_assets = &vectors;
-    caret.install(options);
     tessera::app::WindowHost host(root, sheet, options, runtime.device(), &scheduler);
     if (!host.available()) {
         std::cout << "voyage: skipped (không mở được cửa sổ)\n";
@@ -152,9 +146,6 @@ int main(int argc, char** argv) {
     composed->attach_transitions(host.services().find<tessera::appfw::ViewTransitionHost>());
     composed->voyage().set_on_theme(
         [&host](const std::string& theme) { (void)host.host().set_theme(theme); });
-    // Đẩy đường dẫn đầu tiên để Routes có gì để dựng ngay khung đầu (#1231).
-    composed->voyage().go("/");
-    (void)composed->nav().commit();
     app.mount(composed->services());
     app.update();
     Persistence persistence{&storage, &composed->voyage(), today};
