@@ -59,7 +59,7 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 |---|---|---|---|---|---|---|---|
 | V-17 | P0 | Component không vỡ khi nút cao 40, chữ 16 | Một phần | `Select`, `DatePicker`, `TextField`, `Checkbox` không cắt chữ trong các theme của Voyage. `AlertDialog` (hộp "Xóa hết dữ liệu?") hiện đủ chữ, nút không gãy ở ba theme sáng, tối, tương phản cao của Voyage và ở bề ngang 420 px (Tessera `f1fa042e6`, Linux). Ba theme gốc của Tessera chưa thử | App không còn CSS nào chỉnh `AlertDialog` | Mở khi gặp lỗi | Chạy |
 | V-18 | P0 | Chạy trên máy không có Vulkan 1.3 | Cần thử | Chưa thử: chỉ chạy trên Linux | Ghi rõ yêu cầu máy | Chưa rõ | Chưa |
-| V-19 | P1 | RAM hợp lý khi có nhiều ảnh lớn | Một phần | Chưa đo RAM của Voyage | Giới hạn cỡ ảnh | [#1272](https://github.com/thnak/Tessera/issues/1272) | Chưa |
+| V-19 | P1 | RAM hợp lý khi có nhiều ảnh lớn | Bản release trên Windows 11, cửa sổ 1200 x 800: working set 122 MB lúc mở, khoảng 198 MB sau khi xem Uluru, Banff và Iceland (private 158 lên 338 MB). Lặp 5 vòng không tăng thêm sau vòng 2. Chưa đo bộ nhớ GPU, chưa xem đủ mọi điểm đến | Chưa đo RAM của Voyage | Giới hạn cỡ ảnh | [#1272](https://github.com/thnak/Tessera/issues/1272) | Chạy |
 | V-20 | P2 | Bộ cài và bản portable chính thức | Thiếu | Có CPack; chưa thử đóng gói Voyage | File zip | [#1863](https://github.com/thnak/Tessera/issues/1863) | Đọc |
 | V-21 | P2 | Thông báo Windows nhắc chuyến đi | Thiếu | Có giao diện `NotificationService`, chưa thấy backend hệ điều hành | Nhắc trong app | [#1036](https://github.com/thnak/Tessera/issues/1036) | Đọc |
 | V-22 | P2 | Tự cập nhật | Thiếu | Chưa xem lại | Tải bản mới từ GitHub | [#1862](https://github.com/thnak/Tessera/issues/1862) | Chưa |
