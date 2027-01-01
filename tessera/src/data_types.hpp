@@ -3,6 +3,7 @@
 // Kiểu của dữ liệu sinh ra từ bản mẫu (gen/voyage_data.hpp).
 #pragma once
 
+#include <array>
 #include <string>
 #include <vector>
 
@@ -24,6 +25,8 @@ struct Leg {
     Stop to;
     double km;
     std::string photo;
+    /** Nét của chặng trên tờ bản đồ, theo % bề ngang và bề cao, để đặt người đi khi cuộn. */
+    std::vector<std::array<float, 2>> track{};
 };
 
 struct Place {

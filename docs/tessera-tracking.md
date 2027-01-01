@@ -12,6 +12,8 @@ Ngày 2026-12-31, trên Linux (clang 21, lavapipe), với `main` `f1fa042e6`: đ
 
 Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chiếu lại **V-24, V-25, V-29, V-34, V-37, V-39** và bỏ các cách làm tạm tương ứng; thêm V-40. V-13 được làm xong cùng ngày (thử bằng thông điệp cửa sổ; chưa thử bàn di chuột, chưa đo khung hình lúc nghỉ). V-04 chỉ đọc lại mã. Các dòng khác giữ nguyên đánh giá cũ.
 
+Ngày 2027-01-01, trên Linux (clang, lavapipe), với nhánh Tessera `ca0f87f9d` (chưa lên `main`): làm **V-26**, đối chiếu **V-03** với bản mẫu, thêm **V-44**. App build, qua `voyage_` và được chụp ở nhiều vị trí cuộn. Các dòng khác giữ nguyên đánh giá cũ.
+
 **Trạng thái:** `Thiếu` là chưa có. `Một phần` là có nền nhưng chưa đủ cho Voyage. `Cần thử` là code có vẻ đủ nhưng chưa kiểm chứng. `Xong` là đã chạy trong Voyage và đã bỏ cách làm tạm.
 
 **Ưu tiên:** `P0` chặn luồng chính hoặc nhận diện. `P1` làm trải nghiệm tốt hơn rõ rệt. `P2` làm sau bản demo đầu tiên.
@@ -22,7 +24,7 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 |---|---|---|---|---|---|---|---|
 | V-01 | P0 | Hai font: Phudu cho tiêu đề, Plex cho nội dung | Xong | `font-family` chọn đúng họ font (Tessera `796d718a2`). Chỗ bản mẫu dùng `--font-display` nay cũng dùng nó; đổi `.hero` sang độ đậm 700 vẫn ra Phudu, ảnh giống từng byte | Không cần | Không cần | Chạy |
 | V-02 | P0 | Xong | Ba lớp ảnh đúng thứ tự; chân chữ đặt theo đường chân trời của từng ảnh như bản mẫu (xem trên Windows ở 420, 800, 1200 px) | Ba lớp ảnh đúng thứ tự; chân chữ đặt theo đường chân trời của từng ảnh như bản mẫu (xem trên Windows ở 420, 800, 1200 px). `top: calc(30% + Xcqw)` dùng được từ Tessera `c4cb3d0be` | Không cần | Không cần | Chạy |
-| V-03 | P1 | Ảnh lồng trong nét chữ | Một phần | Tessera `c4cb3d0be` có `background-clip: text` và `mask-image: url()`, mới kiểm bằng kiểm thử; Voyage chưa dùng | Chưa dùng kiểu này trong Voyage | Chưa có | Đọc |
+| V-03 | P1 | Ảnh lồng trong nét chữ | Cần thử | Tessera `ca0f87f9d` có `background-clip: text` và `mask-image: url()`. Bản mẫu không dùng kiểu nào trong hai kiểu này (chữ lớn nằm giữa hai lớp ảnh, xem V-02), nên Voyage không có gì để làm hay để chụp kiểm | Không cần | Chưa có | Đọc |
 | V-04 | P1 | Trời, chữ và núi trôi lệch nhau khi cuộn | Xong | `animation-range` chưa được hỗ trợ, nên `Scene.tsx` tính dịch chuyển từ `onScroll` của `Scroll` theo đúng mốc của bản mẫu; tắt khi người dùng giảm chuyển động. Đã thử ở trang điểm đến | Không cần | [#1721](https://github.com/thnak/Tessera/issues/1721) | Chạy |
 | V-05 | P1 | Video ngắn không tiếng ở đầu trang | Cần thử | Đã có provider phát media cho Windows (Media Foundation) và Linux (GStreamer) | Ba lớp ảnh | [#1303](https://github.com/thnak/Tessera/issues/1303), [#1302](https://github.com/thnak/Tessera/issues/1302), [#1301](https://github.com/thnak/Tessera/issues/1301) | Đọc |
 
@@ -73,7 +75,7 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 | V-23 | P2 | Lớp của thành phần mới chỉ được tạo lúc build, nên lần build đầu lỗi liên kết cho tới khi cấu hình lại | Xong (Tessera `c4cb3d0be`): lớp mới liên kết được ngay lần build đầu | Không cần |
 | V-24 | P1 | `clamp()`, `min()`, `calc()` chứa `vw` bị bỏ qua ở `height` và `font-size` | Xong | Đã bỏ mốc `@media`: chiều cao cảnh và cỡ chữ dùng `clamp()`, `min()` như bản mẫu |
 | V-25 | P1 | Cỡ chữ theo bề ngang khung (`cqw`) | Xong | Đã bỏ mốc `@media`: tên địa danh dùng `cqw` (Tessera `4b12944b9`; xem V-40) |
-| V-26 | P1 | Đường đi vẽ theo tay cuộn | Cần thử | `onScroll` trên `Scroll` và `useElementSize` chạy trong kiểm thử headless (lăn chuột đổi được `offsetY`, đo được 400 x 34). Đường `--capture` không gắn behavior nên `useElementSize` ở đó là 0 x 0. Chưa thử trong cửa sổ và chưa viết phần vẽ theo cuộn | Chọn điểm dừng, ngày hoặc ghim |
+| V-26 | P1 | Đường đi vẽ theo tay cuộn | Xong | Đã bỏ: đường trên bản đồ hành trình vẽ dần theo `onScroll` (`strokeDashoffset`, `pathLength`), người đi, chặng đang chọn, ảnh và giờ đi theo; chọn điểm dừng thì cuộn tới đó. Thử bằng `voyage_app_tests` và `--capture --scroll` trên Linux, chưa thử trong cửa sổ hay trên Windows. Khác bản mẫu: chưa có con đường uốn lượn trong danh sách điểm dừng, bản đồ không phóng theo chặng; cột ảnh và bản đồ bám theo nhờ cách làm tạm V-44 |
 | V-27 | P2 | Không nghiêng được bộ thẻ theo vị trí cuộn | Xong | Bộ thẻ xòe theo `offsetX` và `useElementSize` (`ui/Fan.tsx`), đã thử trong cửa sổ trên Windows; các thẻ chưa chồng lên nhau như bản mẫu |
 | V-28 | P1 | `grid-template` viết gộp làm mất tên vùng | Xong | Đã bỏ: `.two` dùng `grid-template` viết gộp như bản mẫu |
 | V-29 | P1 | "Theo máy" theo chế độ sáng, tối của hệ điều hành | Xong | Đã bỏ: `App.tsx` đọc `useMediaQuery` (Tessera `c23409f07`). Giá trị tới app lúc mở; chưa thử đổi giao diện hệ điều hành khi app đang chạy |
@@ -89,6 +91,7 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 | V-41 | P2 | `Math.min(700.0, e.offsetY)` (trường `float` của sự kiện với số thực) qua được bộ phân tích nhưng sinh ra C++ không biên dịch được (`std::min` khác kiểu) | Xong | Đã vào `main` của Tessera (`9f496823b`) |
 | V-42 | P1 | Lịch trong `DatePicker` mở ở tháng 1/1970 khi giá trị của app đến sau lúc dựng (`useObservable`) | Xong | Đã vào `main` của Tessera (`9f496823b`) |
 | V-43 | P2 | `tessera_add_app` chỉ chép `tessera-ui` vào `packages/` khi chưa có, nên cập nhật Tessera không cập nhật thư viện thành phần của app | Xong (Tessera `c4cb3d0be`): tệp chưa sửa được cập nhật, tệp app đã sửa được giữ | Không cần |
+| V-44 | P1 | `position: sticky` không bám: phần tử được dàn như `relative` và cuộn đi mất (`style_resolve.cpp`, Tessera `ca0f87f9d`) | Thiếu | Trang Hành trình đẩy cột ảnh và bản đồ bằng `translateY` theo `onScroll`, chỉ khi rộng hơn 900 px. Thanh chọn ngày vẫn cuộn đi, khác bản mẫu |
 
 ### V-33: đã sửa
 

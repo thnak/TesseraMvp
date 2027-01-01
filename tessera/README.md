@@ -41,7 +41,7 @@ Chưa làm được: ảnh địa danh và hình vector chưa vẽ, và bản n�
 
 ## Chụp ảnh tất định
 
-`--capture ra.png` chụp một trang không cần cửa sổ: `--route`, `--month`, `--scheme light|dark|high-contrast`, `--width`, `--height`, `--view map`, `--leg`, `--demo` (hai chuyến mẫu), `--today yyyymmdd`. `--record thư_mục` ghi chuỗi khung của một phiên mẫu.
+`--capture ra.png` chụp một trang không cần cửa sổ: `--route`, `--month`, `--scheme light|dark|high-contrast`, `--width`, `--height`, `--view map`, `--leg`, `--demo` (hai chuyến mẫu), `--today yyyymmdd`, `--scroll px` (cuộn trang trước khi chụp). `--record thư_mục` ghi chuỗi khung của một phiên mẫu.
 
 ```sh
 tools/shots.sh build/release/voyage      # làm lại docs/images, chạy từ tessera/
@@ -68,4 +68,4 @@ Những chỗ phải làm tạm được đánh dấu `TESSERA-GAP V-xx`, xem [d
 
 ## Khác bản mẫu
 
-Hiệu ứng theo cuộn mới có ở ảnh đầu trang; bộ thẻ xòe theo tay cuộn ngang nhưng các thẻ không chồng lên nhau, đường đi trên bản đồ đổi theo lựa chọn chứ không theo tay cuộn.
+Hiệu ứng theo cuộn mới có ở ảnh đầu trang; bộ thẻ xòe theo tay cuộn ngang nhưng các thẻ không chồng lên nhau. Đường đi trên bản đồ vẽ theo tay cuộn, nhưng danh sách điểm dừng chưa có con đường uốn lượn, bản đồ không phóng theo chặng, và thanh chọn ngày không bám đỉnh trang (V-44).

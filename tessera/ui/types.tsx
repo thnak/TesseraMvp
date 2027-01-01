@@ -155,7 +155,6 @@ export type VJourney = {
   title: string;
   lead: string;
   leg: int;
-  time: string;
   dark: boolean;
   photos: boolean;
   photo: string;
@@ -168,6 +167,19 @@ export type VJourney = {
   front: string;
   bigTitle: string;
   tcls: string;
+};
+
+export type VRoute = {
+  part: float;
+  shift: float;
+  x: string;
+  y: string;
+  time: string;
+};
+
+export type VJump = {
+  n: int;
+  y: float;
 };
 
 export type VDayTab = {

@@ -98,6 +98,9 @@ void VoyageService::apply_path(const std::string& path) {
     }
     page_kind_ = page;
     leg_ = 0;
+    scrolled_ = false;
+    viewport_ = 0.0f;
+    shift_ = 0.0f;
     expense_error_.clear();
     confirm_delete_ = false;
     confirm_reset_ = false;
@@ -249,7 +252,16 @@ void VoyageService::map_zoom(int step) {
 
 void VoyageService::select_leg(int leg) {
     leg_ = std::max(0, leg);
+    scrolled_ = false;
     refresh();
+    // Cuộn tới điểm vừa chọn như goTo của bản mẫu; chưa cuộn lần nào thì chưa biết cỡ khung.
+    if (page_kind_ == Page::Journey && viewport_ > 0.0f && !road_.empty()) {
+        const int stop = std::min(leg_, static_cast<int>(road_.size()));
+        const float y = node_at(stop);
+        const float offset =
+            std::min(y - viewport_ * 0.6f, (y + content_) / 2.0f - viewport_) - 4.0f;
+        jump_.set({jump_.get().n + 1, std::max(0.0f, offset)});
+    }
 }
 void VoyageService::prev_leg() { select_leg(leg_ - 1); }
 void VoyageService::next_leg() { select_leg(leg_ + 1); }

@@ -175,6 +175,50 @@
           "returns": "void"
         },
         {
+          "name": "stop_size",
+          "params": [
+            {
+              "name": "stop",
+              "type": "int"
+            },
+            {
+              "name": "height",
+              "type": "float"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "road_scrolled",
+          "params": [
+            {
+              "name": "offset",
+              "type": "float"
+            },
+            {
+              "name": "width",
+              "type": "float"
+            },
+            {
+              "name": "viewport",
+              "type": "float"
+            },
+            {
+              "name": "content",
+              "type": "float"
+            },
+            {
+              "name": "before",
+              "type": "float"
+            },
+            {
+              "name": "view",
+              "type": "float"
+            }
+          ],
+          "returns": "void"
+        },
+        {
           "name": "set_date",
           "params": [
             {
@@ -438,6 +482,14 @@
         {
           "name": "journey_view",
           "type": "VJourney"
+        },
+        {
+          "name": "route",
+          "type": "VRoute"
+        },
+        {
+          "name": "jump",
+          "type": "VJump"
         },
         {
           "name": "day_tabs",

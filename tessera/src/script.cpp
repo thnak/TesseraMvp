@@ -9,6 +9,7 @@
 #include "tessera/app/window.hpp"
 #include "tessera/harness/image_compare.hpp"
 #include "tessera/ui/scene/node.hpp"
+#include "tessera/ui/scene/scroll.hpp"
 #include "tessera/ui/scene/update_scheduler.hpp"
 
 #include <cstdio>
@@ -16,6 +17,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <optional>
 #include <vector>
 
 namespace voyage {
@@ -29,6 +31,18 @@ bool write_png(const std::string& path, const tessera::app::CapturedFrame& frame
     const auto png = tessera::harness::encode_png(image);
     std::ofstream out(path, std::ios::binary | std::ios::trunc);
     return png && out.write(png->data(), static_cast<std::streamsize>(png->size()));
+}
+
+bool scroll_first(tessera::ui::Node& node, float y) {
+    if (tessera::ui::scroll_to(node, 0.0f, y)) {
+        return true;
+    }
+    for (const auto& child : node.children()) {
+        if (scroll_first(*child, y)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 struct Step {
@@ -77,6 +91,8 @@ bool Script::parse(const std::string& arg, const std::function<std::string()>& n
         leg = std::atoi(next().c_str());
     } else if (arg == "--month") {
         month = std::atoi(next().c_str());
+    } else if (arg == "--scroll") {
+        scroll = std::atoi(next().c_str());
     } else if (arg == "--view") {
         map = next() == "map";
     } else if (arg == "--demo") {
@@ -177,7 +193,25 @@ int run_script(const Script& script, const tessera::ui::style::PreparedStyleShee
     if (!script.capture.empty()) {
         // Chuyển cảnh và hoạt hình đã đi hết khi chụp.
         options.advance_seconds = 0.5;
-        const auto frame = tessera::app::capture_frame(root, sheet, options, arrange);
+        std::optional<tessera::app::CapturedFrame> frame;
+        if (script.scroll < 0) {
+            if (auto one = tessera::app::capture_frame(root, sheet, options, arrange)) {
+                frame = std::move(*one);
+            }
+        } else {
+            // Cuộn cần bố cục đã có, nên chụp một chuỗi khung và giữ khung cuối.
+            (void)tessera::app::capture_sequence(
+                root, sheet, options, 12, 0.1,
+                [&](std::uint32_t number) {
+                    if (number == 0) {
+                        arrange();
+                    } else if (number == 4) {
+                        scroll_first(root, static_cast<float>(script.scroll));
+                        app.update();
+                    }
+                },
+                [&](const tessera::app::CapturedFrame& shown) { frame = shown; });
+        }
         if (!frame) {
             std::cout << "voyage: skipped (không có thiết bị Vulkan)\n";
             return 0;

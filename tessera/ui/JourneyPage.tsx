@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { VJourney, VDayTab } from "./types";
-import { useState } from "react";
-import { useService, useObservable } from "tessera";
+import { useEffect, useRef, useState } from "react";
+import { useService, useObservable, useElementSize } from "tessera";
 import { Btn } from "./Btn";
 import { StopList } from "./StopList";
 import { DeckRow } from "./DeckRow";
@@ -12,8 +12,8 @@ import { MapIceland } from "./gen/MapIceland";
 import { MapPatagonia } from "./gen/MapPatagonia";
 import { MapBanff } from "./gen/MapBanff";
 
-// TESSERA-GAP V-26: đường đi chưa vẽ theo tay cuộn (onScroll và useElementSize đã có, app chưa
-// dùng). Người dùng chọn điểm dừng, ngày hoặc ghim; ảnh và bản đồ đổi theo lựa chọn đó.
+// Đường đi trên bản đồ vẽ theo tay cuộn (V-26): service nhận vị trí cuộn, bề cao phần phía trên
+// danh sách (đo bằng useElementSize) và bề cao từng điểm dừng (StopItem).
 import { Scene } from "./Scene";
 
 export function JourneyPage() {
@@ -21,10 +21,24 @@ export function JourneyPage() {
   const [scroll, setScroll] = useState(0.0);
   const v = useObservable(voyage.journey_view);
   const tabs = useObservable(voyage.day_tabs);
+  const route = useObservable(voyage.route);
+  const jump = useObservable(voyage.jump);
+  const page = useRef(null);
+  const head = useRef(null);
+  const above = useElementSize(head);
+  const side = useRef(null);
+  const sideSize = useElementSize(side);
+  useEffect(() => {
+    if (jump.n > 0) page.scrollTo(0.0, jump.y);
+  }, [jump.n]);
   return (
-    <Scroll className="scroll" onScroll={(e: ScrollEvent) => setScroll(e.offsetY < 700.0 ? e.offsetY : 700.0)}>
+    <Scroll className="scroll" ref={page} onScroll={(e: ScrollEvent) => {
+      setScroll(e.offsetY < 700.0 ? e.offsetY : 700.0);
+      voyage.road_scrolled(e.offsetY, e.viewportWidth, e.viewportHeight, e.contentHeight, above.height, sideSize.height);
+    }}>
+      <View className="journey-head" ref={head}>
       <Scene cls="scene scene-banner" back={v.back} front={v.front} title={v.bigTitle} tcls={v.tcls} scroll={scroll} depth={2} vt={"scene-" + v.place} />
-      <View className="page">
+      <View className="page page-head">
         <Text className="h1">{v.title}</Text>
         <Text className="lead">{v.lead}</Text>
         <Text className="h2">Đừng bỏ lỡ</Text>
@@ -34,15 +48,18 @@ export function JourneyPage() {
           <View className="choices">
             {tabs.map((t) => <View key={t.k} role="button" tabIndex={0} aria-label={t.label} aria-current={t.on ? "step" : "false"} className={t.on ? "choice choice-on" : "choice"} onClick={() => voyage.select_stage(t.k)}><Text>{t.label}</Text></View>)}
           </View>
-          <Text className="strong">{v.time}</Text>
+          <Text className="strong">{route.time}</Text>
           <View className="row">
             <Btn label="Chặng trước" kind="plain" disabled={false} onPress={() => voyage.prev_leg()} />
             <Btn label="Chặng sau" kind="plain" disabled={false} onPress={() => voyage.next_leg()} />
           </View>
         </View>
+      </View>
+      </View>
+      <View className="page page-tail">
         <View className="tour">
           <StopList />
-          <View className="tour-view">
+          <View className="tour-view" ref={side} style={{ transform: `translateY(${route.shift}px)` }}>
             {v.photo !== "" && (
               <View className="stop-photo">
                 <img className="stop-image" src={v.photo} alt="" />
@@ -50,12 +67,12 @@ export function JourneyPage() {
                 <Text className="small muted">{v.photoCredit}</Text>
               </View>
             )}
-            {v.place === "ha-giang" && <MapHaGiang leg={v.leg} dark={v.dark} photos={v.photos} onStop={(stop: int) => voyage.select_leg(stop)} />}
-            {v.place === "sahara" && <MapSahara leg={v.leg} dark={v.dark} photos={v.photos} onStop={(stop: int) => voyage.select_leg(stop)} />}
-            {v.place === "uluru" && <MapUluru leg={v.leg} dark={v.dark} photos={v.photos} onStop={(stop: int) => voyage.select_leg(stop)} />}
-            {v.place === "iceland" && <MapIceland leg={v.leg} dark={v.dark} photos={v.photos} onStop={(stop: int) => voyage.select_leg(stop)} />}
-            {v.place === "patagonia" && <MapPatagonia leg={v.leg} dark={v.dark} photos={v.photos} onStop={(stop: int) => voyage.select_leg(stop)} />}
-            {v.place === "banff" && <MapBanff leg={v.leg} dark={v.dark} photos={v.photos} onStop={(stop: int) => voyage.select_leg(stop)} />}
+            {v.place === "ha-giang" && <MapHaGiang leg={v.leg} part={route.part} x={route.x} y={route.y} dark={v.dark} photos={v.photos} onStop={(stop: int) => voyage.select_leg(stop)} />}
+            {v.place === "sahara" && <MapSahara leg={v.leg} part={route.part} x={route.x} y={route.y} dark={v.dark} photos={v.photos} onStop={(stop: int) => voyage.select_leg(stop)} />}
+            {v.place === "uluru" && <MapUluru leg={v.leg} part={route.part} x={route.x} y={route.y} dark={v.dark} photos={v.photos} onStop={(stop: int) => voyage.select_leg(stop)} />}
+            {v.place === "iceland" && <MapIceland leg={v.leg} part={route.part} x={route.x} y={route.y} dark={v.dark} photos={v.photos} onStop={(stop: int) => voyage.select_leg(stop)} />}
+            {v.place === "patagonia" && <MapPatagonia leg={v.leg} part={route.part} x={route.x} y={route.y} dark={v.dark} photos={v.photos} onStop={(stop: int) => voyage.select_leg(stop)} />}
+            {v.place === "banff" && <MapBanff leg={v.leg} part={route.part} x={route.x} y={route.y} dark={v.dark} photos={v.photos} onStop={(stop: int) => voyage.select_leg(stop)} />}
           </View>
         </View>
         {v.isShort && <Text className="note note-warning">{v.note}</Text>}

@@ -23,6 +23,8 @@ struct Script {
     int fps = 12;
     int leg = 0;
     int month = 0;
+    /** Cuộn vùng cuộn đầu tiên tới đây trước khi chụp; -1 là không cuộn. */
+    int scroll = -1;
     bool map = false;
     bool demo = false;
 

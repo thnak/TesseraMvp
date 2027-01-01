@@ -8,6 +8,7 @@
 
 #include "tessera/testing/expect.hpp"
 #include "tessera/testing/test_app.hpp"
+#include "tessera/ui/scene/scroll.hpp"
 
 #include <cstdlib>
 #include <iostream>
@@ -80,7 +81,7 @@ Node* labelled(Node& node, std::string_view label) {
 
 class VoyageApp final : public testing::TestApp {
   public:
-    VoyageApp() : testing::TestApp(config()) {
+    explicit VoyageApp(float height = 4000.0f) : testing::TestApp(config(height)) {
         std::string error;
         composed_ = voyage::Composition::create(scheduler(), kToday, error);
         if (!composed_ || !voyage::register_themes(host(), error)) {
@@ -137,10 +138,10 @@ class VoyageApp final : public testing::TestApp {
     }
 
   private:
-    static Config config() {
+    static Config config(float height) {
         Config result;
         result.width = 1200.0f;
-        result.height = 4000.0f; // cao để nút nào cũng nằm trong khung
+        result.height = height; // mặc định cao để nút nào cũng nằm trong khung
         result.stylesheet = voyage::load_css();
         if (result.stylesheet.empty()) {
             std::cerr << "fixture: run from tessera/\n";
@@ -235,7 +236,57 @@ void test_list_callbacks_reach_the_service() {
     testing::expect(has_prefix(app.root(), "Ngày 2, "), "the deck card moves the road to day 2");
 }
 
+// V-26: đường đi trên bản đồ vẽ theo tay cuộn, và chọn điểm dừng thì cuộn tới đó.
+bool scroll_first(Node& node, float y) {
+    if (tessera::ui::scroll_to(node, 0.0f, y)) {
+        return true;
+    }
+    for (const auto& child : node.children()) {
+        if (scroll_first(*child, y)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void test_route_draws_with_scroll() {
+    VoyageApp app(800.0f);
+    app.build();
+    app.service().journey("ha-giang");
+    const auto settle = [&] {
+        for (int i = 0; i < 6; ++i) {
+            app.frame();
+        }
+    };
+    settle();
+    testing::expect(app.service().route().get().part == 0.0f, "nothing is drawn before scrolling");
+
+    float before = 0.0f;
+    std::string time = app.service().route().get().time;
+    int changes = 0;
+    bool partial = false;
+    for (float y = 900.0f; y <= 2700.0f; y += 60.0f) {
+        scroll_first(app.root(), y);
+        settle();
+        const auto route = app.service().route().get();
+        partial = partial || (route.part > 0.0f && route.part < 1.0f);
+        changes += route.part != before || route.time != time ? 1 : 0;
+        before = route.part;
+        time = route.time;
+    }
+    testing::expect(partial, "a leg is drawn in part while scrolling");
+    testing::expect(changes > 5, "the route follows the scroll position");
+    testing::expect(app.service().route().get().shift > 0.0f, "the map column follows the list");
+
+    app.service().select_leg(3);
+    settle();
+    const auto chosen = app.service().route().get();
+    testing::expect(chosen.part > 0.9f, "the chosen stop stays drawn after the jump");
+    testing::expect(app.service().jump().get().n == 1, "choosing a stop scrolls the page");
+}
+
 int main() {
+    test_route_draws_with_scroll();
     test_explore_lists_every_place();
     test_plan_page_receives_grandchild_props();
     test_save_a_trip();

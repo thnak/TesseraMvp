@@ -59,7 +59,20 @@ for (const p of PLACES) {
   data += `   ${list(p.plan, (x) => `{${x.from}, ${x.to}, ${s(x.title)}, ${s(x.text)}}`)},\n`;
   data += `   {${[p.facts.visa, p.facts.time, p.facts.money, p.facts.language, p.facts.book].map(s).join(", ")}}, ${strs(p.pack)},\n`;
   const j = JOURNEYS[p.id];
-  data += `   {${s(j.start.name)}, ${j.start.alt}}, ${list(j.legs, (l) => `{${l.day}, ${l.at}, ${l.hours}, ${s(l.by)}, {${s(l.to.name)}, ${l.to.alt}}, ${l.km ?? 0}, ${s(photo(p.id, l.to.name))}}`)}},\n`;
+  // Nét của từng chặng trên tờ bản đồ: đường thật giữ nguyên điểm, cung (bay, thuyền) lấy 24 đoạn.
+  const tracks = mapLegs(p.id, j.start.name, j.legs).map((part) => {
+    const { height } = SHEETS[part.sheet];
+    let points = part.points;
+    if (!part.real) {
+      const [c, b] = part.d.split("Q")[1].trim().split(/\s+/).reduce((out, n, i) => (out[i >> 1].push(Number(n)), out), [[], []]);
+      points = Array.from({ length: 25 }, (_, i) => {
+        const t = i / 24;
+        return part.a.map((a, k) => (1 - t) ** 2 * a + 2 * (1 - t) * t * c[k] + t * t * b[k]);
+      });
+    }
+    return list(points, ([x, y]) => `{${(x / SHEET_WIDTH * 100).toFixed(2)}f, ${(y / height * 100).toFixed(2)}f}`);
+  });
+  data += `   {${s(j.start.name)}, ${j.start.alt}}, ${list(j.legs, (l) => `{${l.day}, ${l.at}, ${l.hours}, ${s(l.by)}, {${s(l.to.name)}, ${l.to.alt}}, ${l.km ?? 0}, ${s(photo(p.id, l.to.name))}, ${tracks[j.legs.indexOf(l)]}}`)}},\n`;
 }
 data += "};\n\n";
 data += `inline const std::vector<Choice> kStyles = ${list(STYLES, (x) => `{${s(x.id)}, ${s(x.name)}}`)};\n`;
@@ -200,7 +213,7 @@ for (const p of PLACES) {
   const legs = JOURNEYS[p.id].legs, parts = mapLegs(p.id, JOURNEYS[p.id].start.name, legs);
   const sheets = [...new Set(parts.map((x) => x.sheet))];
   const name = "Map" + camel(p.id);
-  let tsx = banner + 'import { ModeIcon } from "./ModeIcon";\n\n' + `export function ${name}({ leg, dark, photos, onStop }: { leg: int; dark: boolean; photos: boolean; onStop: (stop: int) => void }) {
+  let tsx = banner + 'import { ModeIcon } from "./ModeIcon";\n\n' + `export function ${name}({ leg, part, x, y, dark, photos, onStop }: { leg: int; part: float; x: string; y: string; dark: boolean; photos: boolean; onStop: (stop: int) => void }) {
   return (
     <View className="journey-map">\n`;
   for (const sheet of sheets) {
@@ -215,7 +228,7 @@ for (const p of PLACES) {
     for (const [x] of indexes)
       tsx += `          <View className="map-way-layer"><svg className="map-layer" ${view}><path d="${x.d}" fill="none" stroke="currentColor" strokeWidth={${x.real ? 7 : 4}} /></svg></View>\n`;
     for (const [x, i] of indexes)
-      tsx += `          {leg >= ${i} && <View className="map-done-layer"><svg className="map-layer" ${view}><path d="${x.d}" fill="none" stroke="currentColor" strokeWidth={${x.real ? 12 : 8}} /></svg></View>}\n`;
+      tsx += `          {leg >= ${i} && <View className="map-done-layer"><svg className="map-layer" ${view}><path d="${x.d}" fill="none" stroke="currentColor" strokeWidth={${x.real ? 12 : 8}} pathLength={1} strokeDasharray={1} strokeDashoffset={leg > ${i} ? 0.0 : 1.0 - part} /></svg></View>}\n`;
     const names = [...new Set(indexes.flatMap(([x]) => [x.from, x.to]))];
     for (const stop of names) {
       const [px, py] = project(sheet, ROUTES[p.id].at[stop]);
@@ -227,9 +240,8 @@ for (const p of PLACES) {
           </View>\n`;
     }
     for (const [x, i] of indexes) {
-      const [px, py] = x.b;
       tsx += `          {leg === ${i} && (
-            <View className="traveller" style={{ left: "${pc(Math.min(Math.max(px, 0), SHEET_WIDTH), SHEET_WIDTH)}", top: "${pc(Math.min(Math.max(py, 0), height), height)}" }}>
+            <View className="traveller" style={{ left: x, top: y }}>
               <View className="traveller-badge"><ModeIcon mode="${legs[i].by}" /></View>
               <Text className="traveller-name">${x.to}</Text>
             </View>

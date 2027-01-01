@@ -48,6 +48,11 @@ class VoyageService {
     void select_day(int day);
     void prev_leg();
     void next_leg();
+    /** Bề cao đã đo của điểm dừng k trong danh sách đường đi. */
+    void stop_size(int stop, float height);
+    /** Cuộn trang Hành trình: tính chặng đang đi và phần đã vẽ, như WindingRoad của bản mẫu. */
+    void road_scrolled(float offset, float width, float viewport, float content, float before,
+                       float view);
     void set_date(int date);
     void change_days(int step);
     void change_people(int step);
@@ -95,6 +100,8 @@ class VoyageService {
     [[nodiscard]] tessera::appfw::Observable<std::vector<gen::VSightRow>>& sights() noexcept { return sights_; }
     [[nodiscard]] tessera::appfw::Observable<gen::VMapInfo>& dest_map() noexcept { return dest_map_; }
     [[nodiscard]] tessera::appfw::Observable<gen::VJourney>& journey_view() noexcept { return journey_view_; }
+    [[nodiscard]] tessera::appfw::Observable<gen::VRoute>& route() noexcept { return route_; }
+    [[nodiscard]] tessera::appfw::Observable<gen::VJump>& jump() noexcept { return jump_; }
     [[nodiscard]] tessera::appfw::Observable<std::vector<gen::VDayTab>>& day_tabs() noexcept { return day_tabs_; }
     [[nodiscard]] tessera::appfw::Observable<std::vector<gen::VDeck>>& deck() noexcept { return deck_; }
     [[nodiscard]] tessera::appfw::Observable<std::vector<gen::VStopRow>>& stops() noexcept { return stops_; }
@@ -160,6 +167,16 @@ class VoyageService {
     int map_pick_ = -1;
     int zoom_ = 1;
     int leg_ = 0;
+    // Đường đi theo tay cuộn: phần đã vẽ của chặng, giờ trong chuyến, và số đo để cuộn tới điểm dừng.
+    bool scrolled_ = false;
+    float part_ = 0.0f;
+    float shift_ = 0.0f;
+    double hours_ = 0.0;
+    float viewport_ = 0.0f, content_ = 0.0f, before_ = 0.0f;
+    std::vector<float> stop_heights_;
+    std::vector<const data::Leg*> road_;
+    void show_route();
+    [[nodiscard]] float node_at(int stop) const;
     // Biểu mẫu Lên chuyến và Thêm khoản chi.
     Trip draft_;
     int kind_ = 1;
@@ -189,6 +206,8 @@ class VoyageService {
     tessera::appfw::Observable<std::vector<gen::VSightRow>> sights_;
     tessera::appfw::Observable<gen::VMapInfo> dest_map_;
     tessera::appfw::Observable<gen::VJourney> journey_view_;
+    tessera::appfw::Observable<gen::VRoute> route_;
+    tessera::appfw::Observable<gen::VJump> jump_;
     tessera::appfw::Observable<std::vector<gen::VDayTab>> day_tabs_;
     tessera::appfw::Observable<std::vector<gen::VDeck>> deck_;
     tessera::appfw::Observable<std::vector<gen::VStopRow>> stops_;
