@@ -86,7 +86,7 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 | V-37 | P1 | SVG: `var()` trong `fill`/`stroke`, `className` và `strokeDasharray` trên `<path>`, con động | Một phần | `var()`, `strokeDasharray` và `className` đã dùng được (`5b75c76fa`), hình Anangu đã chuyển. Con động vẫn bị từ chối |
 | V-38 | P2 | Tên lớp CSS và tên thành phần của `tessera-ui` là toàn cục, trùng với tên của app | Thiếu | Đổi tên trong app. Tệp `.module.css` cho tên lớp riêng, chưa dùng |
 | V-40 | P1 | Giá trị `cq*` (ví dụ `font-size: 18cqw`) có thể bị bố cục tính như chữ 16px sau khi cây style được dựng lại: chữ vẽ đúng cỡ nhưng hộp chỉ cao 16px, nên lề `em` lệch. Lỗi ở `AppHost`, không phải ở `em` | Một phần | Đã sửa trên nhánh `fix/cq-units-after-tree-rebuild` của Tessera, chưa vào `main`. Tới lúc đó viết lề bằng `cqw` |
-| V-41 | P2 | `Math.min(700.0, e.offsetY)` (trường `float` của sự kiện với số thực) qua được bộ phân tích nhưng sinh ra C++ không biên dịch được (`std::min` khác kiểu) | Thiếu | Dùng toán tử ba ngôi |
+| V-41 | P2 | `Math.min(700.0, e.offsetY)` (trường `float` của sự kiện với số thực) qua được bộ phân tích nhưng sinh ra C++ không biên dịch được (`std::min` khác kiểu) | Một phần | Đã sửa trên nhánh `fix/codegen-math-min-max-types` của Tessera, chưa vào `main`. Tới lúc đó dùng toán tử ba ngôi |
 
 ### V-33: đã sửa
 
