@@ -36,8 +36,8 @@ Ngày 2026-12-31, trên Linux (clang 21, lavapipe), với `main` `f1fa042e6`: đ
 
 | Mã | Ưu tiên | Voyage cần | Trạng thái | Hiện có ở Tessera | Làm tạm | Issue | Đã kiểm |
 |---|---|---|---|---|---|---|---|
-| V-09 | P0 | Cảnh ba lớp phóng từ thẻ sang trang chi tiết | Một phần | Bật `<Navigator>` và `viewTransitionName`; ảnh thẻ phóng thành ảnh đầu trang (mở Banff, Windows). Cần Tessera `a94527619` trở lên. Chưa thử quay lại và mở từ danh sách đã cuộn | Không cần | [#1319](https://github.com/thnak/Tessera/issues/1319) | Chạy |
-| V-10 | P1 | Hiệu ứng khác nhau theo từng trang | Một phần | Một hiệu ứng `crossfade` cho cả app; chưa đặt hiệu ứng riêng theo trang | Một hiệu ứng chung | Chưa có | Chạy |
+| V-09 | P0 | Cảnh ba lớp phóng từ thẻ sang trang chi tiết | Xong | Bật `<Navigator>` và `viewTransitionName`; ảnh thẻ phóng thành ảnh đầu trang (mở Banff, Windows). Cần Tessera `a94527619` trở lên. Ngày 2027-01-01 đã thử mở từ danh sách đã cuộn rồi quay lại: giữ đúng vị trí cuộn | Không cần | [#1319](https://github.com/thnak/Tessera/issues/1319) | Chạy |
+| V-10 | P1 | Hiệu ứng khác nhau theo từng trang | Xong | `<Route effect="slide">` cho trang lên chuyến và trang hành trình, còn lại `crossfade`. Cần Tessera có [PR #1912](https://github.com/thnak/Tessera/pull/1912). `slide` không đảo chiều khi quay lại | Không cần | [#1910](https://github.com/thnak/Tessera/issues/1910) | Chạy |
 | V-11 | P0 | App không phải tự nối vòng lặp và điều hướng | Một phần | `AppRuntime::commit_each_frame` lo việc commit; `main.cpp` vẫn phải đẩy và commit đường dẫn đầu tiên, và tự tạo `CaretSeam`, `BehaviorBinding` | Nối trong `main.cpp` | [#1238](https://github.com/thnak/Tessera/issues/1238), [#1225](https://github.com/thnak/Tessera/issues/1225) | Chạy |
 | V-39 | P1 | Nút chuột bên (lùi, tới) để quay lại và đi tiếp | Thiếu | App không phản ứng gì. Lớp nền tảng Linux có đổi hai nút này thành `PointerButton::Back`/`Forward`; chưa xem phần còn lại | Dùng thanh điều hướng và nút trong trang | Chưa có (đang được sửa ở Tessera) | Chủ dự án thấy trên Windows ngày 2026-12-30; chưa tái hiện lại |
 

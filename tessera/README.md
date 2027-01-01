@@ -24,7 +24,7 @@ ctest --preset release -R voyage_
 ./build/release/voyage       # chạy từ thư mục tessera/
 ```
 
-Mới kiểm trên Linux (clang 21). **Windows chưa được build hay chạy.**
+Đã kiểm trên Linux (clang 21). Trên Windows 11 (MSVC) đã build, chạy `voyage_app_tests` và thử điều hướng trong cửa sổ thật ngày 2027-01-01; chưa kiểm hết mọi trang.
 
 Lần đầu thêm một thành phần TSX mới phải cấu hình lại (V-23).
 
