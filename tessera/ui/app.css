@@ -16,7 +16,7 @@
 .lead { max-width: 640px; }
 .over { color: var(--on-danger-subtle); }
 
-.nav { display: flex; align-items: stretch; gap: 24px; height: 56px; flex-shrink: 0; padding: 0 24px; border-bottom: 1px solid var(--border); }
+.nav { display: flex; align-items: stretch; gap: 24px; height: 56px; flex-shrink: 0; z-index: 10; background: var(--surface); padding: 0 24px; border-bottom: 1px solid var(--border); }
 .nav-link { display: flex; align-items: center; border-block: 3px solid transparent; cursor: pointer; }
 .nav-on { font-weight: 600; border-bottom-color: var(--accent); }
 
