@@ -63,7 +63,7 @@ Hai lần chạy trên cùng một máy cho tệp giống nhau từng byte. Máy
 
 ## Font
 
-App nạp IBM Plex Sans (400, 600, 700) và Phudu ExtraBold qua hai gói font, `assets/fonts/*.font-pack.json` (`font_packs()` trong `src/app.cpp`, `app::add_font_packs`). CSS chọn font bằng `font-family`, như bản mẫu: tiêu đề lớn, tên địa danh và tên điểm dừng dùng `var(--font-display)` (Phudu); phần còn lại là IBM Plex Sans, họ của tệp nạp đầu tiên. Phudu chỉ có độ đậm 800 nên mọi `font-weight` trên chữ Phudu đều ra bản ExtraBold.
+App nạp IBM Plex Sans (400, 600, 700) và Phudu ExtraBold qua hai gói font, `assets/fonts/*.font-pack.json` (`font_packs()` trong `src/app.cpp`, `app::add_font_packs`). CSS chọn font bằng `font-family`, như bản mẫu: tiêu đề lớn, tên địa danh và tên điểm dừng dùng `var(--font-display)` (Phudu); phần còn lại là IBM Plex Sans, họ của tệp nạp đầu tiên. Phudu chỉ có độ đậm 800 nên mọi `font-weight` trên chữ Phudu đều ra bản ExtraBold. Noto Sans Arabic và Noto Sans Tifinagh chỉ để dự phòng cho tên ảnh trên trang Giới thiệu (`.credit-info` liệt kê chúng trong `font-family`; Tessera chỉ tìm font dự phòng khi phần tử có `font-family`). Liên kết `<a href>` mở bằng trình duyệt của hệ thống (`route_links` và back end shell trong `src/main.cpp`).
 
 ## Cấu trúc
 

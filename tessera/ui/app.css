@@ -175,4 +175,8 @@
 .credit-group { display: flex; flex-direction: column; gap: 8px; }
 .credit { display: flex; gap: 16px; }
 .credit-what { width: 240px; flex-shrink: 0; font-weight: 600; }
-.credit-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+/* Tên ảnh Aït Benhaddou có chữ Ả Rập và Tifinagh: hai họ sau là font dự phòng. */
+.credit-info { display: flex; flex-direction: column; flex: 1; min-width: 0; font-family: "IBM Plex Sans", "Noto Sans Arabic", "Noto Sans Tifinagh"; }
+.credit-by, .linked-line { display: flex; flex-wrap: wrap; align-items: baseline; }
+/* Khoảng trắng cuối một Text bị cắt, nên liên kết đứng sau chữ tự chừa lề. */
+.credit-by .link, .link-after { margin-inline-start: 4px; }

@@ -25,6 +25,8 @@
   .nav-link { font-size: 14px; }
   .cards, .sights { grid-template-columns: minmax(0, 1fr); }
   .trip-next, .trip-row, .credit, .timeline-row, .fact { flex-direction: column; gap: 4px; }
+  /* Xếp dọc thì flex: 1 của Tessera cho cao 0 (trình duyệt thì theo nội dung). */
+  .fact-text, .credit-info { flex: none; }
   .cal-name { width: 84px; }
   .weather, .price { gap: 1px; }
 }

@@ -80,6 +80,8 @@ void VoyageService::page_scrolled(float offset) {
 }
 
 void VoyageService::apply_path(const std::string& path) {
+    // Bản mẫu giữ độ phóng trong từng bản đồ: rời trang là về 1, hai bản đồ không dùng chung.
+    zoom_ = 1;
     path_ = path;
     const std::vector<std::string> at = split(path);
     Page page = Page::Missing;
@@ -257,6 +259,9 @@ void VoyageService::set_style(int index) {
     }
 }
 void VoyageService::set_view(int view) {
+    if (view != view_) {
+        zoom_ = 1; // bản đồ được dựng lại, như bản mẫu
+    }
     view_ = view;
     refresh();
 }

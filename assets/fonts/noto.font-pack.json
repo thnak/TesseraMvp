@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "noto-fallback",
+  "version": "1.0.0",
+  "license": "OFL-1.1",
+  "license_file": "OFL-Noto-Arabic.txt",
+  "fonts": [
+    { "file": "NotoSansArabic-Regular.ttf", "family": "Noto Sans Arabic", "weight": 400, "style": "normal", "sha256": "bdff3e5659d67e67def05b33f749683b9376ae819d65d3dd62ac4640b3aaef48", "bytes": 234892 },
+    { "file": "NotoSansTifinagh-Regular.ttf", "family": "Noto Sans Tifinagh", "weight": 400, "style": "normal", "sha256": "8058054786bc572007193988654d1ded342bc2538c2d91c50d1a7238ea1a99cc", "bytes": 79376 }
+  ]
+}

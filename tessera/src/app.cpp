@@ -9,6 +9,7 @@
 #include "tessera/ui/style/theme/theme_asset.hpp"
 
 #include <fstream>
+#include <iostream>
 #include <iterator>
 #include <vector>
 
@@ -94,11 +95,23 @@ bool register_themes(tessera::app::AppHost& host, std::string& error) {
     return true;
 }
 
+void route_links(tessera::ui::InputRouter& input, tessera::appfw::LinkRouter& links) {
+    input.set_link_handler([&links](tessera::ui::Node&, std::string_view href) {
+        const tessera::appfw::LinkResult result = links.open(href);
+        if (!result.ok()) {
+            std::cerr << "voyage: không mở được liên kết: "
+                      << tessera::appfw::link_outcome_name(result.outcome) << "\n";
+        }
+    });
+}
+
 std::vector<std::string> font_packs() {
     // Mỗi mặt chữ mang tên họ và độ đậm của nó, CSS chọn bằng font-family. Mặt đầu tiên của gói đầu
     // tiên là họ mặc định.
     return {asset_root() + "/fonts/plex.font-pack.json",
-            asset_root() + "/fonts/phudu.font-pack.json"};
+            asset_root() + "/fonts/phudu.font-pack.json",
+            // Chỉ để dự phòng chữ Ả Rập và Tifinagh (trang Giới thiệu).
+            asset_root() + "/fonts/noto.font-pack.json"};
 }
 
 } // namespace voyage

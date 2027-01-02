@@ -17,15 +17,25 @@
 #include "tessera/app/font_packs.hpp"
 #include "tessera/app/window.hpp"
 #include "tessera/appfw/storage.hpp"
+#include "tessera/hal/platform.hpp"
 #include "tessera/ui/scene/node.hpp"
 #include "tessera/ui/scene/update_scheduler.hpp"
 #include "tessera/ui/style/stylesheet/prepared_stylesheet.hpp"
 #include "voyage_images.hpp"
 #include "voyage_vector_assets.hpp"
 
+// Back end mở URL của hệ điều hành, như samples/notes của Tessera.
+#if defined(_WIN32)
+#include "shell_win32.hpp"
+#elif defined(__linux__)
+#include "shell_linux.hpp"
+#endif
+
 #include <chrono>
 #include <cstdlib>
 #include <iostream>
+#include <memory>
+#include <optional>
 #include <string>
 
 namespace {
@@ -165,6 +175,23 @@ int main(int argc, char** argv) {
         [](void* user) { static_cast<voyage::Notifier*>(user)->drain(); }, &notifier);
     Persistence persistence{&storage, &composed->voyage(), &notifier, today};
     persistence.load();
+
+    // Liên kết ngoài (trang Giới thiệu) mở bằng trình duyệt; shell chạy việc trên luồng I/O.
+    std::unique_ptr<tessera::appfw::ShellBackend> shell_backend;
+#if defined(_WIN32)
+    if (tessera::hal::Platform* const platform = runtime.device().platform(); platform != nullptr) {
+        shell_backend = tessera::appfw::create_win32_shell_backend(*platform, runtime.io(),
+                                                                   runtime.completions());
+    }
+#elif defined(__linux__)
+    shell_backend = tessera::appfw::create_linux_shell_backend(runtime.io(), runtime.completions());
+#endif
+    std::optional<tessera::appfw::ShellService> shell;
+    if (shell_backend) {
+        shell.emplace(tessera::appfw::ShellConfig{}, *shell_backend, runtime.completions());
+    }
+    tessera::appfw::LinkRouter links(&composed->nav(), shell ? &*shell : nullptr);
+    voyage::route_links(host.input_router(), links);
 
     const auto stats = runtime.run(host, app, static_cast<std::uint32_t>(frames));
     std::cout << "voyage: frames=" << stats.frames << " presented=" << stats.presented << "\n";

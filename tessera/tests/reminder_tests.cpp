@@ -60,8 +60,8 @@ void test_font_packs_give_the_four_faces() {
         return;
     }
     testing::expect(options.font_path.ends_with("IBMPlexSans-Regular.ttf"), "default family");
-    testing::expect_eq(options.extra_font_paths.size(), std::size_t{3}, "the other faces");
-    testing::expect(!voyage::read_text(options.extra_font_paths.back()).empty(), "Phudu exists");
+    testing::expect_eq(options.extra_font_paths.size(), std::size_t{5}, "the other faces");
+    testing::expect(!voyage::read_text(options.extra_font_paths.back()).empty(), "the last face exists");
 }
 
 } // namespace

@@ -23,14 +23,14 @@ export function Settings() {
         <Text className="h1">Cài đặt</Text>
         <View className="section">
           <Text className="h2">Giao diện</Text>
-          <View className="choices">
+          <View className="choices" role="radiogroup" aria-label="Giao diện" focusGroup="both">
             {schemes.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} onPick={() => voyage.set_scheme(o.k)} />)}
           </View>
           <Text>Bản tối chuyển cảnh của từng nơi sang ban đêm.</Text>
         </View>
         <View className="section">
           <Text className="h2">Bạn thường xuất phát từ</Text>
-          <View className="choices">
+          <View className="choices" role="radiogroup" aria-label="Bạn thường xuất phát từ" focusGroup="both">
             {homes.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} onPick={() => voyage.set_default_home(o.k)} />)}
           </View>
           <Text>Dùng để tính tiền đi lại và vẽ đường bay.</Text>
