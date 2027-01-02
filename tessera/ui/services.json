@@ -189,6 +189,30 @@
           "returns": "void"
         },
         {
+          "name": "road_layout",
+          "params": [
+            {
+              "name": "narrow",
+              "type": "bool"
+            }
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "map_size",
+          "params": [
+            {
+              "name": "width",
+              "type": "float"
+            },
+            {
+              "name": "height",
+              "type": "float"
+            }
+          ],
+          "returns": "void"
+        },
+        {
           "name": "page_scrolled",
           "params": [
             {
@@ -206,10 +230,6 @@
               "type": "float"
             },
             {
-              "name": "width",
-              "type": "float"
-            },
-            {
               "name": "viewport",
               "type": "float"
             },
@@ -219,10 +239,6 @@
             },
             {
               "name": "before",
-              "type": "float"
-            },
-            {
-              "name": "view",
               "type": "float"
             }
           ],

@@ -2,9 +2,18 @@
 @media (max-width: 900px) {
   .two { grid-template: "head" "side" "main" / minmax(0, 1fr); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tour { grid-template-columns: minmax(0, 1fr); }
+  /* Bản đồ dính phía trên, ảnh nằm ngay trong từng điểm dừng, như bản mẫu. */
+  .road-bar { height: 77px; }
+  .road-row { display: none; }
+  .tour { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
   .map-split { grid-template-columns: minmax(0, 1fr); }
-  .tour-view { position: static; }
+  .tour-view { order: -1; top: 77px; z-index: 4; height: 210px; flex-shrink: 0; }
+  .stop-photo { display: none; }
+  .road-stop { padding-left: 112px; }
+  .road-node { left: 55px; }
+  .road-stop-left { left: 16px; }
+  .road-photo { display: block; }
+  .road-traveller { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
   .summary { position: static; }
 }
 @media (max-width: 600px) {

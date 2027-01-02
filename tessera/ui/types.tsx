@@ -163,6 +163,7 @@ export type VJourney = {
   note: string;
   isShort: boolean;
   hasTrip: boolean;
+  tripId: int;
   back: string;
   front: string;
   bigTitle: string;
@@ -171,7 +172,15 @@ export type VJourney = {
 
 export type VRoute = {
   part: float;
-  shift: float;
+  at: int;
+  u: float;
+  walkX: string;
+  walkY: string;
+  mode: string;
+  sheetX: string;
+  sheetY: string;
+  sheetW: string;
+  sheetH: string;
   x: string;
   y: string;
   time: string;
@@ -216,6 +225,10 @@ export type VStopRow = {
   meta: string;
   photo: string;
   on: boolean;
+  air: boolean;
+  hours: float;
+  room: string;
+  seg: string;
 };
 
 export type VPlanView = {

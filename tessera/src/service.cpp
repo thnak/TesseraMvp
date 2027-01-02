@@ -121,7 +121,6 @@ void VoyageService::apply_path(const std::string& path) {
     leg_ = 0;
     scrolled_ = false;
     viewport_ = 0.0f;
-    shift_ = 0.0f;
     expense_error_.clear();
     confirm_delete_ = false;
     confirm_reset_ = false;

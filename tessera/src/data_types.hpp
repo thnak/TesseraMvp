@@ -27,6 +27,10 @@ struct Leg {
     std::string photo;
     /** Nét của chặng trên tờ bản đồ, theo % bề ngang và bề cao, để đặt người đi khi cuộn. */
     std::vector<std::array<float, 2>> track{};
+    /** Bề cao của tờ bản đồ ấy khi bề ngang là 2000, để tính khung nhìn. */
+    float sheet_height = 0.0f;
+    /** Tác giả của ảnh chặng, ghi dưới ảnh như bản mẫu. */
+    std::string author{};
 };
 
 struct Place {

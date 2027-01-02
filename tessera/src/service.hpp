@@ -51,8 +51,11 @@ class VoyageService {
     /** Bề cao đã đo của điểm dừng k trong danh sách đường đi. */
     void stop_size(int stop, float height);
     /** Cuộn trang Hành trình: tính chặng đang đi và phần đã vẽ, như WindingRoad của bản mẫu. */
-    void road_scrolled(float offset, float width, float viewport, float content, float before,
-                       float view);
+    void road_scrolled(float offset, float viewport, float content, float before);
+    /** Màn hình hẹp thì đường uốn gọn hơn. */
+    void road_layout(bool narrow);
+    /** Cỡ khung bản đồ hành trình, để phóng tới chặng đang đi. */
+    void map_size(float width, float height);
     /** Trang đang mở báo vị trí cuộn, để lần quay lại mở đúng chỗ cũ. */
     void page_scrolled(float offset);
     void set_date(int date);
@@ -177,7 +180,13 @@ class VoyageService {
     // Đường đi theo tay cuộn: phần đã vẽ của chặng, giờ trong chuyến, và số đo để cuộn tới điểm dừng.
     bool scrolled_ = false;
     float part_ = 0.0f;
-    float shift_ = 0.0f;
+    // Chặng đường đang đi trong danh sách và phần đã đi của nó (kể cả lúc nghỉ), để vẽ đường uốn.
+    int road_at_ = 0;
+    float road_u_ = 0.0f;
+    bool narrow_ = false;
+    float map_width_ = 0.0f, map_height_ = 0.0f;
+    std::vector<gen::VStopRow> rows_;
+    void shape_road();
     double hours_ = 0.0;
     float viewport_ = 0.0f, content_ = 0.0f, before_ = 0.0f;
     std::vector<float> stop_heights_;

@@ -47,7 +47,8 @@ tessera_add_component_library(voyage_core
     STYLESHEETS packages/tessera-ui/*.css ../assets/theme/themes.css ui/app.css ui/journey.css
                 ui/gen/maps.css ui/narrow.css
     SOURCES src/app.cpp src/domain.cpp src/state.cpp src/service.cpp src/view_explore.cpp
-            src/view_place.cpp src/view_journey.cpp src/view_trips.cpp
+            src/view_place.cpp src/view_journey.cpp src/view_road.cpp
+            src/view_trips.cpp
             src/script.cpp ${VOYAGE_COMPONENTS}
     LIBRARIES Tessera::app_window Tessera::harness_image Tessera::element_scene
               Tessera::appfw_core Tessera::appfw_shell Tessera::appfw_storage
