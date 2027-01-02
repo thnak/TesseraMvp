@@ -27,7 +27,8 @@ Pairs encode(const State& state) {
     Pairs out{{"month", std::to_string(state.month)},   {"budget", std::to_string(state.budget)},
               {"style", state.style},                  {"scheme", std::to_string(state.scheme)},
               {"saigon", state.saigon ? "1" : "0"},    {"next_id", std::to_string(state.next_id)},
-              {"trips", std::to_string(state.trips.size())}};
+              {"trips", std::to_string(state.trips.size())},
+              {"reminded", std::to_string(state.reminded)}};
     for (std::size_t i = 0; i < state.trips.size(); ++i) {
         const Trip& t = state.trips[i];
         const std::string at = "trip." + std::to_string(i) + ".";
@@ -62,6 +63,7 @@ State decode(const Pairs& pairs, int today) {
     }
     state.scheme = std::clamp(number(text("scheme"), 0), 0, 3);
     state.saigon = text("saigon") == "1";
+    state.reminded = number(text("reminded"), 0);
     state.next_id = std::max(1, number(text("next_id"), 1));
     const int count = std::clamp(number(text("trips"), 0), 0, 200);
     for (int i = 0; i < count; ++i) {

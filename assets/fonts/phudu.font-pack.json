@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "phudu",
+  "version": "1.0.0",
+  "license": "OFL-1.1",
+  "license_file": "OFL-Phudu.txt",
+  "fonts": [
+    { "file": "Phudu-ExtraBold.ttf", "family": "Phudu", "weight": 800, "style": "normal", "sha256": "4d1c8ad50baf488f1b90ec946cdcdbacc0936ed9e01412b07d251e9f42be342a", "bytes": 64372 }
+  ]
+}

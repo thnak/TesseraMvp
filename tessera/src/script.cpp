@@ -6,6 +6,7 @@
 #include "app.hpp"
 
 #include "tessera/app/capture_behaviors.hpp"
+#include "tessera/app/font_packs.hpp"
 #include "tessera/app/window.hpp"
 #include "tessera/harness/image_compare.hpp"
 #include "tessera/ui/scene/node.hpp"
@@ -142,12 +143,14 @@ int run_script(const Script& script, const tessera::ui::assets::AssetBundle& ima
     app.build(root);
     app.attach_scheduler(scheduler);
 
-    const std::vector<std::string> fonts = font_paths();
     tessera::app::CaptureOptions options;
     options.width = static_cast<std::uint32_t>(script.width);
     options.height = static_cast<std::uint32_t>(script.height);
-    options.font_path = fonts.front();
-    options.extra_font_paths.assign(fonts.begin() + 1, fonts.end());
+    const std::vector<std::string> packs = font_packs();
+    if (const auto added = tessera::app::add_font_packs(options, packs); !added) {
+        std::cerr << "voyage: " << added.error().message << "\n";
+        return 1;
+    }
     options.scheduler = &scheduler;
     tessera::app::capture_behaviors(options, app);
     options.image_assets = &images;

@@ -5,6 +5,7 @@
 // Không có cửa sổ, tệp hay đồng hồ: ngày hôm nay và việc ghi đĩa do nơi ghép ứng dụng đưa vào.
 #pragma once
 
+#include "reminder.hpp"
 #include "state.hpp"
 #include "voyage_types.hpp"
 
@@ -132,6 +133,8 @@ class VoyageService {
     // --- phía ứng dụng ------------------------------------------------------------------------
     [[nodiscard]] const State& state() const noexcept { return state_; }
     void load(State state);
+    /** Đưa lời nhắc chuyến sắp đi cho `post`; gửi được thì nhớ là hôm nay đã nhắc. */
+    void remind(const std::function<bool(const Reminder&)>& post);
     void set_on_change(std::function<void()> on_change) { on_change_ = std::move(on_change); }
     /** Tên theme trong voyage.theme.json cho trang đang mở. */
     [[nodiscard]] const std::string& theme() const noexcept { return theme_; }

@@ -1,0 +1,9 @@
+Tessera Voyage, bản portable
+
+Giải nén cả thư mục rồi chạy voyage (voyage.exe trên Windows). Đừng tách tệp chạy khỏi thư mục assets.
+Dữ liệu của bạn nằm trong thư mục voyage-data cạnh tệp chạy, nên hãy giải nén vào nơi ghi được.
+
+Yêu cầu: card đồ họa và trình điều khiển hỗ trợ Vulkan 1.3.
+
+Tên tác giả và giấy phép ảnh: trang "Số liệu lấy từ đâu" trong app. Giấy phép font: assets/fonts.
+Giấy phép phần mềm: licenses/.

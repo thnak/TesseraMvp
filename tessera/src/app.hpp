@@ -63,7 +63,8 @@ class Composition {
 [[nodiscard]] std::vector<std::string> stylesheet_paths();
 /** Đăng ký 15 theme của bản thiết kế (assets/theme/voyage.theme.json). */
 [[nodiscard]] bool register_themes(tessera::app::AppHost& host, std::string& error);
-[[nodiscard]] std::vector<std::string> font_paths();
+/** Các font-pack.json cho app::add_font_packs (V-08). */
+[[nodiscard]] std::vector<std::string> font_packs();
 [[nodiscard]] std::string read_text(const std::string& path);
 
 } // namespace voyage

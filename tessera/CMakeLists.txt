@@ -47,12 +47,19 @@ tessera_add_component_library(voyage_core
     STYLESHEETS packages/tessera-ui/*.css ../assets/theme/themes.css ui/app.css ui/journey.css
                 ui/gen/maps.css ui/narrow.css
     SOURCES src/app.cpp src/domain.cpp src/state.cpp src/service.cpp src/view_explore.cpp
-            src/view_place.cpp src/view_journey.cpp src/view_road.cpp
-            src/view_trips.cpp
-            src/script.cpp ${VOYAGE_COMPONENTS}
+            src/view_place.cpp src/view_journey.cpp src/view_road.cpp src/view_trips.cpp
+            src/script.cpp src/reminder.cpp src/notifier.cpp src/portable.cpp
+            ${VOYAGE_COMPONENTS}
     LIBRARIES Tessera::app_window Tessera::harness_image Tessera::element_scene
               Tessera::appfw_core Tessera::appfw_shell Tessera::appfw_storage
-              Tessera::appfw_navigation Tessera::behavior Tessera::scene Tessera::style)
+              Tessera::appfw_navigation Tessera::appfw_notification Tessera::behavior Tessera::scene
+              Tessera::style)
+# Thông báo hệ thống (V-21): mỗi nền một backend.
+if (WIN32)
+    target_link_libraries(voyage_core PUBLIC Tessera::appfw_notification_win32)
+elseif (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_link_libraries(voyage_core PUBLIC Tessera::appfw_notification_freedesktop)
+endif ()
 target_include_directories(voyage_core PUBLIC src src/components gen)
 
 add_executable(voyage src/main.cpp)
@@ -65,6 +72,8 @@ target_link_options(voyage PRIVATE "$<$<CXX_COMPILER_ID:MSVC>:/DEBUG;/OPT:REF;/O
 if (COMMAND tessera_add_dev_app)
     tessera_add_dev_app(voyage_dev APP voyage_core SOURCES dev/dev_app.cpp)
 endif ()
+
+include(cmake/package.cmake)
 
 option(VOYAGE_BUILD_TESTS "Build kiểm thử" ON)
 if (VOYAGE_BUILD_TESTS AND TARGET tessera_testing AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tests/CMakeLists.txt)
