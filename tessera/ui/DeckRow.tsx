@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 import { VDeck } from "./types";
-import { useService, useObservable, useState, useRef, useElementSize, ScrollEvent } from "tessera";
+import { useService, useObservable, useState, useRef, useElementSize, ScrollEvent, PointerEvent, ClickEvent } from "tessera";
 import { Fan } from "./Fan";
 
 export function DeckRow() {
@@ -9,10 +9,29 @@ export function DeckRow() {
   const strip = useRef<View>(null);
   const size = useElementSize(strip);
   const [x, setX] = useState(0.0);
+  // Giữ chuột trên thẻ rồi kéo để cuộn hàng; cảm ứng và bút đã được engine cuộn sẵn.
+  const [held, setHeld] = useState(false);
+  const [lastX, setLastX] = useState(0.0);
+  const [travel, setTravel] = useState(0.0);
   // Đệm hai đầu để thẻ đầu và thẻ cuối đứng được giữa hàng.
   const pad = size.width > 260.0 ? (size.width - 260.0) * 0.5 : 0.0;
   return (
-    <Scroll ref={strip} axis="x" className="deck" onScroll={(e: ScrollEvent) => setX(e.offsetX)}>
+    <Scroll
+      ref={strip}
+      axis="x"
+      className="deck"
+      onScroll={(e: ScrollEvent) => setX(e.offsetX)}
+      onPointerDown={(e: PointerEvent) => { setHeld(e.pointerType === "mouse" && e.button === 0); setLastX(e.x); setTravel(0.0); }}
+      onPointerUp={() => setHeld(false)}
+      onPointerCancel={() => setHeld(false)}
+      onPointerMove={(e: PointerEvent) => {
+        if (held) {
+          strip.scrollBy(lastX - e.x, 0);
+          setTravel(travel + Math.max(e.x - lastX, lastX - e.x));
+          setLastX(e.x);
+        }
+      }}
+    >
       <View className="deck-row" style={{ paddingLeft: pad, paddingRight: pad }}>
         {deck.map((d) => (
           <Fan key={d.k} k={d.k} x={x} width={size.width}>
@@ -33,7 +52,7 @@ export function DeckRow() {
             <Text className="deck-name">{d.name}</Text>
             <Text>{d.text}</Text>
             <Text className="small muted">{d.dayText}</Text>
-            {d.hasDay && <View role="button" tabIndex={0} aria-label={`Xem trên đường đi: ${d.name}`} className="link" onClick={() => voyage.select_day(d.day)}><Text>Xem trên đường đi</Text></View>}
+            {d.hasDay && <View role="button" tabIndex={0} aria-label={`Xem trên đường đi: ${d.name}`} className="link" onClick={(e: ClickEvent) => { if (e.pointerType !== "mouse" || travel < 6.0) voyage.select_day(d.day); }}><Text>Xem trên đường đi</Text></View>}
           </View>
           </Fan>
         ))}
