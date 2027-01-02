@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 //
-// Chạy đúng ứng dụng (Composition + App sinh từ TSX) bằng TestApp: mở từng trang và đọc scene.
-// Chạy từ thư mục tessera/.
+// Chạy đúng ứng dụng bằng TestApp: mở từng trang và đọc scene.
 
 #include "voyage_fixture.hpp"
 

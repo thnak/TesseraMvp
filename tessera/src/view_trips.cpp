@@ -76,6 +76,7 @@ void VoyageService::build_plan(const data::Place& place) {
     v.peopleMin = draft_.people <= 1;
     v.peopleMax = draft_.people >= 9;
     v.tname = place.title;
+    v.vt = "scene-" + place.id;
     fill_scene(v, place, state_.scheme != 3);
     plan_view_.set(std::move(v));
 
@@ -91,10 +92,10 @@ void VoyageService::build_plan(const data::Place& place) {
     homes_.set(chips({"Hà Nội", "TP.HCM"}, draft_.saigon ? 1 : 0));
 
     const std::pair<std::string, std::pair<std::string, int>> rows[] = {
-        {"Đi lại khứ hồi", {place.travel, cost.transport}},
+        {"Đi lại khứ hồi", {sentence(place.travel), cost.transport}},
         {"Chỗ ở", {std::to_string(draft_.days - 1) + " đêm, phòng đôi chia hai", cost.lodging}},
         {"Ăn uống", {std::to_string(draft_.days) + " ngày", cost.food}},
-        {"Đi lại tại chỗ và vé tham quan", {place.local_note, cost.local}},
+        {"Đi lại tại chỗ và vé tham quan", {sentence(place.local_note), cost.local}},
         {"Tổng cho " + std::to_string(draft_.people) + " người", {"", cost.total}},
     };
     std::vector<gen::VCostRow> costs;

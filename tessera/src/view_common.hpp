@@ -7,6 +7,7 @@
 #include "voyage_types.hpp"
 
 #include <string>
+#include <string_view>
 
 namespace voyage {
 
@@ -41,6 +42,16 @@ void fill_scene(Record& out, const data::Place& place, bool photos) {
     out.back = photos ? "assets/photos/" + place.id + "-back.webp" : "";
     out.front = photos ? "assets/photos/" + place.id + "-front.webp" : "";
     out.tcls = "scene-title t-" + place.id;
+}
+
+/** Viết hoa chữ đầu, thay cho `.sentence::first-letter` của bản mẫu; dữ liệu chỉ mở đầu bằng ASCII hoặc "đ". */
+inline std::string sentence(std::string text) {
+    if (text.starts_with("đ")) {
+        text.replace(0, std::string_view("đ").size(), "Đ");
+    } else if (!text.empty() && text.front() >= 'a' && text.front() <= 'z') {
+        text.front() = static_cast<char>(text.front() - 'a' + 'A');
+    }
+    return text;
 }
 
 inline std::string home_name(bool saigon) { return saigon ? "TP.HCM" : "Hà Nội"; }

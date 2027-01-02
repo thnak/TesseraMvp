@@ -262,6 +262,7 @@ export type VPlanView = {
   front: string;
   tname: string;
   tcls: string;
+  vt: string;
 };
 
 export type VTripRow = {

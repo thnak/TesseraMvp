@@ -2,6 +2,9 @@
 /* Chuyển từ src/styles của bản mẫu. Màu và kích thước đến từ assets/theme. */
 .app { display: flex; flex-direction: column; width: 100%; height: 100%; font-size: var(--font-size-body); line-height: var(--line-height-body); color: var(--on-surface); background: var(--surface); }
 * { box-sizing: border-box; }
+:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+/* Trang địa danh khai lại token theo nơi, nên chữ và nền phải lấy lại giá trị ở đây. */
+.themed { color: var(--on-surface); background: var(--surface); }
 .page-host { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .scroll { flex: 1; min-height: 0; width: 100%; }
 /* Phudu cho những chỗ mà bản mẫu dùng --font-display; còn lại là IBM Plex Sans (họ của font nạp đầu tiên). */
@@ -36,6 +39,13 @@
 .choice:hover { background: var(--surface-hover); }
 .choice-on, .choice-on:hover { border-color: var(--accent); color: var(--on-accent); background: var(--accent); font-weight: 600; }
 .choice-note { font-size: var(--font-size-label); line-height: var(--line-height-label); }
+/* Lựa chọn có ghi chú: thẻ cao, chia đều hàng, canh trái. */
+.choice-tall { flex: 1 1 200px; min-width: 0; align-items: flex-start; justify-content: flex-start; gap: 4px; padding: 12px 16px; }
+.choice-on .choice-note { font-weight: 400; }
+.field { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.field-wide { align-items: stretch; }
+.field-wide .tsel-trigger { width: 100%; justify-content: space-between; }
+.summary .ttf-label { font-size: var(--font-size-body); line-height: var(--line-height-body); font-weight: 600; }
 .btn { display: flex; align-items: center; justify-content: center; align-self: flex-start; min-width: 40px; min-height: 40px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); font-weight: 600; background: var(--surface); cursor: pointer; }
 .btn:hover { background: var(--surface-hover); }
 .btn-primary, .btn-primary:hover { border-color: var(--accent); color: var(--on-accent); background: var(--accent); }
@@ -50,6 +60,10 @@
 
 /* Đổi theme (sáng, tối, theo địa điểm) thì màu chuyển mượt. */
 * { transition: color 300ms, background-color 300ms, border-color 300ms; }
+
+/* Tương phản cao: thêm viền cho các khối nền nhạt. */
+.theme-high-contrast .ask, .theme-high-contrast .summary, .theme-high-contrast .empty,
+.theme-high-contrast .note, .theme-high-contrast .map { border: 1px solid var(--border-strong); }
 
 /* Cảnh ba lớp: ảnh, tên địa danh, rồi chính ảnh đã bỏ trời. */
 .scene { position: relative; overflow: hidden; width: 100%; flex-shrink: 0; container-type: inline-size; background: var(--place-sky-bottom); }
@@ -72,6 +86,9 @@
 .scene-banner .scene-title.t-patagonia { font-size: min(180px, 9.5cqw); }
 .scene-slim { height: clamp(150px, 20vw, 260px); }
 .scene-slim .scene-title { font-size: min(130px, 9cqw); }
+/* Tương phản cao không có ảnh: cảnh thu lại còn một dải tiêu đề có viền. Đặt sau các cỡ ở trên. */
+.theme-high-contrast .scene { height: auto; aspect-ratio: auto; border: 1px solid var(--border-strong); }
+.theme-high-contrast .scene .scene-title { position: static; margin-top: 0; padding: 0.2em; font-size: min(72px, 14cqw); }
 
 .verdict { align-self: flex-start; padding: 2px 8px; border-radius: var(--radius-sm); font-weight: 600; }
 .verdict-best { color: var(--on-best); background: var(--best); }
@@ -88,6 +105,7 @@
 .strip-now { color: var(--surface); background: var(--on-surface); }
 .legend { display: flex; flex-wrap: wrap; gap: 16px; }
 .legend-item { display: flex; align-items: flex-end; gap: 8px; }
+.legend-bar { width: 18px; }
 
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; }
 /* TESSERA-GAP V-38: tên lớp CSS và tên thành phần của thư viện là toàn cục (.card, CalendarRow, Stepper
@@ -121,10 +139,15 @@
 .cost-row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--border); }
 .cost-what { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .cost-value { white-space: nowrap; }
+/* Hàng cuối là tổng, như tfoot của bản mẫu. */
+.cost-row:last-child { font-weight: 700; border-bottom: 0; }
 .weather, .price { display: flex; gap: 4px; align-items: flex-end; }
 .weather-col { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; font-size: var(--font-size-label); line-height: var(--line-height-label); }
 .weather-now { background: var(--surface-raised); }
 .weather-plot { display: flex; flex-direction: column; align-items: center; height: 190px; }
+.weather-heads { display: flex; flex-direction: column; flex-shrink: 0; width: 76px; font-size: var(--font-size-label); line-height: var(--line-height-label); }
+.weather-heads .weather-wet { text-align: left; }
+.weather-head-temp { display: flex; align-items: center; height: 190px; }
 .weather-gap { width: 1px; flex-shrink: 0; }
 .weather-bar { width: 12px; flex-shrink: 0; border-radius: 6px; background: var(--border-strong); }
 .weather-now .weather-bar { background: var(--accent); }

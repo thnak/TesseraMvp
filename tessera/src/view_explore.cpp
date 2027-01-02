@@ -90,7 +90,7 @@ void VoyageService::build_explore() {
         card.reason = reason_of(*p, season);
         card.price = "Khoảng " + short_vnd(price(*p)) + " mỗi người, " + std::to_string(p->days) +
                      " ngày";
-        card.travel = p->travel;
+        card.travel = sentence(p->travel);
         card.title = p->title;
         card.month = month;
         fill_scene(card, *p, photos);

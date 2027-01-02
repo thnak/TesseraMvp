@@ -164,6 +164,11 @@ void VoyageService::update_theme() {
                         : place != nullptr       ? "voyage-" + place->id + "-" + look()
                                                  : "voyage-" + look();
     root_class_.set("theme-" + look() + (dark() ? " app-dark" : ""));
+    // .theme-* trên gốc app khai lại mọi token, nên theme theo nơi của engine bị che; trang phải tự
+    // mang lớp của nơi. Rời trang địa danh thì giữ nguyên, để trang đang mờ đi không đổi màu.
+    if (place != nullptr) {
+        place_look_.set("themed place-" + place->id + "-" + look());
+    }
     if (theme != theme_) {
         theme_ = std::move(theme);
         if (on_theme_) {
@@ -183,6 +188,7 @@ void VoyageService::refresh() {
     static constexpr const char* kPages[] = {"explore", "destination", "journey", "plan", "trips",
                                              "trip",    "settings",    "about",   "missing"};
     update_theme();
+    in_trips_.set(path_.starts_with("/trips"));
     page_.set(kPages[static_cast<int>(page_kind_)]);
     const int count = static_cast<int>(state_.trips.size());
     trips_count_.set(count);

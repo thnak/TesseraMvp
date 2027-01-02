@@ -85,6 +85,10 @@ class VoyageService {
     // --- observable ---------------------------------------------------------------------------
     [[nodiscard]] tessera::appfw::Observable<std::string>& page() noexcept { return page_; }
     [[nodiscard]] tessera::appfw::Observable<std::string>& root_class() noexcept { return root_class_; }
+    /** Lớp màu riêng của nơi đang xem, đặt trên trang như `themed place-x` của bản mẫu. */
+    [[nodiscard]] tessera::appfw::Observable<std::string>& place_look() noexcept { return place_look_; }
+    /** Đang ở đâu đó dưới /trips (kể cả sửa chuyến và hành trình của chuyến). */
+    [[nodiscard]] tessera::appfw::Observable<bool>& in_trips() noexcept { return in_trips_; }
     [[nodiscard]] tessera::appfw::Observable<int>& trips_count() noexcept { return trips_count_; }
     [[nodiscard]] tessera::appfw::Observable<std::string>& trips_label() noexcept { return trips_label_; }
     [[nodiscard]] tessera::appfw::Observable<gen::VExploreInfo>& explore() noexcept { return explore_; }
@@ -202,6 +206,8 @@ class VoyageService {
 
     tessera::appfw::Observable<std::string> page_;
     tessera::appfw::Observable<std::string> root_class_;
+    tessera::appfw::Observable<std::string> place_look_;
+    tessera::appfw::Observable<bool> in_trips_;
     tessera::appfw::Observable<int> trips_count_;
     tessera::appfw::Observable<std::string> trips_label_;
     tessera::appfw::Observable<gen::VExploreInfo> explore_;

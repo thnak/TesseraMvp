@@ -105,7 +105,9 @@ inline Node* with_prefix(Node& node, std::string_view prefix) {
 }
 
 inline Node* with_class(Node& node, std::string_view name) {
-    if (node.class_name() == name) {
+    // Trang địa danh thêm lớp màu sau "scroll", nên so cả phần đầu.
+    const std::string_view cls = node.class_name();
+    if (cls == name || (cls.starts_with(name) && cls.substr(name.size()).starts_with(" themed"))) {
         return &node;
     }
     for (const auto& child : node.children()) {
