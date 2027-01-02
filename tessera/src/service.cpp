@@ -394,9 +394,11 @@ void VoyageService::cancel_delete() {
     refresh();
 }
 void VoyageService::delete_trip() {
-    std::erase_if(state_.trips, [this](const Trip& t) { return t.id == trip_id_; });
+    // Close the dialog while the page can still be rebuilt: after the erase there is no trip to
+    // build it from, and the dialog would stay open.
     confirm_delete_ = false;
     refresh();
+    std::erase_if(state_.trips, [this](const Trip& t) { return t.id == trip_id_; });
     if (on_change_) {
         on_change_();
     }

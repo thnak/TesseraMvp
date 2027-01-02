@@ -79,6 +79,18 @@ Node* labelled(Node& node, std::string_view label) {
     return nullptr;
 }
 
+Node* with_role(Node& node, std::string_view role) {
+    if (node.role() == role && node.rendered()) {
+        return &node;
+    }
+    for (const auto& child : node.children()) {
+        if (Node* found = with_role(*child, role)) {
+            return found;
+        }
+    }
+    return nullptr;
+}
+
 class VoyageApp final : public testing::TestApp {
   public:
     explicit VoyageApp(float height = 4000.0f) : testing::TestApp(config(height)) {
@@ -112,11 +124,14 @@ class VoyageApp final : public testing::TestApp {
     void press(std::string_view label) {
         Node* node = labelled(root(), label);
         testing::expect(node != nullptr, "a button named " + std::string(label) + " exists");
-        if (node == nullptr) {
-            return;
+        if (node != nullptr) {
+            click(*node);
         }
+    }
+
+    void click(Node& node) {
         // Đưa nút vào khung nhìn trước khi bấm ở giữa nút.
-        const auto bounds = node->world_bounds();
+        const auto bounds = node.world_bounds();
         for (const auto type : {tessera::ui::InputEventType::PointerMove,
                                 tessera::ui::InputEventType::PointerDown,
                                 tessera::ui::InputEventType::PointerUp}) {
@@ -127,7 +142,7 @@ class VoyageApp final : public testing::TestApp {
             event.pointer_kind = tessera::ui::PointerKind::Mouse;
             event.button = tessera::ui::PointerButton::Left;
             event.is_primary = true;
-            testing::expect(bounds.y >= 0.0f && event.y < 4000.0f, std::string(label) + " is on screen");
+            testing::expect(bounds.y >= 0.0f && event.y < 4000.0f, "the button is on screen");
             send(event);
         }
         frame();
@@ -206,9 +221,20 @@ void test_delete_the_open_trip() {
     app.frame();
     app.service().ask_delete();
     app.frame();
-    app.service().delete_trip();
-    app.frame();
+    Node* dialog = with_role(app.root(), "alertdialog");
+    testing::expect(dialog != nullptr, "the confirm dialog opens");
+    if (dialog == nullptr) {
+        return;
+    }
+    // The dialog's own button, not the page link of the same name.
+    Node* confirm = labelled(*dialog, "Xóa chuyến đi");
+    testing::expect(confirm != nullptr, "the dialog has a confirm button");
+    if (confirm == nullptr) {
+        return;
+    }
+    app.click(*confirm);
     testing::expect(app.service().state().trips.empty(), "the trip is gone");
+    testing::expect(with_role(app.root(), "alertdialog") == nullptr, "the dialog closes");
 }
 
 void test_every_page_builds() {
