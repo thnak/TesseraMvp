@@ -28,7 +28,7 @@ export function Trips() {
         {v.hasNext && <Text className="h2">Chuyến gần nhất</Text>}
         {v.hasNext && (
           <View role="button" tabIndex={0} aria-label={v.name} className="trip-next" onClick={() => voyage.open_trip(v.nextId)}>
-            <View className="trip-next-scene"><Scene scroll={0.0} depth={0} cls={v.look} back={v.back} front={v.front} title={v.title} tcls={v.tcls} vt="" /></View>
+            <View className="trip-next-scene"><Scene scroll={0.0} depth={0} cls={v.look} back={v.back} front={v.front} title={v.title} tcls={v.tcls} vt={v.vt} /></View>
             <View className="trip-next-text">
               <Text className="kpi">{v.status}</Text>
               <Text className="strong">{v.name}</Text>

@@ -273,9 +273,15 @@ export type VTripsView = {
   title: string;
   tcls: string;
   look: string;
+  vt: string;
 };
 
 export type VTripView = {
+  back: string;
+  front: string;
+  title: string;
+  tcls: string;
+  vt: string;
   id: int;
   name: string;
   status: string;

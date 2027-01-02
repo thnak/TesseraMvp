@@ -148,6 +148,7 @@ void VoyageService::build_trips() {
         v.look = "scene scene-card place-" + place->id + "-" + look() +
                  (dark() ? " scene-dark" : "");
         fill_scene(v, *place, state_.scheme != 3);
+        v.vt = "scene-" + place->id;
     }
     v.hasLater = !later.empty();
     v.hasPast = !past.empty();
@@ -171,6 +172,9 @@ void VoyageService::build_trip(const data::Place& place) {
 
     gen::VTripView v;
     v.id = trip.id;
+    fill_scene(v, place, state_.scheme != 3);
+    v.title = place.title;
+    v.vt = "scene-" + place.id;
     v.name = place.full_name;
     v.status = trip_status(trip, today_);
     std::string level = data::kLevels[static_cast<std::size_t>(trip.level)].name;

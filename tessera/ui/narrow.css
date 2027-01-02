@@ -5,6 +5,7 @@
   .tour { grid-template-columns: minmax(0, 1fr); }
   .map-split { grid-template-columns: minmax(0, 1fr); }
   .tour-view { position: static; }
+  .summary { position: static; }
 }
 @media (max-width: 600px) {
   .page { padding: 24px 16px 48px; }

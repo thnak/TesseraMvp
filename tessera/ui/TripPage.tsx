@@ -8,6 +8,7 @@ import { PackRow } from "./PackRow";
 import { AlertDialog } from "tessera-ui/AlertDialog";
 import { Stages } from "./Stages";
 import { Btn } from "./Btn";
+import { Scene } from "./Scene";
 
 export function TripPage() {
   const voyage = useService<VoyageService>();
@@ -24,6 +25,7 @@ export function TripPage() {
   return (
     <Scroll ref={scroller} className="scroll" onScroll={(e: ScrollEvent) => voyage.page_scrolled(e.offsetY)}>
       <View className="column">
+      <Scene scroll={0.0} depth={0} cls="scene scene-slim" back={v.back} front={v.front} title={v.title} tcls={v.tcls} vt={v.vt} />
       <View className="page two">
         <View className="two-head">
           <Text className="kpi">{v.status}</Text>

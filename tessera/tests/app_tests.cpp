@@ -360,6 +360,30 @@ void test_page_position_follows_history() {
     testing::expect(scroller()->scroll_y() == 0.0f, "the same place opened again starts at the top");
 }
 
+// The prototype's saved trip page: the place's scene on top, the money panel pinned while scrolling.
+void test_trip_page_keeps_money_in_view() {
+    VoyageApp app(800.0f);
+    app.build();
+    app.service().set_month(10);
+    app.service().plan("ha-giang");
+    app.frame();
+    app.service().save_trip();
+    app.frame();
+    app.service().open_trip(app.service().state().trips.front().id);
+    app.frame();
+    Node* scroller = with_class(app.root(), "scroll");
+    Node* money = with_class(app.root(), "two-side summary");
+    testing::expect(scroller != nullptr && money != nullptr, "the trip page has a money panel");
+    testing::expect(with_class(app.root(), "scene scene-slim") != nullptr, "the scene is on top");
+    if (scroller == nullptr || money == nullptr) {
+        return;
+    }
+    tessera::ui::scroll_to(*scroller, 0.0f, 500.0f);
+    app.frame();
+    testing::expect(money->world_bounds().y == scroller->world_bounds().y + 24.0f,
+                    "the money panel stays below the nav bar");
+}
+
 void test_every_page_builds() {
     VoyageApp app;
     app.build();
@@ -456,6 +480,7 @@ int main() {
     test_every_page_builds();
     test_delete_the_open_trip();
     test_page_position_follows_history();
+    test_trip_page_keeps_money_in_view();
     test_deck_drags_with_the_mouse();
     test_list_callbacks_reach_the_service();
     return testing::g_failures == 0 ? 0 : 1;
