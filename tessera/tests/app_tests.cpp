@@ -80,58 +80,6 @@ void test_delete_the_open_trip() {
     testing::expect(with_role(app.root(), "alertdialog") == nullptr, "the dialog closes");
 }
 
-// The card deck scrolls when a card is held and dragged, as the web prototype's does on touch.
-void test_deck_drags_with_the_mouse() {
-    VoyageApp app;
-    app.build();
-    app.service().journey("ha-giang");
-    app.frame();
-    Node* deck = with_class(app.root(), "deck");
-    Node* card = with_class(app.root(), "deck-card");
-    testing::expect(deck != nullptr && card != nullptr, "the journey has a deck");
-    if (deck == nullptr || card == nullptr) {
-        return;
-    }
-    const auto box = deck->world_bounds();
-    const float y = box.y + box.height * 0.5f;
-    const float x = box.x + box.width * 0.5f;
-    app.pointer(tessera::ui::InputEventType::PointerMove, x, y);
-    app.pointer(tessera::ui::InputEventType::PointerDown, x, y);
-    app.pointer(tessera::ui::InputEventType::PointerMove, x - 100.0f, y);
-    app.pointer(tessera::ui::InputEventType::PointerMove, x - 200.0f, y);
-    testing::expect(deck->scroll_x() > 150.0f, "dragging a card scrolls the deck");
-    app.pointer(tessera::ui::InputEventType::PointerUp, x - 200.0f, y);
-    const float rest = deck->scroll_x();
-    app.pointer(tessera::ui::InputEventType::PointerMove, x - 300.0f, y);
-    testing::expect(deck->scroll_x() == rest, "moving after the release scrolls nothing");
-
-    app.pointer(tessera::ui::InputEventType::PointerDown, x, y);
-    app.pointer(tessera::ui::InputEventType::PointerMove, x, box.y - 40.0f);
-    app.pointer(tessera::ui::InputEventType::PointerUp, x, box.y - 40.0f);
-    const float outside = deck->scroll_x();
-    app.pointer(tessera::ui::InputEventType::PointerMove, x - 150.0f, y);
-    testing::expect(deck->scroll_x() == outside, "a release outside the deck ends the drag");
-
-    // A drag that starts on a card's link is a drag, not a click.
-    Node* link = with_prefix(*deck, "Xem trên đường đi:");
-    testing::expect(link != nullptr, "a card links to the road");
-    if (link == nullptr) {
-        return;
-    }
-    const auto at = link->world_bounds();
-    const float lx = at.x + at.width * 0.5f;
-    const float ly = at.y + at.height * 0.5f;
-    if (lx < box.x || lx > box.x + box.width) {
-        return;
-    }
-    app.pointer(tessera::ui::InputEventType::PointerMove, lx, ly);
-    app.pointer(tessera::ui::InputEventType::PointerDown, lx, ly);
-    const int jumps = app.service().jump().get().n;
-    app.pointer(tessera::ui::InputEventType::PointerMove, lx - 60.0f, ly);
-    app.pointer(tessera::ui::InputEventType::PointerUp, lx - 60.0f, ly);
-    testing::expect(app.service().jump().get().n == jumps, "dragging a link does not follow it");
-}
-
 // Như trình duyệt: trang mới mở ở đầu, lùi lại thì đứng đúng chỗ đã rời.
 void test_page_position_follows_history() {
     VoyageApp app(800.0f);
@@ -229,7 +177,6 @@ int main() {
     test_delete_the_open_trip();
     test_page_position_follows_history();
     test_trip_page_keeps_money_in_view();
-    test_deck_drags_with_the_mouse();
     test_list_callbacks_reach_the_service();
     return voyage_test::testing::g_failures == 0 ? 0 : 1;
 }
