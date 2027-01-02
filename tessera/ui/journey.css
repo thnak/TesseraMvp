@@ -1,21 +1,35 @@
 /* SPDX-License-Identifier: MIT */
-.road-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; }
-.tour { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; row-gap: 24px; align-items: start; }
 .journey-head { display: flex; flex-direction: column; flex-shrink: 0; }
 .page.page-head { padding-bottom: 0; }
-.page.page-tail { padding-top: 0; }
-.road { display: flex; flex-direction: column; }
-.road-stop { display: flex; flex-direction: column; gap: 4px; padding: 16px 0 16px 20px; border-inline-start: 4px solid var(--border); }
-.road-on { border-inline-start-color: var(--accent); background: var(--surface-raised); }
+.page.page-tail { max-width: 1560px; padding-top: 0; }
+/* Thanh chọn ngày dính đỉnh khung cuộn (thanh điều hướng nằm ngoài khung), cột ảnh và bản đồ dính
+   ngay dưới nó. Bề cao thanh cố định vì service cộng nó vào vị trí của danh sách (JourneyPage). */
+.tour-section { display: flex; flex-direction: column; flex-shrink: 0; }
+.road-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 16px; row-gap: 4px; height: 65px; flex-shrink: 0; border-bottom: 1px solid var(--border); background: var(--surface); }
+.tour { display: grid; grid-template-columns: minmax(400px, 4fr) 6fr; column-gap: 40px; align-items: start; }
+.tour-view { position: sticky; top: 85px; display: flex; flex-direction: column; gap: 16px; height: calc(100svh - 161px); }
+.stop-photo { display: flex; flex-direction: column; flex: 3; min-height: 0; gap: 4px; }
+.tour-map { display: flex; flex-direction: column; flex: 2; min-height: 0; }
+/* Lớp nét đường cao hơn hàng của nó; cắt ở đáy danh sách để trang không dài thêm. */
+.road { position: relative; display: flex; flex-direction: column; overflow: hidden; }
+.road-stop { position: relative; display: flex; flex-direction: column; flex-shrink: 0; padding: 8px 0 40px 202px; }
+.road-line { position: absolute; top: 0; left: 0; width: 200px; height: 1200px; pointer-events: none; }
+.road-base { color: var(--place-far); }
+.road-air { color: var(--on-surface-muted); }
+.road-done { color: var(--accent); }
+.road-dash { color: var(--surface); }
+.road-node { position: absolute; top: 12px; left: 145px; width: 28px; height: 28px; z-index: 1; border: 6px solid var(--place-far); border-radius: 14px; background: var(--surface); }
+.road-stop-left { left: 16px; }
+.road-passed { border-color: var(--accent); }
+.road-body { display: flex; flex-direction: column; gap: 4px; max-width: 360px; }
+.road-traveller { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; margin: -25px 0 0 -25px; border: 4px solid var(--surface); border-radius: 25px; color: var(--on-best); background: var(--best); pointer-events: none; }
 .road-day { font-weight: 600; color: var(--on-accent-subtle); }
 .road-title { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 34px; }
 .deck-name { font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 26px; }
 .stop-name { font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 3vw, 44px); line-height: 1.15; }
 .road-place { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-.road-photo { width: 100%; max-width: 420px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-lg); }
-.tour-view { display: flex; flex-direction: column; gap: 16px; }
-.stop-photo { display: flex; flex-direction: column; gap: 4px; }
-.stop-image { width: 100%; aspect-ratio: 16 / 10; max-height: 30vh; object-fit: cover; border-radius: var(--radius-lg); }
+.road-photo { display: none; width: 100%; max-width: 420px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-md); }
+.stop-image { width: 100%; flex: 1; min-height: 0; object-fit: cover; border-radius: var(--radius-lg); }
 .mode-icon { width: 22px; height: 22px; flex-shrink: 0; }
 .deck { width: 100%; height: 500px; flex-shrink: 0; cursor: grab; user-select: none; }
 .deck-row { display: flex; gap: 16px; padding-top: 28px; }
@@ -24,9 +38,10 @@
 .deck-photo { width: 100%; height: 160px; flex-shrink: 0; object-fit: cover; border-radius: var(--radius-md); }
 .deck-blank { background: var(--surface-sunken); }
 
-.journey-map { display: flex; flex-direction: column; gap: 4px; }
-.sheet { position: relative; width: 100%; overflow: hidden; border-radius: var(--radius-lg); background: var(--map-water); }
-.sheet-image, .map-way-layer, .map-done-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.journey-map { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--map-water); }
+.sheet { position: absolute; }
+.sheet-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.map-way-layer, .map-done-layer { position: absolute; }
 .map-layer { width: 100%; height: 100%; }
 .map-way-layer { color: var(--on-surface-muted); }
 .map-done-layer { color: var(--accent); }
@@ -35,9 +50,8 @@
 .pin-dot { width: 12px; height: 12px; margin: 12px; border-radius: 6px; background: var(--on-surface); }
 .traveller { position: absolute; display: flex; flex-direction: column; align-items: center; width: 160px; margin: -40px 0 0 -80px; }
 .traveller-badge { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 18px; color: var(--on-accent); background: var(--accent); }
-.traveller-name { padding: 0 8px; border-radius: var(--radius-sm); font-weight: 600; background: var(--surface); }
-.map-credit { font-size: var(--font-size-label); line-height: var(--line-height-label); color: var(--on-surface-muted); }
-
+.traveller-name { padding: 0 8px; border-radius: var(--radius-sm); font-weight: 600; white-space: nowrap; background: var(--surface); }
+.map-credit { position: absolute; right: 0; bottom: 0; padding: 0 6px; background: var(--surface); font-size: 11px; line-height: 16px; color: var(--on-surface-muted); }
 /* Bản đồ thế giới */
 .map { position: relative; width: 100%; overflow: hidden; border-radius: var(--radius-lg); background: var(--map-water); }
 .map-stage { position: relative; width: 100%; aspect-ratio: 360 / 138; }

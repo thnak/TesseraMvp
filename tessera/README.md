@@ -68,4 +68,4 @@ Những chỗ phải làm tạm được đánh dấu `TESSERA-GAP V-xx`, xem [d
 
 ## Khác bản mẫu
 
-Hiệu ứng theo cuộn mới có ở ảnh đầu trang; bộ thẻ xòe theo tay cuộn ngang nhưng các thẻ không chồng lên nhau. Đường đi trên bản đồ vẽ theo tay cuộn, nhưng danh sách điểm dừng chưa có con đường uốn lượn, bản đồ không phóng theo chặng, và thanh chọn ngày không bám đỉnh trang (V-44).
+Hiệu ứng theo cuộn mới có ở ảnh đầu trang; bộ thẻ xòe theo tay cuộn ngang nhưng các thẻ không chồng lên nhau. Trang Hành trình có đường uốn lượn, người đi, thanh chọn ngày và cột ảnh, bản đồ dính như bản mẫu. Còn khác: bản đồ nhảy tới chặng mới thay vì phóng, trượt dần; ảnh lớn đổi ngay, không trượt dọc và không có chấm chỉ vị trí; ghim ảnh không phóng to ở nơi đang tới và không thu thành chấm khi chật; đường uốn nhảy theo tay cuộn, không trễ nhẹ; chữ điểm dừng không trượt vào khi cuộn tới; màn hình hẹp vẫn giữ lề hai bên bản đồ.

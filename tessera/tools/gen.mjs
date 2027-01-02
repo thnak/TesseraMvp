@@ -29,6 +29,29 @@ function put(path, text) {
   if (existsSync(full) && readFileSync(full, "utf8") === text) return;
   writeFileSync(full, text);
 }
+/** Các điểm của một nét trên tờ: đường thật giữ nguyên, cung (bay, thuyền) lấy 24 đoạn. */
+function trackOf(part) {
+  if (part.real) return part.points;
+  const [c, b] = part.d.split("Q")[1].trim().split(/\s+/).reduce((out, n, i) => (out[i >> 1].push(Number(n)), out), [[], []]);
+  return Array.from({ length: 25 }, (_, i) => {
+    const t = i / 24;
+    return part.a.map((a, k) => (1 - t) ** 2 * a + 2 * (1 - t) * t * c[k] + t * t * b[k]);
+  });
+}
+
+/**
+ * Một nét đường là một lớp chỉ to bằng khung bao của nó: tờ được phóng tới cả nghìn điểm ảnh, nên lớp
+ * phủ cả tờ sẽ tốn một ảnh dựng cỡ tờ cho mỗi chặng.
+ */
+function wayLayer(cls, part, height, attrs) {
+  const points = trackOf(part), pad = 16;
+  const xs = points.map((q) => q[0]), ys = points.map((q) => q[1]);
+  const x = Math.floor(Math.min(...xs)) - pad, y = Math.floor(Math.min(...ys)) - pad;
+  const w = Math.ceil(Math.max(...xs)) + pad - x, h = Math.ceil(Math.max(...ys)) + pad - y;
+  const box = `left: "${pc(x, SHEET_WIDTH)}", top: "${pc(y, height)}", width: "${pc(w, SHEET_WIDTH)}", height: "${pc(h, height)}"`;
+  return `<View className="${cls}" style={{ ${box} }}><svg className="map-layer" viewBox="${x} ${y} ${w} ${h}"><path d="${part.d}" fill="none" stroke="currentColor" ${attrs} /></svg></View>`;
+}
+
 const banner = "// SPDX-License-Identifier: MIT\n// Sinh bởi tessera/tools/gen.mjs, không sửa tay.\n";
 
 for (const dir of ["photos", "maps"]) {
@@ -47,6 +70,7 @@ const photo = (place, name) => {
   return p ? p.file : "";
 };
 
+const author = (place, name) => PHOTOS.find((x) => x.place === place && (x.sight === name || x.stop === name))?.author;
 let data = banner + "#pragma once\n#include \"data_types.hpp\"\n\nnamespace voyage::data {\n\n";
 data += "inline const std::vector<Place> kPlaces = {\n";
 for (const p of PLACES) {
@@ -62,17 +86,10 @@ for (const p of PLACES) {
   // Nét của từng chặng trên tờ bản đồ: đường thật giữ nguyên điểm, cung (bay, thuyền) lấy 24 đoạn.
   const tracks = mapLegs(p.id, j.start.name, j.legs).map((part) => {
     const { height } = SHEETS[part.sheet];
-    let points = part.points;
-    if (!part.real) {
-      const [c, b] = part.d.split("Q")[1].trim().split(/\s+/).reduce((out, n, i) => (out[i >> 1].push(Number(n)), out), [[], []]);
-      points = Array.from({ length: 25 }, (_, i) => {
-        const t = i / 24;
-        return part.a.map((a, k) => (1 - t) ** 2 * a + 2 * (1 - t) * t * c[k] + t * t * b[k]);
-      });
-    }
-    return list(points, ([x, y]) => `{${(x / SHEET_WIDTH * 100).toFixed(2)}f, ${(y / height * 100).toFixed(2)}f}`);
+    return list(trackOf(part), ([x, y]) => `{${(x / SHEET_WIDTH * 100).toFixed(2)}f, ${(y / height * 100).toFixed(2)}f}`);
   });
-  data += `   {${s(j.start.name)}, ${j.start.alt}}, ${list(j.legs, (l) => `{${l.day}, ${l.at}, ${l.hours}, ${s(l.by)}, {${s(l.to.name)}, ${l.to.alt}}, ${l.km ?? 0}, ${s(photo(p.id, l.to.name))}, ${tracks[j.legs.indexOf(l)]}}`)}},\n`;
+  const heights = mapLegs(p.id, j.start.name, j.legs).map((part) => SHEETS[part.sheet].height);
+  data += `   {${s(j.start.name)}, ${j.start.alt}}, ${list(j.legs, (l) => `{${l.day}, ${l.at}, ${l.hours}, ${s(l.by)}, {${s(l.to.name)}, ${l.to.alt}}, ${l.km ?? 0}, ${s(photo(p.id, l.to.name))}, ${tracks[j.legs.indexOf(l)]}, ${heights[j.legs.indexOf(l)]}.0f, ${s(author(p.id, l.to.name))}}`)}},\n`;
 }
 data += "};\n\n";
 data += `inline const std::vector<Choice> kStyles = ${list(STYLES, (x) => `{${s(x.id)}, ${s(x.name)}}`)};\n`;
@@ -213,7 +230,7 @@ for (const p of PLACES) {
   const legs = JOURNEYS[p.id].legs, parts = mapLegs(p.id, JOURNEYS[p.id].start.name, legs);
   const sheets = [...new Set(parts.map((x) => x.sheet))];
   const name = "Map" + camel(p.id);
-  let tsx = banner + 'import { ModeIcon } from "./ModeIcon";\n\n' + `export function ${name}({ leg, part, x, y, dark, photos, onStop }: { leg: int; part: float; x: string; y: string; dark: boolean; photos: boolean; onStop: (stop: int) => void }) {
+  let tsx = banner + 'import { ModeIcon } from "./ModeIcon";\n\n' + `export function ${name}({ leg, part, x, y, sheetX, sheetY, sheetW, sheetH, dark, photos, onStop }: { leg: int; part: float; x: string; y: string; sheetX: string; sheetY: string; sheetW: string; sheetH: string; dark: boolean; photos: boolean; onStop: (stop: int) => void }) {
   return (
     <View className="journey-map">\n`;
   for (const sheet of sheets) {
@@ -222,13 +239,13 @@ for (const p of PLACES) {
     const indexes = parts.map((x, i) => [x, i]).filter(([x]) => x.sheet === sheet);
     const cond = indexes.map(([, i]) => `leg === ${i}`).join(" || ");
     tsx += `      {(${cond}) && (
-        <View className="sheet sheet-${sheet}">
+        <View className="sheet sheet-${sheet}" style={{ left: sheetX, top: sheetY, width: sheetW, height: sheetH }}>
           {photos && !dark && <img className="sheet-image" src="assets/maps/${sheet}-light.webp" alt="" />}
           {photos && dark && <img className="sheet-image" src="assets/maps/${sheet}-dark.webp" alt="" />}\n`;
     for (const [x] of indexes)
-      tsx += `          <View className="map-way-layer"><svg className="map-layer" ${view}><path d="${x.d}" fill="none" stroke="currentColor" strokeWidth={${x.real ? 7 : 4}} /></svg></View>\n`;
+      tsx += `          ${wayLayer("map-way-layer", x, height, x.real ? "strokeWidth={6}" : 'strokeWidth={4} strokeDasharray="2 12" strokeLinecap="round"')}\n`;
     for (const [x, i] of indexes)
-      tsx += `          {leg >= ${i} && <View className="map-done-layer"><svg className="map-layer" ${view}><path d="${x.d}" fill="none" stroke="currentColor" strokeWidth={${x.real ? 12 : 8}} pathLength={1} strokeDasharray={1} strokeDashoffset={leg > ${i} ? 0.0 : 1.0 - part} /></svg></View>}\n`;
+      tsx += `          {leg >= ${i} && ${wayLayer("map-done-layer", x, height, `strokeWidth={6} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={leg > ${i} ? 0.0 : 1.0 - part}`)}}\n`;
     const names = [...new Set(indexes.flatMap(([x]) => [x.from, x.to]))];
     for (const stop of names) {
       const [px, py] = project(sheet, ROUTES[p.id].at[stop]);
