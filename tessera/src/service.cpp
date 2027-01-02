@@ -175,7 +175,12 @@ void VoyageService::refresh() {
     case Page::Journey: build_journey(*place); break;
     case Page::Plan: build_plan(*place); break;
     case Page::Trips: build_trips(); break;
-    case Page::Trip: build_trip(*place); break;
+    // Deleting the open trip refreshes this page before leaving it.
+    case Page::Trip:
+        if (current_trip() != nullptr) {
+            build_trip(*place);
+        }
+        break;
     case Page::Settings: build_settings(); break;
     case Page::About:
     case Page::Missing: break;

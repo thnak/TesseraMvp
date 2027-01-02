@@ -193,6 +193,24 @@ void test_save_a_trip() {
     app.expect_shows("Hà Giang, Việt Nam");
 }
 
+// Deleting the trip whose page is open used to read a trip that no longer exists.
+void test_delete_the_open_trip() {
+    VoyageApp app;
+    app.build();
+    app.service().set_month(10);
+    app.service().plan("ha-giang");
+    app.frame();
+    app.service().save_trip();
+    app.frame();
+    app.service().open_trip(app.service().state().trips.front().id);
+    app.frame();
+    app.service().ask_delete();
+    app.frame();
+    app.service().delete_trip();
+    app.frame();
+    testing::expect(app.service().state().trips.empty(), "the trip is gone");
+}
+
 void test_every_page_builds() {
     VoyageApp app;
     app.build();
@@ -287,6 +305,7 @@ int main() {
     test_plan_page_receives_grandchild_props();
     test_save_a_trip();
     test_every_page_builds();
+    test_delete_the_open_trip();
     test_list_callbacks_reach_the_service();
     return testing::g_failures == 0 ? 0 : 1;
 }

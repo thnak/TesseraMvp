@@ -56,6 +56,8 @@ target_include_directories(voyage_core PUBLIC src src/components gen)
 
 add_executable(voyage src/main.cpp)
 target_link_libraries(voyage PRIVATE voyage_core)
+# Giữ PDB để đọc được dump khi ứng dụng sập; OPT giữ nguyên tối ưu của bản Release.
+target_link_options(voyage PRIVATE "$<$<CXX_COMPILER_ID:MSVC>:/DEBUG;/OPT:REF;/OPT:ICF>")
 
 # Bản phát triển (không build mặc định): `cmake --build <dir> --target voyage_dev`, rồi
 # `voyage_dev` chạy các màn hình TSX với service C++ thật (xem README).
