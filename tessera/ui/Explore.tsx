@@ -29,15 +29,15 @@ export function Explore() {
         <Text className="lead">{v.lead}</Text>
         <View className="ask">
           <Text className="strong">Bạn đi tháng mấy?</Text>
-          <View className="choices">
+          <View className="choices" role="radiogroup" aria-label="Bạn đi tháng mấy?" focusGroup="both">
             {months.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} onPick={() => voyage.set_month(o.k)} />)}
           </View>
           <Text className="strong">Chi tối đa mỗi người</Text>
-          <View className="choices">
+          <View className="choices" role="radiogroup" aria-label="Chi tối đa mỗi người" focusGroup="both">
             {budgets.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} onPick={() => voyage.set_budget(o.k)} />)}
           </View>
           <Text className="strong">Bạn thích gì?</Text>
-          <View className="choices">
+          <View className="choices" role="radiogroup" aria-label="Bạn thích gì?" focusGroup="both">
             {styles.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} onPick={() => voyage.set_style(o.k)} />)}
           </View>
         </View>
@@ -46,7 +46,7 @@ export function Explore() {
             <Text className="h2">{v.heading}</Text>
             <Text role="status">{v.summary}</Text>
           </View>
-          <View className="choices">
+          <View className="choices" role="radiogroup" aria-label="Cách xem" focusGroup="both">
             {views.map((o) => <Choice key={o.k} label={o.label} note={o.note} on={o.on} onPick={() => voyage.set_view(o.k)} />)}
           </View>
         </View>

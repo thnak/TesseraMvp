@@ -17,7 +17,7 @@ const temp = mkdtempSync(join(tmpdir(), "voyage-gen-"));
 const modules = ["places", "journeys", "photos", "cost", "land", "routes"].map((m) => "src/data/" + m).concat("src/mapView");
 writeFileSync(join(temp, "entry.ts"), modules.map((m) => `export * from ${JSON.stringify(join(repo, m + ".ts"))};`).join("\n"));
 await build({ input: join(temp, "entry.ts"), platform: "node", logLevel: "warn", output: { file: join(temp, "data.mjs"), format: "esm" } });
-const { PLACES, STYLES, fullName, JOURNEYS, MODE_NAME, PHOTOS, costOf, HOMES, LEVELS, LAND, ROUTES, SHEETS, mapLegs, project, SHEET_WIDTH } =
+const { PLACES, STYLES, fullName, JOURNEYS, MODE_NAME, PHOTOS, licenseUrl, costOf, HOMES, LEVELS, LAND, ROUTES, SHEETS, mapLegs, project, SHEET_WIDTH } =
   await import(pathToFileURL(join(temp, "data.mjs")).href);
 
 
@@ -196,8 +196,8 @@ PLACES.forEach((p, i) => {
 });
 world += `      </View>
       <View className="map-tools">
-        <View role="button" tabIndex={0} aria-label="Phóng to" className="map-tool" onClick={() => onZoomIn()}><Text>+</Text></View>
-        <View role="button" tabIndex={0} aria-label="Thu nhỏ" className="map-tool" onClick={() => onZoomOut()}><Text>−</Text></View>
+        <View role="button" tabIndex={0} aria-label="Phóng to" aria-disabled={!(zoom < 4)} className={zoom < 4 ? "map-tool" : "map-tool map-tool-off"} onClick={() => onZoomIn()}><Text>+</Text></View>
+        <View role="button" tabIndex={0} aria-label="Thu nhỏ" aria-disabled={!(zoom > 1)} className={zoom > 1 ? "map-tool" : "map-tool map-tool-off"} onClick={() => onZoomOut()}><Text>−</Text></View>
       </View>
       <Text className="map-credit">Đất liền: Natural Earth</Text>
     </View>
@@ -264,7 +264,7 @@ const q = (v) => "{" + JSON.stringify(v) + "}";
 for (const p of PLACES) {
   credits += `      <View className="credit-group">\n        <Text className="h3">${p.name}</Text>\n`;
   for (const c of PHOTOS.filter((x) => x.place === p.id))
-    credits += `        <View className="credit"><Text className="credit-what">${q(c.sight ?? c.stop ?? "Ảnh lớn đầu trang")}</Text><View className="credit-info"><Text>${q(`${c.title}, ${c.author}, ${c.license}`)}</Text><Text className="small muted">${q(c.source)}</Text></View></View>\n`;
+    credits += `        <View className="credit"><Text className="credit-what">${q(c.sight ?? c.stop ?? "Ảnh lớn đầu trang")}</Text><View className="credit-info"><a className="link" href=${q(c.source)}>${q(c.title)}</a><View className="credit-by"><Text>${q(c.author + ",")}</Text><a className="link" href=${q(licenseUrl(c))}>${q(c.license)}</a></View></View></View>\n`;
   credits += "      </View>\n";
 }
 put("ui/gen/Credits.tsx", credits + "    </View>\n  );\n}\n");

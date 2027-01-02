@@ -8,6 +8,7 @@
 #include "tessera/ui/style/theme/theme_asset.hpp"
 
 #include <fstream>
+#include <iostream>
 #include <iterator>
 #include <vector>
 
@@ -93,10 +94,23 @@ bool register_themes(tessera::app::AppHost& host, std::string& error) {
     return true;
 }
 
+void route_links(tessera::ui::InputRouter& input, tessera::appfw::LinkRouter& links) {
+    input.set_link_handler([&links](tessera::ui::Node&, std::string_view href) {
+        const tessera::appfw::LinkResult result = links.open(href);
+        if (!result.ok()) {
+            std::cerr << "voyage: không mở được liên kết: "
+                      << tessera::appfw::link_outcome_name(result.outcome) << "\n";
+        }
+    });
+}
+
 std::vector<std::string> font_paths() {
     // Mỗi tệp mang tên họ font và độ đậm của nó, CSS chọn bằng font-family. Tệp đầu tiên là họ mặc định.
     return {"../assets/fonts/IBMPlexSans-Regular.ttf", "../assets/fonts/IBMPlexSans-SemiBold.ttf",
-            "../assets/fonts/IBMPlexSans-Bold.ttf", "../assets/fonts/Phudu-ExtraBold.ttf"};
+            "../assets/fonts/IBMPlexSans-Bold.ttf", "../assets/fonts/Phudu-ExtraBold.ttf",
+            // Chỉ để dự phòng chữ Ả Rập và Tifinagh (trang Giới thiệu).
+            "../assets/fonts/NotoSansArabic-Regular.ttf",
+            "../assets/fonts/NotoSansTifinagh-Regular.ttf"};
 }
 
 } // namespace voyage

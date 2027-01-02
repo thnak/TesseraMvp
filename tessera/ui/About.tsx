@@ -25,10 +25,12 @@ export function About() {
         <Text className="h2">Giấy phép</Text>
         <View className="section">
           <View className="fact"><Text className="fact-name">Bản đồ</Text><Text className="fact-text">Natural Earth, phạm vi công cộng, qua gói world-atlas</Text></View>
-          <View className="fact"><Text className="fact-name">Đường đi</Text><Text className="fact-text">© những người đóng góp cho OpenStreetMap (openstreetmap.org/copyright), giấy phép ODbL, tính bằng OSRM</Text></View>
-          <View className="fact"><Text className="fact-name">Địa hình</Text><Text className="fact-text">Terrain Tiles của Mapzen (github.com/tilezen/joerd), từ SRTM, GMTED2010, ETOPO1 và các nguồn quốc gia</Text></View>
+          <View className="fact"><Text className="fact-name">Đường đi</Text><View className="fact-text linked-line"><Text>© những người đóng góp cho</Text><a className="link link-after" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a><Text>, giấy phép ODbL, tính bằng OSRM</Text></View></View>
+          <View className="fact"><Text className="fact-name">Địa hình</Text><View className="fact-text linked-line"><a className="link" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles của Mapzen</a><Text>, từ SRTM, GMTED2010, ETOPO1 và các nguồn quốc gia</Text></View></View>
           <View className="fact"><Text className="fact-name">Font Phudu</Text><Text className="fact-text">The Phudu Project Authors, SIL Open Font License 1.1</Text></View>
           <View className="fact"><Text className="fact-name">Font IBM Plex Sans</Text><Text className="fact-text">IBM Corp., SIL Open Font License 1.1</Text></View>
+          <View className="fact"><Text className="fact-name">Font Noto Sans Arabic và Tifinagh</Text><Text className="fact-text">The Noto Project Authors, SIL Open Font License 1.1</Text></View>
+          <View className="fact"><Text className="fact-name">Hình Trung tâm văn hóa Anangu</Text><Text className="fact-text">Vẽ riêng cho Voyage, vì chưa có ảnh dùng được</Text></View>
         </View>
         <Text className="h2">Nguồn ảnh</Text>
         <Text className="lead">Ảnh do các tác giả dưới đây chia sẻ trên Wikimedia Commons. Voyage đã cắt và đổi cỡ ảnh. Với ảnh lớn đầu trang, Voyage còn tách riêng phần trời và nối thêm trời ở một số ảnh. Ảnh đã sửa giữ nguyên giấy phép của ảnh gốc.</Text>

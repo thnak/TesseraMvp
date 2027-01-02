@@ -51,11 +51,18 @@ tessera_add_component_library(voyage_core
             src/script.cpp ${VOYAGE_COMPONENTS}
     LIBRARIES Tessera::app_window Tessera::harness_image Tessera::element_scene
               Tessera::appfw_core Tessera::appfw_shell Tessera::appfw_storage
-              Tessera::appfw_navigation Tessera::behavior Tessera::scene Tessera::style)
+              Tessera::appfw_navigation Tessera::appfw_link Tessera::behavior Tessera::scene
+              Tessera::style)
 target_include_directories(voyage_core PUBLIC src src/components gen)
 
 add_executable(voyage src/main.cpp)
 target_link_libraries(voyage PRIVATE voyage_core)
+# Back end mở liên kết trong trình duyệt của hệ thống.
+if (WIN32)
+    target_link_libraries(voyage PRIVATE Tessera::appfw_shell_win32)
+elseif (UNIX AND NOT APPLE)
+    target_link_libraries(voyage PRIVATE Tessera::appfw_shell_linux)
+endif ()
 # Giữ PDB để đọc được dump khi ứng dụng sập; OPT giữ nguyên tối ưu của bản Release.
 target_link_options(voyage PRIVATE "$<$<CXX_COMPILER_ID:MSVC>:/DEBUG;/OPT:REF;/OPT:ICF>")
 

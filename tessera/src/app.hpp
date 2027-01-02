@@ -7,11 +7,13 @@
 #include "service.hpp"
 
 #include "tessera/app/host.hpp"
+#include "tessera/appfw/link_router.hpp"
 #include "tessera/appfw/navigation_route.hpp"
 #include "tessera/appfw/navigation_stack.hpp"
 #include "tessera/appfw/overlay_service.hpp"
 #include "tessera/appfw/router_service.hpp"
 #include "tessera/appfw/service_context.hpp"
+#include "tessera/ui/scene/input_dispatch.hpp"
 #include "tessera/ui/style/stylesheet/static_stylesheet.hpp"
 
 #include <memory>
@@ -57,6 +59,9 @@ class Composition {
     tessera::appfw::ServiceContext services_;
 };
 
+/** Bấm (hoặc Enter) vào một `<a href>` thì mở bằng trình duyệt của hệ thống. `links` phải sống
+ *  lâu hơn `input`. */
+void route_links(tessera::ui::InputRouter& input, tessera::appfw::LinkRouter& links);
 /** Gói tessera-ui và các stylesheet của Voyage, đã biên dịch sẵn, theo thứ tự gắn. */
 [[nodiscard]] std::span<const tessera::ui::style::StaticStylesheet> stylesheets();
 /** Tệp nguồn của các bảng trên, cho voyage_dev đọc lại khi CSS đổi. Tính từ thư mục tessera/. */
