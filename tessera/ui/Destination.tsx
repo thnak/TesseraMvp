@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { VPlaceView, VTextRow, VSightRow } from "./types";
-import { useState } from "react";
-import { useService, useObservable } from "tessera";
+import { useState, useEffect } from "react";
+import { useService, useObservable, useRef, ScrollEvent } from "tessera";
 import { StripPick } from "./StripPick";
 import { WeatherChart } from "./WeatherChart";
 import { PriceChart } from "./PriceChart";
@@ -17,8 +17,14 @@ export function Destination() {
   const v = useObservable(voyage.place);
   const fits = useObservable(voyage.fits);
   const sights = useObservable(voyage.sights);
+  // Trang mới mở ở đầu, lùi lại thì đứng chỗ cũ, như trình duyệt.
+  const visit = useObservable(voyage.visit);
+  const scroller = useRef<View>(null);
+  useEffect(() => {
+    scroller.scrollTo(0.0, visit.y);
+  }, [visit.n]);
   return (
-    <Scroll className="scroll" onScroll={(e: ScrollEvent) => setScroll(e.offsetY < 700.0 ? e.offsetY : 700.0)}>
+    <Scroll ref={scroller} className="scroll" onScroll={(e: ScrollEvent) => { setScroll(e.offsetY < 700.0 ? e.offsetY : 700.0); voyage.page_scrolled(e.offsetY); }}>
       <Scene cls="scene scene-wide" back={v.back} front={v.front} title={v.title} tcls={v.tcls} scroll={scroll} depth={1} vt={"scene-" + v.id} />
       <View className="page two">
         <View className="two-head">

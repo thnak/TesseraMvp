@@ -24,6 +24,7 @@
 , journey_view_(scheduler, {})
 , route_(scheduler, {})
 , jump_(scheduler, {})
+, visit_(scheduler, {})
 , day_tabs_(scheduler, {})
 , deck_(scheduler, {})
 , stops_(scheduler, {})

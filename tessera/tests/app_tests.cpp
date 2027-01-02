@@ -143,6 +143,13 @@ class VoyageApp final : public testing::TestApp {
         }
     }
 
+    // Lùi trong lịch sử, như nút lùi của chuột.
+    void back() {
+        composed_->nav().back();
+        frame();
+        frame();
+    }
+
     void pointer(tessera::ui::InputEventType type, float x, float y) {
         tessera::ui::InputEvent event;
         event.type = type;
@@ -327,6 +334,32 @@ void test_deck_drags_with_the_mouse() {
     testing::expect(app.service().jump().get().n == jumps, "dragging a link does not follow it");
 }
 
+// Như trình duyệt: trang mới mở ở đầu, lùi lại thì đứng đúng chỗ đã rời.
+void test_page_position_follows_history() {
+    VoyageApp app(800.0f);
+    app.build();
+    app.frame();
+    const auto scroller = [&] { return with_class(app.root(), "scroll"); };
+    testing::expect(scroller() != nullptr, "the explore page scrolls");
+    tessera::ui::scroll_to(*scroller(), 0.0f, 500.0f);
+    app.frame();
+    const float left = scroller()->scroll_y();
+    testing::expect(left > 400.0f, "the explore page is scrolled down");
+
+    app.service().open("patagonia");
+    app.frame();
+    testing::expect(scroller()->scroll_y() == 0.0f, "a new page opens at the top");
+    tessera::ui::scroll_to(*scroller(), 0.0f, 300.0f);
+    app.frame();
+
+    app.back();
+    testing::expect(scroller()->scroll_y() == left, "back returns to where the page was left");
+
+    app.service().open("patagonia");
+    app.frame();
+    testing::expect(scroller()->scroll_y() == 0.0f, "the same place opened again starts at the top");
+}
+
 void test_every_page_builds() {
     VoyageApp app;
     app.build();
@@ -422,6 +455,7 @@ int main() {
     test_save_a_trip();
     test_every_page_builds();
     test_delete_the_open_trip();
+    test_page_position_follows_history();
     test_deck_drags_with_the_mouse();
     test_list_callbacks_reach_the_service();
     return testing::g_failures == 0 ? 0 : 1;

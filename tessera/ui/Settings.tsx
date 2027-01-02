@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
+import { useEffect } from "react";
 import { VSettingsView, VChip } from "./types";
-import { useService, useObservable } from "tessera";
+import { useService, useObservable, useRef, ScrollEvent } from "tessera";
 import { AlertDialog } from "tessera-ui/AlertDialog";
 import { Choice } from "./Choice";
 import { Btn } from "./Btn";
@@ -10,8 +11,14 @@ export function Settings() {
   const v = useObservable(voyage.settings);
   const schemes = useObservable(voyage.schemes);
   const homes = useObservable(voyage.homes);
+  // Trang mới mở ở đầu, lùi lại thì đứng chỗ cũ, như trình duyệt.
+  const visit = useObservable(voyage.visit);
+  const scroller = useRef<View>(null);
+  useEffect(() => {
+    scroller.scrollTo(0.0, visit.y);
+  }, [visit.n]);
   return (
-    <Scroll className="scroll">
+    <Scroll ref={scroller} className="scroll" onScroll={(e: ScrollEvent) => voyage.page_scrolled(e.offsetY)}>
       <View className="page">
         <Text className="h1">Cài đặt</Text>
         <View className="section">

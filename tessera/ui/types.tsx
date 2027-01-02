@@ -177,6 +177,11 @@ export type VRoute = {
   time: string;
 };
 
+export type VVisit = {
+  n: int;
+  y: float;
+};
+
 export type VJump = {
   n: int;
   y: float;

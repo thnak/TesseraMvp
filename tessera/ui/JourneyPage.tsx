@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { VJourney, VDayTab } from "./types";
 import { useEffect, useRef, useState } from "react";
-import { useService, useObservable, useElementSize } from "tessera";
+import { useService, useObservable, useElementSize, useRef, ScrollEvent } from "tessera";
 import { Btn } from "./Btn";
 import { StopList } from "./StopList";
 import { DeckRow } from "./DeckRow";
@@ -31,9 +31,15 @@ export function JourneyPage() {
   useEffect(() => {
     if (jump.n > 0) page.scrollTo(0.0, jump.y);
   }, [jump.n]);
+  // Trang mới mở ở đầu, lùi lại thì đứng chỗ cũ, như trình duyệt.
+  const visit = useObservable(voyage.visit);
+  useEffect(() => {
+    page.scrollTo(0.0, visit.y);
+  }, [visit.n]);
   return (
     <Scroll className="scroll" ref={page} onScroll={(e: ScrollEvent) => {
       setScroll(e.offsetY < 700.0 ? e.offsetY : 700.0);
+      voyage.page_scrolled(e.offsetY);
       voyage.road_scrolled(e.offsetY, e.viewportWidth, e.viewportHeight, e.contentHeight, above.height, sideSize.height);
     }}>
       <View className="journey-head" ref={head}>

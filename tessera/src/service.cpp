@@ -45,7 +45,15 @@ VoyageService::VoyageService(tessera::ui::UpdateScheduler& scheduler,
 void VoyageService::on_route(void* self, const std::string& path) {
     auto& service = *static_cast<VoyageService*>(self);
     if (path != service.path_) {
+        // Không qua navigate() nghĩa là lùi (hoặc tới) trong lịch sử: đứng lại chỗ đã rời.
+        float y = 0.0f;
+        if (!service.behind_.empty() && service.behind_.back().first == path) {
+            y = service.behind_.back().second;
+            service.behind_.pop_back();
+        }
         service.apply_path(path);
+        service.page_y_ = y;
+        service.visit_.set({service.visit_.get().n + 1, y});
     }
 }
 
@@ -55,7 +63,20 @@ void VoyageService::navigate(const std::string& path, bool replace) {
     } else {
         router_->push(path);
     }
+    if (path == path_) {
+        apply_path(path);
+        return;
+    }
+    if (!replace) {
+        behind_.emplace_back(path_, page_y_);
+    }
     apply_path(path);
+    page_y_ = 0.0f;
+    visit_.set({visit_.get().n + 1, 0.0f});
+}
+
+void VoyageService::page_scrolled(float offset) {
+    page_y_ = offset;
 }
 
 void VoyageService::apply_path(const std::string& path) {

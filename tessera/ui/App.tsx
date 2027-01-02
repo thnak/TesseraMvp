@@ -23,7 +23,7 @@ export default function App() {
     <View className={"app " + cls}>
       <Nav />
       <View className="page-host">
-        <Navigator effect="crossfade" duration="slow" easing="ease-in-out">
+        <Navigator effect="crossfade" duration="slow" easing="cubic-bezier(0.2, 0, 0, 1)">
         <Routes>
           <Route path="/" element={<Explore />} />
           <Route path="/destinations/:id" element={<Destination />} />

@@ -189,6 +189,16 @@
           "returns": "void"
         },
         {
+          "name": "page_scrolled",
+          "params": [
+            {
+              "name": "offset",
+              "type": "float"
+            }
+          ],
+          "returns": "void"
+        },
+        {
           "name": "road_scrolled",
           "params": [
             {
@@ -490,6 +500,10 @@
         {
           "name": "jump",
           "type": "VJump"
+        },
+        {
+          "name": "visit",
+          "type": "VVisit"
         },
         {
           "name": "day_tabs",

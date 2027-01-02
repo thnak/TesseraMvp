@@ -1,9 +1,18 @@
 // SPDX-License-Identifier: MIT
+import { useEffect } from "react";
+import { useService, useObservable, useRef, ScrollEvent } from "tessera";
 import { Credits } from "./gen/Credits";
 
 export function About() {
+  const voyage = useService<VoyageService>();
+  // Trang mới mở ở đầu, lùi lại thì đứng chỗ cũ, như trình duyệt.
+  const visit = useObservable(voyage.visit);
+  const scroller = useRef<View>(null);
+  useEffect(() => {
+    scroller.scrollTo(0.0, visit.y);
+  }, [visit.n]);
   return (
-    <Scroll className="scroll">
+    <Scroll ref={scroller} className="scroll" onScroll={(e: ScrollEvent) => voyage.page_scrolled(e.offsetY)}>
       <View className="page">
         <Text className="h1">Số liệu lấy từ đâu</Text>
         <Text className="lead">Voyage là app mẫu. Hãy dùng để hình dung chuyến đi, đừng dùng làm căn cứ duy nhất khi mua vé.</Text>

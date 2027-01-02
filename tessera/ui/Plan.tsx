@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
+import { useEffect } from "react";
 import { VPlanView, VChip } from "./types";
-import { useService, useObservable } from "tessera";
+import { useService, useObservable, useRef, ScrollEvent } from "tessera";
 import { DatePicker } from "tessera-ui/DatePicker";
 import { Choice } from "./Choice";
 import { CostTable } from "./CostTable";
@@ -13,8 +14,14 @@ export function Plan() {
   const v = useObservable(voyage.plan_view);
   const levels = useObservable(voyage.levels);
   const homes = useObservable(voyage.homes);
+  // Trang mới mở ở đầu, lùi lại thì đứng chỗ cũ, như trình duyệt.
+  const visit = useObservable(voyage.visit);
+  const scroller = useRef<View>(null);
+  useEffect(() => {
+    scroller.scrollTo(0.0, visit.y);
+  }, [visit.n]);
   return (
-    <Scroll className="scroll">
+    <Scroll ref={scroller} className="scroll" onScroll={(e: ScrollEvent) => voyage.page_scrolled(e.offsetY)}>
       <Scene scroll={0.0} depth={0} cls="scene scene-slim" back={v.back} front={v.front} title={v.tname} tcls={v.tcls} vt="" />
       <View className="page two">
         <View className="two-head">

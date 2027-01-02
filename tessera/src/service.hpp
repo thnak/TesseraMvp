@@ -53,6 +53,8 @@ class VoyageService {
     /** Cuộn trang Hành trình: tính chặng đang đi và phần đã vẽ, như WindingRoad của bản mẫu. */
     void road_scrolled(float offset, float width, float viewport, float content, float before,
                        float view);
+    /** Trang đang mở báo vị trí cuộn, để lần quay lại mở đúng chỗ cũ. */
+    void page_scrolled(float offset);
     void set_date(int date);
     void change_days(int step);
     void change_people(int step);
@@ -102,6 +104,8 @@ class VoyageService {
     [[nodiscard]] tessera::appfw::Observable<gen::VJourney>& journey_view() noexcept { return journey_view_; }
     [[nodiscard]] tessera::appfw::Observable<gen::VRoute>& route() noexcept { return route_; }
     [[nodiscard]] tessera::appfw::Observable<gen::VJump>& jump() noexcept { return jump_; }
+    /** Mỗi lần đổi trang: vị trí cuộn trang mới phải đứng, như trình duyệt. */
+    [[nodiscard]] tessera::appfw::Observable<gen::VVisit>& visit() noexcept { return visit_; }
     [[nodiscard]] tessera::appfw::Observable<std::vector<gen::VDayTab>>& day_tabs() noexcept { return day_tabs_; }
     [[nodiscard]] tessera::appfw::Observable<std::vector<gen::VDeck>>& deck() noexcept { return deck_; }
     [[nodiscard]] tessera::appfw::Observable<std::vector<gen::VStopRow>>& stops() noexcept { return stops_; }
@@ -157,6 +161,9 @@ class VoyageService {
     State state_;
     int today_;
     std::string path_;
+    // Vị trí cuộn của trang đang mở và của các trang đã đi qua.
+    float page_y_ = 0.0f;
+    std::vector<std::pair<std::string, float>> behind_;
     std::string theme_;
     Page page_kind_ = Page::Explore;
     std::string place_id_;
@@ -208,6 +215,7 @@ class VoyageService {
     tessera::appfw::Observable<gen::VJourney> journey_view_;
     tessera::appfw::Observable<gen::VRoute> route_;
     tessera::appfw::Observable<gen::VJump> jump_;
+    tessera::appfw::Observable<gen::VVisit> visit_;
     tessera::appfw::Observable<std::vector<gen::VDayTab>> day_tabs_;
     tessera::appfw::Observable<std::vector<gen::VDeck>> deck_;
     tessera::appfw::Observable<std::vector<gen::VStopRow>> stops_;
