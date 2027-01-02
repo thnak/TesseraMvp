@@ -14,6 +14,8 @@ Ngày 2027-01-01, trên Windows 11 (MSVC), với `main` `776516239`: đối chi�
 
 Ngày 2027-01-01, trên Linux (clang, lavapipe), với nhánh Tessera `ca0f87f9d` (chưa lên `main`): làm **V-26**, đối chiếu **V-03** với bản mẫu, thêm **V-44**. App build, qua `voyage_` và được chụp ở nhiều vị trí cuộn. Các dòng khác giữ nguyên đánh giá cũ.
 
+Ngày 2027-01-02: rà từng trang so với bản mẫu và đóng các khác biệt (màu theo nơi, trang Hành trình, bộ thẻ, biểu mẫu, Giới thiệu). Bảy bộ kiểm thử `voyage_` đạt trên Windows; chưa thử bằng tay trong cửa sổ.
+
 **Trạng thái:** `Thiếu` là chưa có. `Một phần` là có nền nhưng chưa đủ cho Voyage. `Cần thử` là code có vẻ đủ nhưng chưa kiểm chứng. `Xong` là đã chạy trong Voyage và đã bỏ cách làm tạm.
 
 **Ưu tiên:** `P0` chặn luồng chính hoặc nhận diện. `P1` làm trải nghiệm tốt hơn rõ rệt. `P2` làm sau bản demo đầu tiên.
@@ -34,7 +36,7 @@ Ngày 2027-01-01, trên Linux (clang, lavapipe), với nhánh Tessera `ca0f87f9d
 |---|---|---|---|---|---|---|---|
 | V-06 | P0 | Nhiều bảng màu cùng lúc trên một màn hình | Xong | Sáu thẻ mang sáu bảng màu, đúng ở bản sáng và bản tối | Không cần | Không cần | Chạy |
 | V-07 | P1 | Đổi 15 theme lúc chạy, màu chuyển mượt khi mở điểm đến | Xong | `set_theme` đổi đúng theme và màu chuyển mượt khi đổi (xem trong cửa sổ trên Windows, Tessera `d23c74053`) | Không cần | Không cần | Chạy |
-| V-08 | P1 | Kiểm tra font cho theme dùng hai gói font | Cần thử | Tessera `d23c74053` có `app::add_font_packs` nạp mọi mặt chữ của các gói được nêu tên; Voyage chưa dùng | App truyền bốn tệp font cho host | Không cần | Đọc |
+| V-08 | P1 | Kiểm tra font cho theme dùng hai gói font | Xong | Hai gói font (và một gói Noto dự phòng) nạp bằng `app::add_font_packs` | Không cần | Không cần | Chạy |
 
 ## Điều hướng và chuyển cảnh
 
@@ -62,8 +64,8 @@ Ngày 2027-01-01, trên Linux (clang, lavapipe), với nhánh Tessera `ca0f87f9d
 | V-17 | P0 | Component không vỡ khi nút cao 40, chữ 16 | Một phần | `Select`, `DatePicker`, `TextField`, `Checkbox` không cắt chữ trong các theme của Voyage. `AlertDialog` (hộp "Xóa hết dữ liệu?") hiện đủ chữ, nút không gãy ở ba theme sáng, tối, tương phản cao của Voyage và ở bề ngang 420 px (Tessera `f1fa042e6`, Linux). Ba theme gốc của Tessera chưa thử | App không còn CSS nào chỉnh `AlertDialog` | Mở khi gặp lỗi | Chạy |
 | V-18 | P0 | Chạy trên máy không có Vulkan 1.3 | Cần thử | Chưa thử: chỉ chạy trên Linux | Ghi rõ yêu cầu máy | Chưa rõ | Chưa |
 | V-19 | P1 | RAM hợp lý khi có nhiều ảnh lớn | Bản release trên Windows 11, cửa sổ 1200 x 800: working set 122 MB lúc mở, khoảng 198 MB sau khi xem Uluru, Banff và Iceland (private 158 lên 338 MB). Lặp 5 vòng không tăng thêm sau vòng 2. Chưa đo bộ nhớ GPU, chưa xem đủ mọi điểm đến | Đã sửa rò ảnh bị loại khỏi bộ đệm (Tessera `d23c74053`). Đo nhanh trên Windows: working set 119 lên 166 MB, private 134 lên 277 MB khi xem trang điểm đến và hành trình; chưa đo lại đủ các điểm như lần trước | Giới hạn cỡ ảnh | [#1272](https://github.com/thnak/Tessera/issues/1272) | Chạy |
-| V-20 | P2 | Bộ cài và bản portable chính thức | Thiếu | Có CPack; chưa thử đóng gói Voyage | File zip | [#1863](https://github.com/thnak/Tessera/issues/1863) | Đọc |
-| V-21 | P2 | Thông báo Windows nhắc chuyến đi | Một phần | Tessera `d23c74053` có backend Linux và Windows (khay hệ thống); chưa nối vào app và chưa thấy thông báo thật trên Windows | Nhắc trong app | [#1036](https://github.com/thnak/Tessera/issues/1036) | Đọc |
+| V-20 | P2 | Bộ cài và bản portable chính thức | Một phần | CPack ra zip portable, đã giải nén và chạy trên Linux; chưa thử trên Windows, chưa có bộ cài | File zip | [#1863](https://github.com/thnak/Tessera/issues/1863) | Chạy (Linux) |
+| V-21 | P2 | Thông báo Windows nhắc chuyến đi | Một phần | Nhắc chuyến đi trong 7 ngày lúc mở app, bấm thì mở chuyến; thử với máy chủ D-Bus giả, chưa thấy thông báo thật trên Windows. Không nhắc khi app đóng | Nhắc trong app | [#1036](https://github.com/thnak/Tessera/issues/1036) | Chạy (Linux) |
 | V-22 | P2 | Tự cập nhật | Thiếu | Chưa xem lại | Tải bản mới từ GitHub | [#1862](https://github.com/thnak/Tessera/issues/1862) | Chưa |
 
 ## Phát hiện khi viết app
@@ -75,8 +77,8 @@ Ngày 2027-01-01, trên Linux (clang, lavapipe), với nhánh Tessera `ca0f87f9d
 | V-23 | P2 | Lớp của thành phần mới chỉ được tạo lúc build, nên lần build đầu lỗi liên kết cho tới khi cấu hình lại | Xong (Tessera `c4cb3d0be`): lớp mới liên kết được ngay lần build đầu | Không cần |
 | V-24 | P1 | `clamp()`, `min()`, `calc()` chứa `vw` bị bỏ qua ở `height` và `font-size` | Xong | Đã bỏ mốc `@media`: chiều cao cảnh và cỡ chữ dùng `clamp()`, `min()` như bản mẫu |
 | V-25 | P1 | Cỡ chữ theo bề ngang khung (`cqw`) | Xong | Đã bỏ mốc `@media`: tên địa danh dùng `cqw` (Tessera `4b12944b9`; xem V-40) |
-| V-26 | P1 | Đường đi vẽ theo tay cuộn | Xong | Đã bỏ: đường trên bản đồ hành trình vẽ dần theo `onScroll` (`strokeDashoffset`, `pathLength`), người đi, chặng đang chọn, ảnh và giờ đi theo; chọn điểm dừng thì cuộn tới đó. Thử bằng `voyage_app_tests` và `--capture --scroll` trên Linux, chưa thử trong cửa sổ hay trên Windows. Khác bản mẫu: chưa có con đường uốn lượn trong danh sách điểm dừng, bản đồ không phóng theo chặng; cột ảnh và bản đồ bám theo nhờ cách làm tạm V-44 |
-| V-27 | P2 | Không nghiêng được bộ thẻ theo vị trí cuộn | Xong | Bộ thẻ xòe theo `offsetX` và `useElementSize` (`ui/Fan.tsx`), đã thử trong cửa sổ trên Windows; các thẻ chưa chồng lên nhau như bản mẫu |
+| V-26 | P1 | Đường đi vẽ theo tay cuộn | Xong. Có đường uốn lượn, người đi, bản đồ đóng khung theo chặng, thanh chọn ngày và cột ảnh dính. Khác bản mẫu: bản đồ và ảnh đổi ngay, không phóng hay trượt dần | Không cần |
+| V-27 | P2 | Không nghiêng được bộ thẻ theo vị trí cuộn | Xong. Bộ thẻ xòe, đè nhau, hít vào giữa, mờ hai mép, có nút Thẻ trước/Thẻ sau và bấm để căn giữa. Ô cuộn chưa nhận tiêu điểm bàn phím | Không cần |
 | V-28 | P1 | `grid-template` viết gộp làm mất tên vùng | Xong | Đã bỏ: `.two` dùng `grid-template` viết gộp như bản mẫu |
 | V-29 | P1 | "Theo máy" theo chế độ sáng, tối của hệ điều hành | Xong | Đã bỏ: `App.tsx` đọc `useMediaQuery` (Tessera `c23409f07`). Giá trị tới app lúc mở; chưa thử đổi giao diện hệ điều hành khi app đang chạy |
 | V-30 | P1 | Callback của thành phần con trong `.map` đọc trường bản ghi sinh ra C++ sai kiểu | Xong | Đã bỏ: `Choice` nhận `onPick` đọc `o.k`; kiểm thử bấm nút thật |
@@ -91,7 +93,16 @@ Ngày 2027-01-01, trên Linux (clang, lavapipe), với nhánh Tessera `ca0f87f9d
 | V-41 | P2 | `Math.min(700.0, e.offsetY)` (trường `float` của sự kiện với số thực) qua được bộ phân tích nhưng sinh ra C++ không biên dịch được (`std::min` khác kiểu) | Xong | Đã vào `main` của Tessera (`9f496823b`) |
 | V-42 | P1 | Lịch trong `DatePicker` mở ở tháng 1/1970 khi giá trị của app đến sau lúc dựng (`useObservable`) | Xong | Đã vào `main` của Tessera (`9f496823b`) |
 | V-43 | P2 | `tessera_add_app` chỉ chép `tessera-ui` vào `packages/` khi chưa có, nên cập nhật Tessera không cập nhật thư viện thành phần của app | Xong (Tessera `c4cb3d0be`): tệp chưa sửa được cập nhật, tệp app đã sửa được giữ | Không cần |
-| V-44 | P1 | `position: sticky` không bám: phần tử được dàn như `relative` và cuộn đi mất (`style_resolve.cpp`, Tessera `ca0f87f9d`) | Xong trong Tessera (`d23c74053`); app vẫn còn cách làm tạm | Có thể bỏ `translateY` và dùng `position: sticky` |
+| V-44 | P1 | `position: sticky` không bám: phần tử được dàn như `relative` và cuộn đi mất (`style_resolve.cpp`, Tessera `ca0f87f9d`) | Xong. App đã bỏ `translateY`, dùng `position: sticky` | Không cần |
+| V-45 | P2 | `DatePicker`, `Select` của `tessera-ui` chỉ dùng `label` làm tên trợ năng, không hiện nhãn | Thiếu | App tự thêm `Text` |
+| V-46 | P1 | Chưa thấy vòng tiêu điểm `:focus-visible` của app khi Tab trong `voyage_dev`; chưa rõ do Tab không chuyển hay vòng không vẽ | Cần thử | Không có |
+| V-47 | P2 | `<a href>` nằm trong `Text` không phải điểm dừng Tab | Thiếu | `<a>` riêng trong hàng `flex-wrap` |
+| V-48 | P2 | Phần tử `flex: 1` trong cột cao tự động bị cao 0 (trình duyệt: cao theo nội dung) | Thiếu | `flex: none` |
+| V-49 | P2 | Khoảng trắng cuối `Text` bị cắt dù có `white-space: pre-wrap` | Thiếu | Chừa lề cho liên kết |
+| V-50 | P2 | `tabIndex` chỉ nhận hằng `0` hoặc `-1`; `<Scroll>` không nhận `tabIndex` | Thiếu | `aria-disabled`; bộ thẻ không nhận tiêu điểm |
+| V-51 | P2 | `z-index` không nội suy trong `@keyframes`; thành phần trong `.map` có nút bọc nên `z-index` ở gốc không xếp được với thẻ khác | Thiếu | Tính trong TSX |
+| V-52 | P2 | Lề trong ở cuối một hàng con không tính vào tầm cuộn | Thiếu | Khối đệm |
+| V-53 | P2 | `Math.round`, `Math.abs` bị từ chối ở vài vị trí trong TSX | Thiếu | Viết cách khác |
 
 ### V-33: đã sửa
 
