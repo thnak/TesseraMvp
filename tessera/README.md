@@ -39,6 +39,18 @@ cmake --build --preset release --target voyage_dev
 
 Chưa làm được: ảnh địa danh và hình vector chưa vẽ, và bản này không lưu chuyến đi. Lệnh đầy đủ xem [`docs/guides/dev-tool.md`](https://github.com/thnak/Tessera/blob/main/docs/guides/dev-tool.md) của Tessera.
 
+## Bản portable
+
+```sh
+cmake --build --preset release --target package   # ra build/release/voyage-0.1.0-<nền>.zip
+```
+
+Giải nén rồi chạy `voyage` trong thư mục đó; mở từ đâu cũng được. Tệp chạy, `assets/`, `licenses/` và `voyage-data/` (tạo khi chạy) nằm cạnh nhau. Đã thử trên Linux; chưa thử trên Windows.
+
+## Nhắc chuyến đi
+
+Lúc mở, nếu có chuyến khởi hành trong 7 ngày tới, app gửi một thông báo hệ thống (mỗi ngày tối đa một lần); bấm vào thì mở chuyến đó. Trên Linux dùng `org.freedesktop.Notifications`, trên Windows dùng biểu tượng ở khay hệ thống. App không chạy thì không có nhắc. Chưa thử trên Windows.
+
 ## Chụp ảnh tất định
 
 `--capture ra.png` chụp một trang không cần cửa sổ: `--route`, `--month`, `--scheme light|dark|high-contrast`, `--width`, `--height`, `--view map`, `--leg`, `--demo` (hai chuyến mẫu), `--today yyyymmdd`, `--scroll px` (cuộn trang trước khi chụp). `--record thư_mục` ghi chuỗi khung của một phiên mẫu.
@@ -51,7 +63,7 @@ Hai lần chạy trên cùng một máy cho tệp giống nhau từng byte. Máy
 
 ## Font
 
-App nạp IBM Plex Sans (400, 600, 700) và Phudu ExtraBold (`font_paths()` trong `src/app.cpp`). CSS chọn font bằng `font-family`, như bản mẫu: tiêu đề lớn, tên địa danh và tên điểm dừng dùng `var(--font-display)` (Phudu); phần còn lại là IBM Plex Sans, họ của tệp nạp đầu tiên. Phudu chỉ có độ đậm 800 nên mọi `font-weight` trên chữ Phudu đều ra bản ExtraBold.
+App nạp IBM Plex Sans (400, 600, 700) và Phudu ExtraBold qua hai gói font, `assets/fonts/*.font-pack.json` (`font_packs()` trong `src/app.cpp`, `app::add_font_packs`). CSS chọn font bằng `font-family`, như bản mẫu: tiêu đề lớn, tên địa danh và tên điểm dừng dùng `var(--font-display)` (Phudu); phần còn lại là IBM Plex Sans, họ của tệp nạp đầu tiên. Phudu chỉ có độ đậm 800 nên mọi `font-weight` trên chữ Phudu đều ra bản ExtraBold.
 
 ## Cấu trúc
 

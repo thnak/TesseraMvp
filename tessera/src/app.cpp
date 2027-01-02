@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 #include "app.hpp"
+#include "portable.hpp"
 
 // Bảng stylesheet sinh lúc build (STYLESHEETS trong CMakeLists.txt).
 #include "voyage_style_tables.hpp"
@@ -84,7 +85,7 @@ std::vector<std::string> stylesheet_paths() {
 
 bool register_themes(tessera::app::AppHost& host, std::string& error) {
     const auto asset = tessera::ui::style::parse_theme_asset(
-        read_text("../assets/theme/voyage.theme.json"));
+        read_text(asset_root() + "/theme/voyage.theme.json"));
     if (!asset) {
         error = "theme: " + asset.error().message;
         return false;
@@ -93,10 +94,11 @@ bool register_themes(tessera::app::AppHost& host, std::string& error) {
     return true;
 }
 
-std::vector<std::string> font_paths() {
-    // Mỗi tệp mang tên họ font và độ đậm của nó, CSS chọn bằng font-family. Tệp đầu tiên là họ mặc định.
-    return {"../assets/fonts/IBMPlexSans-Regular.ttf", "../assets/fonts/IBMPlexSans-SemiBold.ttf",
-            "../assets/fonts/IBMPlexSans-Bold.ttf", "../assets/fonts/Phudu-ExtraBold.ttf"};
+std::vector<std::string> font_packs() {
+    // Mỗi mặt chữ mang tên họ và độ đậm của nó, CSS chọn bằng font-family. Mặt đầu tiên của gói đầu
+    // tiên là họ mặc định.
+    return {asset_root() + "/fonts/plex.font-pack.json",
+            asset_root() + "/fonts/phudu.font-pack.json"};
 }
 
 } // namespace voyage

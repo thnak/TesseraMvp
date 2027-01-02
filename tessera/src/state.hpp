@@ -20,6 +20,8 @@ struct State {
     bool saigon = false;
     int next_id = 1;
     std::vector<Trip> trips;
+    /** Ngày (yyyymmdd) đã gửi thông báo nhắc chuyến đi gần nhất; 0 là chưa. */
+    int reminded = 0;
 
     [[nodiscard]] static State initial(int today);
 };

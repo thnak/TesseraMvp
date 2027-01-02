@@ -8,10 +8,13 @@
 
 #include "components/App.hpp"
 #include "app.hpp"
+#include "notifier.hpp"
+#include "portable.hpp"
 #include "script.hpp"
 
 #include "tessera/app/app_runtime.hpp"
 #include "tessera/app/behavior_host.hpp"
+#include "tessera/app/font_packs.hpp"
 #include "tessera/app/window.hpp"
 #include "tessera/appfw/storage.hpp"
 #include "tessera/ui/scene/node.hpp"
@@ -43,6 +46,7 @@ int today_now() {
 struct Persistence {
     tessera::appfw::Storage* storage;
     voyage::VoyageService* service;
+    voyage::Notifier* notifier;
     int today;
 
     void load() {
@@ -55,6 +59,9 @@ struct Persistence {
                     std::cerr << "voyage: không đọc được dữ liệu đã lưu\n";
                 }
                 service->set_on_change([this] { save(); });
+                service->remind([this](const voyage::Reminder& reminder) {
+                    return notifier->send(reminder);
+                });
             });
     }
     void save() {
@@ -85,6 +92,8 @@ int main(int argc, char** argv) {
             return 2;
         }
     }
+    // Bản đóng gói: tài nguyên và voyage-data nằm cạnh tệp chạy, mở từ đâu cũng được.
+    voyage::use_packaged_layout({&data_dir, &script.capture, &script.record});
     const auto images = voyage::gen::images::bundle();
     const auto vectors = voyage::gen::vector_assets::bundle();
     if (script.offscreen()) {
@@ -104,11 +113,13 @@ int main(int argc, char** argv) {
     app.build(root);
     app.attach_scheduler(scheduler);
 
-    const std::vector<std::string> fonts = voyage::font_paths();
+    // Nhóm thiết bị giữ danh sách mặt chữ, cửa sổ không đọc lại phần thêm sau đó.
     tessera::app::WindowDeviceOptions device_options;
-    device_options.font_path = fonts.front();
-    // The group names the faces, so it needs all of them: a window's extras are not read after this.
-    device_options.extra_font_paths.assign(fonts.begin() + 1, fonts.end());
+    const std::vector<std::string> packs = voyage::font_packs();
+    if (const auto added = tessera::app::add_font_packs(device_options, packs); !added) {
+        std::cerr << "voyage: " << added.error().message << "\n";
+        return 1;
+    }
     tessera::app::AppRuntime runtime(device_options);
     tessera::appfw::StorageConfig storage_config;
     storage_config.root = data_dir;
@@ -122,8 +133,8 @@ int main(int argc, char** argv) {
     options.title = "Tessera Voyage";
     options.width = 1200;
     options.height = 800;
-    options.font_path = fonts.front();
-    options.extra_font_paths.assign(fonts.begin() + 1, fonts.end());
+    options.font_path = device_options.font_path;
+    options.extra_font_paths = device_options.extra_font_paths;
     options.image_assets = &images;
     options.vector_assets = &vectors;
     // Tờ dựng host để rỗng: mọi CSS là bảng biên dịch sẵn, đăng ký ngay dưới đây.
@@ -145,11 +156,19 @@ int main(int argc, char** argv) {
         [&host](const std::string& theme) { (void)host.host().set_theme(theme); });
     app.mount(composed->services());
     app.update();
-    Persistence persistence{&storage, &composed->voyage(), today};
+    // Bấm vào thông báo thì mở chuyến đó.
+    voyage::Notifier notifier(runtime.completions(), scheduler,
+                              [&composed](const std::string& link) {
+                                  composed->voyage().go(link);
+                              });
+    const auto drain = runtime.add_frame_hook(
+        [](void* user) { static_cast<voyage::Notifier*>(user)->drain(); }, &notifier);
+    Persistence persistence{&storage, &composed->voyage(), &notifier, today};
     persistence.load();
 
     const auto stats = runtime.run(host, app, static_cast<std::uint32_t>(frames));
     std::cout << "voyage: frames=" << stats.frames << " presented=" << stats.presented << "\n";
+    runtime.remove_frame_hook(drain);
     composed->voyage().set_on_theme({});
     app.unmount();
     runtime.shutdown();

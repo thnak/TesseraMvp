@@ -144,6 +144,14 @@ void VoyageService::load(State state) {
     apply_path(path_);
 }
 
+void VoyageService::remind(const std::function<bool(const Reminder&)>& post) {
+    const auto reminder = due_reminder(state_, today_);
+    if (reminder && post(*reminder)) {
+        state_.reminded = today_;
+        changed();
+    }
+}
+
 bool VoyageService::dark() const {
     return state_.scheme == 2 || (state_.scheme == 0 && system_dark_);
 }
