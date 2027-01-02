@@ -414,6 +414,14 @@
           "type": "string"
         },
         {
+          "name": "place_look",
+          "type": "string"
+        },
+        {
+          "name": "in_trips",
+          "type": "bool"
+        },
+        {
           "name": "trips_count",
           "type": "int"
         },

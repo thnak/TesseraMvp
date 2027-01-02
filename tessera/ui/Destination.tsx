@@ -13,6 +13,7 @@ import { Scene } from "./Scene";
 
 export function Destination() {
   const voyage = useService<VoyageService>();
+  const look = useObservable(voyage.place_look);
   const [scroll, setScroll] = useState(0.0);
   const v = useObservable(voyage.place);
   const fits = useObservable(voyage.fits);
@@ -24,7 +25,7 @@ export function Destination() {
     scroller.scrollTo(0.0, visit.y);
   }, [visit.n]);
   return (
-    <Scroll ref={scroller} className="scroll" onScroll={(e: ScrollEvent) => { setScroll(e.offsetY < 700.0 ? e.offsetY : 700.0); voyage.page_scrolled(e.offsetY); }}>
+    <Scroll ref={scroller} className={"scroll " + look} onScroll={(e: ScrollEvent) => { setScroll(e.offsetY < 700.0 ? e.offsetY : 700.0); voyage.page_scrolled(e.offsetY); }}>
       <Scene cls="scene scene-wide" back={v.back} front={v.front} title={v.title} tcls={v.tcls} scroll={scroll} depth={1} vt={"scene-" + v.id} />
       <View className="page two">
         <View className="two-head">
@@ -42,9 +43,14 @@ export function Destination() {
             <Text className={v.vcls}>{v.verdict}</Text>
             <Text className="lead">{v.reason}</Text>
             <StripPick strip={v.strip} month={v.month} onPick={(month: int) => voyage.set_month(month)} />
+            <View className="legend small">
+              <View className="legend-item"><View className="bar bar-best legend-bar" /><Text>đẹp nhất</Text></View>
+              <View className="legend-item"><View className="bar bar-ok legend-bar" /><Text>đi được</Text></View>
+              <View className="legend-item"><View className="bar bar-avoid legend-bar" /><Text>nên tránh</Text></View>
+            </View>
             <Text className="h3">{v.weatherTitle}</Text>
             <WeatherChart />
-            <Text className="small muted">Số trên và dưới mỗi cột là nhiệt độ ban ngày và ban đêm, hàng cuối là số ngày mưa.</Text>
+            <Text className="small muted">Số trên và dưới mỗi cột là nhiệt độ ban ngày và ban đêm.</Text>
             <Text className="lead">{v.weatherNote}</Text>
           </View>
           <View className="section">

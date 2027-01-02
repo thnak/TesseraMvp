@@ -18,6 +18,7 @@ import { Scene } from "./Scene";
 
 export function JourneyPage() {
   const voyage = useService<VoyageService>();
+  const look = useObservable(voyage.place_look);
   const [scroll, setScroll] = useState(0.0);
   const v = useObservable(voyage.journey_view);
   const tabs = useObservable(voyage.day_tabs);
@@ -37,7 +38,7 @@ export function JourneyPage() {
     page.scrollTo(0.0, visit.y);
   }, [visit.n]);
   return (
-    <Scroll className="scroll" ref={page} onScroll={(e: ScrollEvent) => {
+    <Scroll className={"scroll " + look} ref={page} onScroll={(e: ScrollEvent) => {
       setScroll(e.offsetY < 700.0 ? e.offsetY : 700.0);
       voyage.page_scrolled(e.offsetY);
       voyage.road_scrolled(e.offsetY, e.viewportWidth, e.viewportHeight, e.contentHeight, above.height, sideSize.height);

@@ -12,6 +12,7 @@ import { Scene } from "./Scene";
 
 export function TripPage() {
   const voyage = useService<VoyageService>();
+  const look = useObservable(voyage.place_look);
   const v = useObservable(voyage.trip_view);
   const expenses = useObservable(voyage.expenses);
   const packs = useObservable(voyage.packs);
@@ -23,7 +24,7 @@ export function TripPage() {
     scroller.scrollTo(0.0, visit.y);
   }, [visit.n]);
   return (
-    <Scroll ref={scroller} className="scroll" onScroll={(e: ScrollEvent) => voyage.page_scrolled(e.offsetY)}>
+    <Scroll ref={scroller} className={"scroll " + look} onScroll={(e: ScrollEvent) => voyage.page_scrolled(e.offsetY)}>
       <View className="column">
       <Scene scroll={0.0} depth={0} cls="scene scene-slim" back={v.back} front={v.front} title={v.title} tcls={v.tcls} vt={v.vt} />
       <View className="page two">
@@ -68,7 +69,10 @@ export function TripPage() {
               <View role="button" tabIndex={0} aria-label={e.aria} className="link" onClick={() => voyage.remove_expense(e.id)}><Text>Xóa</Text></View>
             </View>
           ))}
-          <Select label="Chi cho việc gì" controlled={true} value={v.kind} options={["Vé và đi lại", "Chỗ ở", "Ăn uống", "Tham quan", "Khác"]} onChange={(kind: int) => voyage.set_kind(kind)} />
+          <View className="field field-wide">
+            <Text className="strong" aria-hidden={true}>Chi cho việc gì</Text>
+            <Select label="Chi cho việc gì" controlled={true} value={v.kind} options={["Vé và đi lại", "Chỗ ở", "Ăn uống", "Tham quan", "Khác"]} onChange={(kind: int) => voyage.set_kind(kind)} />
+          </View>
           <TextField label="Số tiền (₫)" placeholder="350.000" controlled={true} value={amount} onChange={(text: string) => voyage.set_amount(text)} onSubmit={() => voyage.add_expense()} />
           {v.hasError && <Text className="note note-danger" role="alert">{v.error}</Text>}
           <Btn label="Thêm khoản chi" kind="primary" disabled={false} onPress={() => voyage.add_expense()} />

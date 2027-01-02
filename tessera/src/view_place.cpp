@@ -95,10 +95,10 @@ void VoyageService::build_destination(const data::Place& place) {
     weather_.set(std::move(weather));
 
     const std::pair<std::string, std::pair<std::string, int>> rows[] = {
-        {"Đi lại khứ hồi", {place.travel, cost.transport}},
+        {"Đi lại khứ hồi", {sentence(place.travel), cost.transport}},
         {"Chỗ ở", {std::to_string(place.days - 1) + " đêm, phòng đôi chia hai", cost.lodging}},
         {"Ăn uống", {std::to_string(place.days) + " ngày", cost.food}},
-        {"Đi lại tại chỗ và vé tham quan", {place.local_note, cost.local}},
+        {"Đi lại tại chỗ và vé tham quan", {sentence(place.local_note), cost.local}},
         {"Tổng", {"", cost.total}},
     };
     std::vector<gen::VCostRow> costs;

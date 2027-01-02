@@ -11,6 +11,7 @@ import { Scene } from "./Scene";
 
 export function Plan() {
   const voyage = useService<VoyageService>();
+  const look = useObservable(voyage.place_look);
   const v = useObservable(voyage.plan_view);
   const levels = useObservable(voyage.levels);
   const homes = useObservable(voyage.homes);
@@ -21,8 +22,8 @@ export function Plan() {
     scroller.scrollTo(0.0, visit.y);
   }, [visit.n]);
   return (
-    <Scroll ref={scroller} className="scroll" onScroll={(e: ScrollEvent) => voyage.page_scrolled(e.offsetY)}>
-      <Scene scroll={0.0} depth={0} cls="scene scene-slim" back={v.back} front={v.front} title={v.tname} tcls={v.tcls} vt="" />
+    <Scroll ref={scroller} className={"scroll " + look} onScroll={(e: ScrollEvent) => voyage.page_scrolled(e.offsetY)}>
+      <Scene scroll={0.0} depth={0} cls="scene scene-slim" back={v.back} front={v.front} title={v.tname} tcls={v.tcls} vt={v.vt} />
       <View className="page two">
         <View className="two-head">
           <Text className="h1">{v.title}</Text>
@@ -31,9 +32,12 @@ export function Plan() {
         <View className="two-main">
           <View className="section">
             <Text className="h2">Khi nào và mấy người</Text>
+            <View className="field">
+            <Text className="strong" aria-hidden={true}>Ngày đi</Text>
             <DatePicker label="Ngày đi" dayFirst={true} weekdays={["CN", "T2", "T3", "T4", "T5", "T6", "T7"]} monthNames={["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"]} controlled={true} value={v.date} today={v.today} onChange={(date: int) => voyage.set_date(date)}
               weekdays={["CN", "T2", "T3", "T4", "T5", "T6", "T7"]}
               monthNames={["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"]} />
+            </View>
             {v.valid && (
               <View className={v.noteCls}>
                 <Text className={v.vcls}>{v.verdict}</Text>
@@ -58,7 +62,7 @@ export function Plan() {
             </View>
           </View>
           <View className="section">
-            <Text className="h2">{v.title}</Text>
+            <Text className="h2">{v.costTitle}</Text>
             <CostTable />
           </View>
         </View>

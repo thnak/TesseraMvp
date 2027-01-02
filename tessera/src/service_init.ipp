@@ -2,6 +2,8 @@
 // Danh sách khởi tạo observable, theo đúng thứ tự khai báo trong service.hpp.
 , page_(scheduler, {})
 , root_class_(scheduler, {})
+, place_look_(scheduler, {})
+, in_trips_(scheduler, false)
 , trips_count_(scheduler, 0)
 , trips_label_(scheduler, {})
 , explore_(scheduler, {})
