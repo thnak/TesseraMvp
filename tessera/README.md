@@ -68,4 +68,4 @@ Những chỗ phải làm tạm được đánh dấu `TESSERA-GAP V-xx`, xem [d
 
 ## Khác bản mẫu
 
-Hiệu ứng theo cuộn mới có ở ảnh đầu trang; bộ thẻ xòe theo tay cuộn ngang nhưng các thẻ không chồng lên nhau. Đường đi trên bản đồ vẽ theo tay cuộn, nhưng danh sách điểm dừng chưa có con đường uốn lượn, bản đồ không phóng theo chặng, và thanh chọn ngày không bám đỉnh trang (V-44).
+Hiệu ứng theo cuộn mới có ở ảnh đầu trang; bộ thẻ xòe, đè nhau và hít vào giữa như bản mẫu (kéo chuột chỉ hít lúc thả, không trượt mượt; ô của bộ thẻ chưa nhận tiêu điểm bàn phím). Đường đi trên bản đồ vẽ theo tay cuộn, nhưng danh sách điểm dừng chưa có con đường uốn lượn, bản đồ không phóng theo chặng, và thanh chọn ngày không bám đỉnh trang (V-44).

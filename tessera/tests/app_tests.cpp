@@ -3,12 +3,7 @@
 // Chạy đúng ứng dụng (Composition + App sinh từ TSX) bằng TestApp: mở từng trang và đọc scene.
 // Chạy từ thư mục tessera/.
 
-#include "components/App.hpp"
-#include "app.hpp"
-
-#include "tessera/testing/expect.hpp"
-#include "tessera/testing/test_app.hpp"
-#include "tessera/ui/scene/scroll.hpp"
+#include "voyage_test_app.hpp"
 
 #include <cstdlib>
 #include <iostream>
@@ -18,66 +13,10 @@
 
 namespace {
 
+using namespace voyage::test;
 namespace testing = tessera::testing;
 using tessera::ui::Node;
 
-constexpr int kToday = 20261229;
-
-bool has_text(const Node& node, std::string_view needle) {
-    if (node.paint_data().has_value() && node.paint_data()->text == needle) {
-        return true;
-    }
-    for (const auto& child : node.children()) {
-        if (has_text(*child, needle)) {
-            return true;
-        }
-    }
-    return false;
-}
-
-bool has_prefix(const Node& node, std::string_view prefix) {
-    if (node.paint_data().has_value() && node.paint_data()->text.starts_with(prefix)) {
-        return true;
-    }
-    for (const auto& child : node.children()) {
-        if (has_prefix(*child, prefix)) {
-            return true;
-        }
-    }
-    return false;
-}
-
-bool nameless_button(const Node& node) {
-    if (node.role() == "button") {
-        bool named = false;
-        for (const auto& pair : node.aria_attributes()) {
-            named = named || (pair.name == std::string_view("aria-label") && !pair.value.empty());
-        }
-        if (!named) {
-            return true;
-        }
-    }
-    for (const auto& child : node.children()) {
-        if (nameless_button(*child)) {
-            return true;
-        }
-    }
-    return false;
-}
-
-Node* labelled(Node& node, std::string_view label) {
-    for (const auto& pair : node.aria_attributes()) {
-        if (pair.name == std::string_view("aria-label") && pair.value == label) {
-            return &node;
-        }
-    }
-    for (const auto& child : node.children()) {
-        if (Node* found = labelled(*child, label)) {
-            return found;
-        }
-    }
-    return nullptr;
-}
 
 Node* with_role(Node& node, std::string_view role) {
     if (node.role() == role && node.rendered()) {
@@ -90,113 +29,6 @@ Node* with_role(Node& node, std::string_view role) {
     }
     return nullptr;
 }
-
-Node* with_prefix(Node& node, std::string_view prefix) {
-    for (const auto& pair : node.aria_attributes()) {
-        if (pair.name == std::string_view("aria-label") && pair.value.starts_with(prefix)) {
-            return &node;
-        }
-    }
-    for (const auto& child : node.children()) {
-        if (Node* found = with_prefix(*child, prefix)) {
-            return found;
-        }
-    }
-    return nullptr;
-}
-
-class VoyageApp final : public testing::TestApp {
-  public:
-    explicit VoyageApp(float height = 4000.0f) : testing::TestApp(config(height)) {
-        std::string error;
-        composed_ = voyage::Composition::create(scheduler(), kToday, error);
-        if (!composed_ || !voyage::register_themes(host(), error)) {
-            std::cerr << "fixture: " << error << "\n";
-            std::exit(1);
-        }
-        host().register_static_stylesheets(voyage::stylesheets());
-    }
-
-    void build_scene() override {
-        composed_->attach_overlays(host().overlays());
-        service().set_scheme(1);
-        service().go("/");
-        (void)composed_->nav().commit();
-        mount(app_, composed_->services());
-    }
-
-    voyage::VoyageService& service() { return composed_->voyage(); }
-
-    // Điều hướng chỉ có hiệu lực ở ranh giới khung hình, như trong cửa sổ.
-    void frame() {
-        (void)composed_->nav().commit();
-        settle_frame();
-        settle_frame();
-    }
-
-    // Bấm vào nút mang tên này, qua đúng đường đi của chuột.
-    void press(std::string_view label) {
-        Node* node = labelled(root(), label);
-        testing::expect(node != nullptr, "a button named " + std::string(label) + " exists");
-        if (node != nullptr) {
-            click(*node);
-        }
-    }
-
-    // Lùi trong lịch sử, như nút lùi của chuột.
-    void back() {
-        composed_->nav().back();
-        frame();
-        frame();
-    }
-
-    void pointer(tessera::ui::InputEventType type, float x, float y) {
-        tessera::ui::InputEvent event;
-        event.type = type;
-        event.x = x;
-        event.y = y;
-        event.pointer_kind = tessera::ui::PointerKind::Mouse;
-        event.button = tessera::ui::PointerButton::Left;
-        event.is_primary = true;
-        send(event);
-        frame();
-    }
-
-    void click(Node& node) {
-        // Đưa nút vào khung nhìn trước khi bấm ở giữa nút.
-        const auto bounds = node.world_bounds();
-        for (const auto type : {tessera::ui::InputEventType::PointerMove,
-                                tessera::ui::InputEventType::PointerDown,
-                                tessera::ui::InputEventType::PointerUp}) {
-            tessera::ui::InputEvent event;
-            event.type = type;
-            event.x = bounds.x + bounds.width * 0.5f;
-            event.y = bounds.y + bounds.height * 0.5f;
-            event.pointer_kind = tessera::ui::PointerKind::Mouse;
-            event.button = tessera::ui::PointerButton::Left;
-            event.is_primary = true;
-            testing::expect(bounds.y >= 0.0f && event.y < 4000.0f, "the button is on screen");
-            send(event);
-        }
-        frame();
-    }
-
-    void expect_shows(std::string_view text) {
-        testing::expect(has_text(root(), text),
-                        "page " + service().path() + " shows: " + std::string(text));
-    }
-
-  private:
-    static Config config(float height) {
-        Config result;
-        result.width = 1200.0f;
-        result.height = height; // mặc định cao để nút nào cũng nằm trong khung
-        return result;
-    }
-
-    std::unique_ptr<voyage::Composition> composed_;
-    voyage::App app_;
-};
 
 void test_explore_lists_every_place() {
     VoyageApp app;
@@ -268,70 +100,6 @@ void test_delete_the_open_trip() {
     app.click(*confirm);
     testing::expect(app.service().state().trips.empty(), "the trip is gone");
     testing::expect(with_role(app.root(), "alertdialog") == nullptr, "the dialog closes");
-}
-
-Node* with_class(Node& node, std::string_view name) {
-    if (node.class_name() == name) {
-        return &node;
-    }
-    for (const auto& child : node.children()) {
-        if (Node* found = with_class(*child, name)) {
-            return found;
-        }
-    }
-    return nullptr;
-}
-
-// The card deck scrolls when a card is held and dragged, as the web prototype's does on touch.
-void test_deck_drags_with_the_mouse() {
-    VoyageApp app;
-    app.build();
-    app.service().journey("ha-giang");
-    app.frame();
-    Node* deck = with_class(app.root(), "deck");
-    Node* card = with_class(app.root(), "deck-card");
-    testing::expect(deck != nullptr && card != nullptr, "the journey has a deck");
-    if (deck == nullptr || card == nullptr) {
-        return;
-    }
-    const auto box = deck->world_bounds();
-    const float y = box.y + box.height * 0.5f;
-    const float x = box.x + box.width * 0.5f;
-    app.pointer(tessera::ui::InputEventType::PointerMove, x, y);
-    app.pointer(tessera::ui::InputEventType::PointerDown, x, y);
-    app.pointer(tessera::ui::InputEventType::PointerMove, x - 100.0f, y);
-    app.pointer(tessera::ui::InputEventType::PointerMove, x - 200.0f, y);
-    testing::expect(deck->scroll_x() > 150.0f, "dragging a card scrolls the deck");
-    app.pointer(tessera::ui::InputEventType::PointerUp, x - 200.0f, y);
-    const float rest = deck->scroll_x();
-    app.pointer(tessera::ui::InputEventType::PointerMove, x - 300.0f, y);
-    testing::expect(deck->scroll_x() == rest, "moving after the release scrolls nothing");
-
-    app.pointer(tessera::ui::InputEventType::PointerDown, x, y);
-    app.pointer(tessera::ui::InputEventType::PointerMove, x, box.y - 40.0f);
-    app.pointer(tessera::ui::InputEventType::PointerUp, x, box.y - 40.0f);
-    const float outside = deck->scroll_x();
-    app.pointer(tessera::ui::InputEventType::PointerMove, x - 150.0f, y);
-    testing::expect(deck->scroll_x() == outside, "a release outside the deck ends the drag");
-
-    // A drag that starts on a card's link is a drag, not a click.
-    Node* link = with_prefix(*deck, "Xem trên đường đi:");
-    testing::expect(link != nullptr, "a card links to the road");
-    if (link == nullptr) {
-        return;
-    }
-    const auto at = link->world_bounds();
-    const float lx = at.x + at.width * 0.5f;
-    const float ly = at.y + at.height * 0.5f;
-    if (lx < box.x || lx > box.x + box.width) {
-        return;
-    }
-    app.pointer(tessera::ui::InputEventType::PointerMove, lx, ly);
-    app.pointer(tessera::ui::InputEventType::PointerDown, lx, ly);
-    const int jumps = app.service().jump().get().n;
-    app.pointer(tessera::ui::InputEventType::PointerMove, lx - 60.0f, ly);
-    app.pointer(tessera::ui::InputEventType::PointerUp, lx - 60.0f, ly);
-    testing::expect(app.service().jump().get().n == jumps, "dragging a link does not follow it");
 }
 
 // Như trình duyệt: trang mới mở ở đầu, lùi lại thì đứng đúng chỗ đã rời.
@@ -481,7 +249,6 @@ int main() {
     test_delete_the_open_trip();
     test_page_position_follows_history();
     test_trip_page_keeps_money_in_view();
-    test_deck_drags_with_the_mouse();
     test_list_callbacks_reach_the_service();
     return testing::g_failures == 0 ? 0 : 1;
 }

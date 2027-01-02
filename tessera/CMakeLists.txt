@@ -44,7 +44,7 @@ tessera_add_component_library(voyage_core
     NAMESPACE voyage
     DEV_DIR src/components
     # Biên dịch sẵn thành bảng lúc build (#1942), đúng thứ tự gắn: gói tessera-ui, theme, rồi app.
-    STYLESHEETS packages/tessera-ui/*.css ../assets/theme/themes.css ui/app.css ui/journey.css
+    STYLESHEETS packages/tessera-ui/*.css ../assets/theme/themes.css ui/app.css ui/journey.css ui/deck.css
                 ui/gen/maps.css ui/narrow.css
     SOURCES src/app.cpp src/domain.cpp src/state.cpp src/service.cpp src/view_explore.cpp
             src/view_place.cpp src/view_journey.cpp src/view_trips.cpp

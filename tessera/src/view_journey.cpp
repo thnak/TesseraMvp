@@ -175,7 +175,10 @@ void VoyageService::build_journey(const data::Place& place) {
     show_route();
 
     std::vector<gen::VDeck> deck;
-    for (const data::Sight& s : place.sights) {
+    // Xếp theo ngày như bản mẫu, điểm ngoài lịch đứng cuối.
+    std::vector<data::Sight> sights(place.sights.begin(), place.sights.end());
+    std::ranges::stable_sort(sights, {}, [](const data::Sight& s) { return s.day > 0 ? s.day : 99; });
+    for (const data::Sight& s : sights) {
         gen::VDeck card;
         card.k = static_cast<int>(deck.size());
         card.name = s.name;
@@ -185,7 +188,7 @@ void VoyageService::build_journey(const data::Place& place) {
         card.hasPhoto = !card.photo.empty();
         card.hasDay = s.day > 0 && s.day <= days;
         card.day = s.day;
-        card.dayText = s.day > 0 ? "Ngày " + std::to_string(s.day) : "Ngoài lịch";
+        card.dayText = card.hasDay ? "Ngày " + std::to_string(s.day) : "Ngoài lịch";
         deck.push_back(std::move(card));
     }
     deck_.set(std::move(deck));

@@ -35,6 +35,8 @@
 .choice { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); cursor: pointer; }
 .choice:hover { background: var(--surface-hover); }
 .choice-on, .choice-on:hover { border-color: var(--accent); color: var(--on-accent); background: var(--accent); font-weight: 600; }
+/* Lựa chọn có chú thích: ô rộng, chữ canh trái như .choice-tall của bản mẫu. */
+.choice-tall { flex: 1 1 200px; align-items: flex-start; justify-content: flex-start; gap: 4px; padding: 12px 16px; text-align: left; }
 .choice-note { font-size: var(--font-size-label); line-height: var(--line-height-label); }
 .btn { display: flex; align-items: center; justify-content: center; align-self: flex-start; min-width: 40px; min-height: 40px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); font-weight: 600; background: var(--surface); cursor: pointer; }
 .btn:hover { background: var(--surface-hover); }
